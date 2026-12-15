@@ -40,3 +40,31 @@ Copyleft engines (Ghostscript AGPL, pngquant GPL, FFmpeg builds with x264 GPL) a
 7. Installer (Inno Setup) and portable ZIP on GitHub Releases.
 
 Full plan: see the build plan doc.
+
+## Current state
+
+This repository holds Filee's source (MIT; its notice is kept in [LICENSE-Filee](LICENSE-Filee)) with the first Squeezy feature added: **Compress to size** for images and PDFs. It isn't renamed yet, so the app and projects are still called Filee.
+
+- Drop images (JPEG, PNG, WebP and more) or PDFs on Filee and choose **Compress to size**. It asks for a target (50 KB, 100 KB, 500 KB, 1 MB, 2 MB, 10 MB, 25 MB or a typed size) and writes `name-small.ext` under it.
+- Images: binary search on quality (at most about 7 tries), then a smaller picture if quality 30 still doesn't fit.
+- PDF: a ladder of resolution and quality steps through the built-in compressor and Ghostscript (if installed), keeping the smaller one at each step.
+- If the result isn't smaller, the original is kept.
+- Measured on test files: a 4.3 MB photo became 49 KB; a 24.6 MB 8-page scanned PDF became 1.9 MB.
+
+See [NOTES.md](NOTES.md) for how it's wired into Filee and what's left.
+
+## Run it
+
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download), then:
+
+```bash
+dotnet run --project src/Filee.App
+```
+
+From a terminal, without the window:
+
+```bash
+dotnet run --project src/Filee.Cli -- convert photo.jpg scan.pdf --target-size 50KB
+```
+
+Run the tests with `dotnet test`.
