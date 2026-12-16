@@ -187,6 +187,7 @@ internal static class SharedPresetRules
             ("keepMetadata", Flag),
             ("keepColorProfile", Flag),
             ("maxCompression", Flag),
+            ("lossless", Flag),
             ("keepSourceQuality", Flag),
             ("grayscale", Flag),
             ("cleanScan", Enum<CleanScanMode>()),
@@ -220,6 +221,7 @@ internal static class SharedPresetRules
             ("animationSpeed", new NumberRule(0.1, 10)))),
         ("pdf", Obj(
             ("maxSizeMb", new NumberRule(0, 10_000)),
+            ("lossless", Flag),
             ("mergeIntoSingle", Flag),
             ("jpegAboveWidth", new LeftOutRule("set by the app on one export of marked video frames")),
             ("sourceBookmarks", Flag),

@@ -1,6 +1,27 @@
 {
   "_comment": "Downloadable conversion engines: pinned URL + SHA-256. Used by the app (Settings > Engines, first-run setup) and by build/fetch-engines.ps1. Bumping a version = change url, sha256 and size together. minimumMacOS: the oldest macOS a macOS download runs on; older Macs are not offered it.",
   "components": {
+    "jpegtran": {
+      "version": "3.2.1",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libjpeg-turbo-3.2.1-hfd05255_0.conda",
+      "sha256": "195BE7B2FF1EEFF02B31CF366437A38D84560C2F6C4FACD56B2969024F50957F",
+      "size": 990502,
+      "kind": "conda"
+    },
+    "oxipng": {
+      "version": "10.2.1",
+      "url": "https://github.com/shssoichiro/oxipng/releases/download/v10.2.1/oxipng-10.2.1-x86_64-pc-windows-msvc.zip",
+      "sha256": "7E940F83EE46874B73F53031F96A15834CB70B220AF27391FB06FE7B4DD798E1",
+      "size": 497302,
+      "kind": "zip"
+    },
+    "qpdf": {
+      "version": "12.4.3",
+      "url": "https://github.com/qpdf/qpdf/releases/download/v12.4.3/qpdf-12.4.3-msvc64.zip",
+      "sha256": "CA71E0CF021BA87613D791AC4C5CE735C10B6E21AEE3ED1DAE40A87F48CB7E30",
+      "size": 28114690,
+      "kind": "zip"
+    },
     "rhwp": {
       "version": "0.8.7",
       "url": "https://github.com/edwardkim/rhwp/releases/download/v0.8.7/rhwp-v0.8.7-windows-x86_64.zip",

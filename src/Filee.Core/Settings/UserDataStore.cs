@@ -1326,6 +1326,9 @@ internal static class SettingsMigrations
         // v122: "Compress to size", after "Compress PDF" as in a new library, on no donut.
         if (from < 122 && presets.All(p => p.Id != AskedTargetSize.PresetId))
             changed |= AddLikeNewLibrary(presets, AskedTargetSize.PresetId);
+        // v123: Squeezy's "Lossless", after "Compress to size" as in a new library, on no donut.
+        if (from < 123 && presets.All(p => p.Id != BuiltInData.LosslessPresetId))
+            changed |= AddLikeNewLibrary(presets, BuiltInData.LosslessPresetId);
         return changed;
     }
 

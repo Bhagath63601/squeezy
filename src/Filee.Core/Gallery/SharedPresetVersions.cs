@@ -35,6 +35,9 @@ internal static class SharedPresetVersions
         ["presets[].image.fitMinLongEdge"] = Next,
         ["presets[].image.fitMinQuality"] = Next,
         ["presets[].pdf.maxSizeMb"] = Next,
+        // "Lossless"
+        ["presets[].image.lossless"] = Next,
+        ["presets[].pdf.lossless"] = Next,
         ["presets[].image.rasterColours"] = "2.6.0",
         ["presets[].image.rasterBands"] = "2.6.0",
         ["presets[].image.cleanScan"] = "2.6.0",

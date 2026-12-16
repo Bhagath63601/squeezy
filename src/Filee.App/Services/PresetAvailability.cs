@@ -218,9 +218,9 @@ public sealed class PresetAvailability
         // Resizing, greyscale, trimming or squeezing a file into its own format needs a picture: an MP3 or a ZIP has none.
         if (preset.TargetFormat == BuiltInData.SameAsSource && preset.Image.EditsPicture)
         {
-            // A preset that also squeezes PDFs under a size ("Compress to size") keeps them.
+            // A preset that also squeezes PDFs ("Compress to size" under a size, "Lossless") keeps them.
             formats = [.. formats.Where(f => f.Category == FormatCategory.Image
-                || (preset.Pdf.MaxSizeMb > 0 && f.Category == FormatCategory.Pdf))];
+                || ((preset.Pdf.MaxSizeMb > 0 || preset.Pdf.Lossless) && f.Category == FormatCategory.Pdf))];
             if (formats.Count == 0)
                 return new(PresetUse.Unusable, _loc["error.images_only"]);
         }

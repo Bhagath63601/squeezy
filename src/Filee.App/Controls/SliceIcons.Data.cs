@@ -184,6 +184,7 @@ internal static partial class SliceIcons
         ["tool-clip"] = "content-cut",
         ["compress-image"] = "arrow-collapse-all",
         ["compress-to-size"] = "arrow-collapse-all",
+        ["compress-lossless"] = "arrow-collapse-all",
         ["compress-video"] = "arrow-collapse-all",
         ["video-from-images"] = "movie-open-outline",
         ["frames-to-video"] = "filmstrip",
