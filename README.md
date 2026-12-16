@@ -62,6 +62,8 @@ Both gestures can be changed in Settings → Triggers. `BuiltInData.FileeLayout`
 - If the result isn't smaller, the original is kept.
 - Measured on test files: a 4.3 MB photo became 49 KB; a 24.6 MB 8-page scanned PDF became 1.9 MB.
 
+**Right-click menu:** "Compress with Squeezy" on any file (Explorer, Finder's Services, Linux file managers) opens the compressor donut for the selection. The Windows 11 top-level entry is a signed package that still carries Filee's identity; it arrives with Squeezy's installer.
+
 **Lossless** (smaller, nothing changed):
 
 - Ctrl + drag JPEGs, PNGs or PDFs and choose **Lossless**. It writes `name-small.ext` with the same pixels, pages and metadata.
@@ -80,6 +82,14 @@ Install the [.NET 10 SDK](https://dotnet.microsoft.com/download), then:
 ```bash
 dotnet run --project src/Filee.App
 ```
+
+A copy run this way leaves your system alone: no right-click entry, no start with Windows. To get **Compress with Squeezy** in the right-click menu, run the release build instead:
+
+```bash
+dotnet run --project src/Filee.App -c Release -p:FileeRelease=true
+```
+
+It adds the entry for all files (on Windows 11 under "Show more options"; on Windows 10 at the top) and a Send To shortcut, and starts Squeezy with Windows. Both can be turned off in Settings → General. Picking the entry opens the compressor donut for the selected files.
 
 From a terminal, without the window:
 
