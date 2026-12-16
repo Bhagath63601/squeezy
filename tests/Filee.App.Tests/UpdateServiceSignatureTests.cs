@@ -96,11 +96,11 @@ public class UpdateServiceSignatureTests
         // A real, signed checksum file of an old release, attached to a release with a higher tag.
         using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
         var installer = RandomNumberGenerator.GetBytes(1_000);
-        var sums = Sums(installer, "Squeezy-1.0.0-win-Setup.exe");
+        var sums = Sums(installer, "Squeezy-0.0.1-win-Setup.exe");
         var network = new SignedRelease(installer, sums, Sign(key, sums));
 
         var error = await Assert.ThrowsAsync<UpdateVerificationException>(() =>
-            Updates(network, PublicKey(key), installer.Length, "Squeezy-1.0.0-win-Setup.exe")
+            Updates(network, PublicKey(key), installer.Length, "Squeezy-0.0.1-win-Setup.exe")
                 .DownloadInstallerAsync(TempFolder(), null, TestContext.Current.CancellationToken));
         Assert.Contains("not a newer version", error.Message);
     }
