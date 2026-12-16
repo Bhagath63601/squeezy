@@ -170,7 +170,8 @@
               </StackPanel>
             </Grid>
           </Button>
-          <Button Classes="help-tile" Click="OnSponsor">
+          <!-- Squeezy has no sponsor page of its own (see MainWindow). -->
+          <Button Classes="help-tile" Click="OnSponsor" IsVisible="False">
             <Grid ColumnDefinitions="Auto,10,*">
               <Border Classes="help-icon"><PathIcon Width="16" Height="16" Data="{StaticResource Icon.Heart}" Foreground="#D4537E" /></Border>
               <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
