@@ -223,7 +223,7 @@ public sealed class AppSettings
 
     public bool StartWithSystem { get; set; } = true;
 
-    /// <summary>Show the Explorer "Convert with Filee" context menu entry.</summary>
+    /// <summary>Show the Explorer "Compress with Squeezy" context menu entry (Filee: "Convert with Filee").</summary>
     public bool ContextMenuEnabled { get; set; } = true;
 
     public bool CheckForUpdates { get; set; } = true;

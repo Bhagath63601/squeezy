@@ -42,4 +42,22 @@ public sealed class SqueezyLinksTests
         Assert.Contains("internal static string MirrorRoot { get; set; } = \"\";",
             File.ReadAllText(Source("Services/UpdateService.cs")));
     }
+
+    /// <summary>The right-click entry opens the compressor donut, so in every language it says compress, not convert.</summary>
+    [Fact]
+    public void The_right_click_entry_says_compress_with_squeezy_in_every_language()
+    {
+        var folder = Source(Path.Combine("Assets", "i18n"));
+        var labels = Directory.GetFiles(folder, "*.json").ToDictionary(Path.GetFileNameWithoutExtension, f =>
+            System.Text.Json.JsonDocument.Parse(File.ReadAllText(f)).RootElement);
+        Assert.Equal("Compress with Squeezy", labels["en"].GetProperty("general.context_menu_label").GetString());
+        Assert.Equal("Squeezyで圧縮", labels["ja"].GetProperty("general.context_menu_label").GetString());
+        foreach (var (language, texts) in labels)
+        {
+            var label = texts.GetProperty("general.context_menu_label").GetString()!;
+            Assert.Contains("Squeezy", label);
+            foreach (var key in new[] { "general.context_menu", "general.context_menu_macos", "general.context_menu_linux", "general.modern_menu_on" })
+                Assert.True(texts.GetProperty(key).GetString()!.Contains(label), $"{language}: {key} doesn't name \"{label}\"");
+        }
+    }
 }
