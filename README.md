@@ -43,9 +43,20 @@ Full plan: see the build plan doc.
 
 ## Current state
 
-This repository holds Filee's source (MIT; its notice is kept in [LICENSE-Filee](LICENSE-Filee)) with the first Squeezy feature added: **Compress to size** for images and PDFs. It isn't renamed yet, so the app and projects are still called Filee.
+This repository holds Filee's source (MIT; its notice is kept in [LICENSE-Filee](LICENSE-Filee)) with Squeezy's first features added. The app shows itself as Squeezy and keeps its own settings, so it runs next to an installed Filee; the code projects are still named `Filee.*`.
 
-- Drop images (JPEG, PNG, WebP and more) or PDFs on Filee and choose **Compress to size**. It asks for a target (50 KB, 100 KB, 500 KB, 1 MB, 2 MB, 10 MB, 25 MB or a typed size) and writes `name-small.ext` under it.
+**Two donuts** (hold the keys, then drag files from Explorer):
+
+| Gesture | Donut | Slices |
+| --- | --- | --- |
+| Ctrl + drag (Option on macOS) | Compressor | Compress to size, Compress image / PDF / video / audio, Half size, Remove metadata, Zip |
+| Ctrl + Shift + drag | Converter | Filee's converters and tools for those files (PNG, JPG, DOCX, XLSX, ...) |
+
+Both gestures can be changed in Settings → Triggers. `BuiltInData.FileeLayout` switches back to Filee's one-donut layout; Filee's own tests run with it on.
+
+**Compress to size:**
+
+- Ctrl + drag images (JPEG, PNG, WebP and more) or PDFs and choose **Compress to size**. It asks for a target (50 KB, 100 KB, 500 KB, 1 MB, 2 MB, 10 MB, 25 MB or a typed size) and writes `name-small.ext` under it.
 - Images: binary search on quality (at most about 7 tries), then a smaller picture if quality 30 still doesn't fit.
 - PDF: a ladder of resolution and quality steps through the built-in compressor and Ghostscript (if installed), keeping the smaller one at each step.
 - If the result isn't smaller, the original is kept.

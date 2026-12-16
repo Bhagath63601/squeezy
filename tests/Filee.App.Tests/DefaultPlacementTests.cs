@@ -56,6 +56,16 @@ public class DefaultPlacementTests(ITestOutputHelper output)
     }
 
     [AvaloniaFact]
+    public void Every_slot_of_squeezys_donuts_runs_on_some_input_of_its_donut()
+    {
+        var report = ClassifyAll(BuiltInData.CreateSqueezyProfiles());
+        var failures = report.Slots.Where(s => !s.Runnable).Select(s =>
+            $"{s.Slot.Label} runs on none of [{string.Join(", ", s.Inputs.Select(i => i.Input.Id))}]; reasons: "
+            + string.Join("; ", s.Inputs.Select(i => $"{i.Input.Id}={i.Reason}")));
+        Assert.True(!failures.Any(), string.Join("\n", failures) + report.Diagnostics);
+    }
+
+    [AvaloniaFact]
     public void No_default_slot_runs_only_as_a_generic_conversion()
     {
         var report = ReportForTest();

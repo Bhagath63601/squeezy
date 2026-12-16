@@ -884,7 +884,29 @@ public static class BuiltInData
     /// <see cref="ProfilesSchema58"/> needs its layout here; a donut added later is added in this method, not to
     /// <see cref="ProfilesSchema58"/>.
     /// </summary>
-    public static List<ToolbarProfile> CreateProfiles()
+    public static List<ToolbarProfile> CreateProfiles() => FileeLayout ? CreateFileeProfiles() : CreateSqueezyProfiles();
+
+    /// <summary>
+    /// True: new and reset libraries get Filee's one-donut layout and the gestures Filee has, as in Filee. Squeezy runs
+    /// with it off (compressor in front, converters behind Ctrl + Shift); Filee's own tests, which check Filee's
+    /// layout, turn it on once as they start.
+    /// </summary>
+    public static bool FileeLayout { get; set; }
+
+    /// <summary>Squeezy's layout: <see cref="CreateFileeProfiles"/> made into the compressor and converter donuts.</summary>
+    public static List<ToolbarProfile> CreateSqueezyProfiles()
+    {
+        var profiles = CreateFileeProfiles();
+        foreach (var profile in profiles)
+            (profile.PresetIds, profile.BackPresetIds) = SqueezyLayout(profile.Id, profile.PresetIds, profile.BackPresetIds ?? []);
+        return profiles;
+    }
+
+    /// <summary>
+    /// Filee's own new-install layout. Settings migrations use it to fill in what a Filee version added, so upgrading
+    /// a library saved by Filee behaves as in Filee; <see cref="CreateProfiles"/> turns it into Squeezy's donuts.
+    /// </summary>
+    public static List<ToolbarProfile> CreateFileeProfiles()
     {
         var profiles = ProfilesSchema58();
         foreach (var profile in profiles)
@@ -937,6 +959,31 @@ public static class BuiltInData
         profiles.Insert(profiles.FindIndex(p => p.Id == "archives") + 1, folders);
         return profiles;
     }
+
+    /// <summary>
+    /// Squeezy's two donuts (see <see cref="Filee.Core.Settings.TriggerGesture.Defaults"/>): the compressor on the front, which Ctrl + drag
+    /// opens, and the converter donut on the back, which Ctrl + Shift + drag opens. The converter donut holds Filee's
+    /// layout (its front, then its back) without the slices the compressor already shows, as many as fit.
+    /// </summary>
+    internal static (List<string> Front, List<string> Back) SqueezyLayout(string profileId, List<string> filee, List<string> fileeBack)
+    {
+        List<string> front = CompressorSlices(profileId);
+        List<string> back = [.. filee.Concat(fileeBack).Distinct().Where(id => !front.Contains(id)).Take(ToolbarProfile.MaxSlices)];
+        return (front, back);
+    }
+
+    /// <summary>What the compressor donut shows for a family of files. Every file can at least be zipped.</summary>
+    internal static List<string> CompressorSlices(string profileId) => profileId switch
+    {
+        "images" => [AskedTargetSize.PresetId, "compress-image", "half-size", "remove-metadata", "zip-all"],
+        "pdf" => [AskedTargetSize.PresetId, "compress-pdf", "remove-metadata", "zip-all"],
+        "video" => ["compress-video", "mp4-720", "remove-metadata", "zip-all"],
+        "audio" => ["compress-audio", "mp3-128", "remove-metadata", "zip-all"],
+        "archives" => ["to-7z", "to-zip"],
+        "folders" => ["zip-all", "to-zip"],
+        "mixed" => [AskedTargetSize.PresetId, "zip-all"],
+        _ => ["zip-all"],
+    };
 
     /// <summary>
     /// The schema 58 layout before the default-slot cleanup. Migrations and old bundles keep these faces, including

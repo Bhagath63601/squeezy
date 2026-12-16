@@ -108,7 +108,13 @@ public sealed class TriggerGesture
     public TriggerGesture Clone() => (TriggerGesture)MemberwiseClone();
 
     /// <summary>Default gestures for the current OS.</summary>
-    public static List<TriggerGesture> Defaults()
+    public static List<TriggerGesture> Defaults() => Defaults(converterDonut: !Presets.BuiltInData.FileeLayout);
+
+    /// <summary>
+    /// Default gestures for the current OS; <paramref name="converterDonut"/> adds Squeezy's modifiers + Shift + drag,
+    /// which opens the converter donut (the back face).
+    /// </summary>
+    public static List<TriggerGesture> Defaults(bool converterDonut)
     {
         // On macOS Ctrl+click means right-click, and Option already means "copy" in Finder.
         var dragModifier = OperatingSystem.IsMacOS() ? ModifierKeys.Alt : ModifierKeys.Ctrl;
@@ -117,7 +123,11 @@ public sealed class TriggerGesture
             : ModifierKeys.Ctrl | ModifierKeys.Alt;
         return
         [
+            // Squeezy: the drag opens the compressor (the donut's front); with Shift too, the converter donut (its back).
             new() { Kind = TriggerKind.Drag, Modifiers = dragModifier, Button = TriggerMouseButton.Left },
+            .. converterDonut
+                ? new TriggerGesture[] { new() { Kind = TriggerKind.Drag, Modifiers = dragModifier | ModifierKeys.Shift, Button = TriggerMouseButton.Left, Face = DonutFace.Back } }
+                : [],
             new() { Kind = TriggerKind.KeyChord, Modifiers = ModifierKeys.Ctrl | ModifierKeys.Alt, Button = TriggerMouseButton.None, Key = "Space" },
             new() { Kind = TriggerKind.Click, Modifiers = connectModifier, Button = TriggerMouseButton.Left, Scope = TriggerScope.Anywhere },
         ];
