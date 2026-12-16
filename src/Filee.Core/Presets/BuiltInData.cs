@@ -961,7 +961,7 @@ public static class BuiltInData
     }
 
     /// <summary>
-    /// Squeezy's two donuts (see <see cref="Filee.Core.Settings.TriggerGesture.Defaults"/>): the compressor on the front, which Ctrl + drag
+    /// Squeezy's two donuts (see <see cref="Filee.Core.Settings.TriggerGesture.Defaults(bool)"/>): the compressor on the front, which Ctrl + drag
     /// opens, and the converter donut on the back, which Ctrl + Shift + drag opens. The converter donut holds Filee's
     /// layout (its front, then its back) without the slices the compressor already shows, as many as fit.
     /// </summary>
