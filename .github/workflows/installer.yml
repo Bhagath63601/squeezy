@@ -2,7 +2,8 @@
 #
 # - Every push to compress-to-size or main, and "Run workflow" on the Actions tab: the installer is kept as the
 #   "squeezy-windows" artifact of the run (Actions tab → the run → Artifacts) for 30 days.
-# - A tag like v0.1.0: the same, plus a GitHub release with the installer, the portable zip and their checksums.
+# - A release published on GitHub (Releases → Draft a new release, with a tag like v0.1.0), or a pushed v* tag: the
+#   same, plus the installer, the portable zip and their checksums attached to that release (created if missing).
 #
 # The installer is not code signed (Squeezy has no certificate yet): Windows SmartScreen warns before it runs
 # ("More info" → "Run anyway"). Setup checks its own payload against the SHA-256 manifest inside it either way.
@@ -13,7 +14,15 @@ on:
   push:
     branches: [compress-to-size, main]
     tags: ['v*']
+  release:
+    types: [published]
   workflow_dispatch:
+
+# Publishing a release on GitHub also creates its tag, which can start a second run for the same tag: they queue
+# here, and the second replaces the files the first attached.
+concurrency:
+  group: installer-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -75,4 +84,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $files = Get-ChildItem Releases -Filter 'Squeezy-*' | ForEach-Object FullName
-          gh release create '${{ github.ref_name }}' @files --title 'Squeezy ${{ steps.version.outputs.value }}' --generate-notes
+          gh release view '${{ github.ref_name }}' *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload '${{ github.ref_name }}' @files --clobber
+          } else {
+            gh release create '${{ github.ref_name }}' @files --title 'Squeezy ${{ steps.version.outputs.value }}' --generate-notes
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

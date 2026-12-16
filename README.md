@@ -84,7 +84,7 @@ dotnet run --project src/Filee.Cli -- convert photo.jpg scan.pdf --target-size 5
 
 Run the tests with `dotnet test`.
 
-**Installer:** the **Installer** workflow (`.github/workflows/installer.yml`) builds it on a Windows machine on every push to `main`. Its runs keep the installer under **Artifacts**. Pushing a tag that starts with `v`, like `v0.1.1`, also publishes a GitHub release with the installer.
+**Installer:** the **Installer** workflow (`.github/workflows/installer.yml`) builds it on a Windows machine on every push to `main`. Its runs keep the installer under **Artifacts**. To release a version, publish a release on GitHub (**Releases → Draft a new release**, with a new tag like `v0.1.1`). The workflow then builds the installer and attaches it to that release. Set the same version in `Directory.Build.props` first.
 
 The code projects are still named `Filee.*`. [NOTES.md](NOTES.md) explains how Squeezy is wired into Filee's code.
 
