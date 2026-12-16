@@ -8,8 +8,6 @@
 
 Squeezy is a drag-and-drop file compressor for Windows. Hold **Ctrl** and drag photos or PDFs from Explorer, and a donut menu opens at your cursor. Drop them on a slice and Squeezy writes a smaller copy, `name-small.jpg` or `name-small.pdf`, next to the original.
 
-It's built on [Filee](https://github.com/KnifeLemon/Filee), the drag-and-drop file converter by KnifeLemon (MIT license).
-
 ## What it does
 
 - **Compress to size:** asks for a target (50 KB, 100 KB, 500 KB, 1 MB, 2 MB, 10 MB, 25 MB or any size you type) and finds the best quality under it. A 4.3 MB photo came out at 49 KB; a 24.6 MB scanned PDF at 1.9 MB.
@@ -17,7 +15,7 @@ It's built on [Filee](https://github.com/KnifeLemon/Filee), the drag-and-drop fi
 - **Compress image, PDF, video or audio** at a set quality, plus Half size, Remove metadata and Zip.
 - **Never worse:** if the result isn't smaller, you get the original back.
 - **Results with Undo:** a pop-up shows the sizes before and after, like "4.3 MB → 49 KB · 99% smaller". Undo moves the new files to the Recycle Bin.
-- **Converters too:** **Ctrl + Shift + drag** opens a second donut with Filee's converters (PDF → Word, image → PNG and many more).
+- **Converters too:** **Ctrl + Shift + drag** opens a second donut with converters (PDF → Word, image → PNG and many more).
 - **Right-click menu:** **Compress with Squeezy** on any file in Explorer.
 
 ## Install
@@ -25,7 +23,7 @@ It's built on [Filee](https://github.com/KnifeLemon/Filee), the drag-and-drop fi
 1. Download `Squeezy-<version>-win-Setup.exe` from the [latest release](https://github.com/Bhagath63601/squeezy/releases/latest).
 2. Run it. The installer isn't code-signed yet, so Windows SmartScreen warns you: click **More info**, then **Run anyway**.
 
-Squeezy runs in the system tray. It installs into its own folder with its own settings, so an installed Filee keeps working alongside it.
+Squeezy runs in the system tray. It installs into its own folder with its own settings.
 
 Some tools download the first time you need them, such as Ghostscript for PDFs or FFmpeg for video. You can also get them in **Settings → Engines**.
 
@@ -34,7 +32,7 @@ Some tools download the first time you need them, such as Ghostscript for PDFs o
 | Hold, then drag files | What opens |
 | --- | --- |
 | **Ctrl** | The compressor donut: Compress to size, Lossless, Compress image / PDF / video / audio, Half size, Remove metadata, Zip |
-| **Ctrl + Shift** | The converter donut: Filee's converters and tools for those files |
+| **Ctrl + Shift** | The converter donut: converters and tools for those files |
 
 Or right-click files in Explorer and choose **Compress with Squeezy**. On Windows 11 it's under **Show more options**; Setup can also add it to the top of the menu, which asks for administrator rights once.
 
@@ -54,7 +52,6 @@ Engines under copyleft licenses (Ghostscript AGPL, FFmpeg builds with GPL parts)
 
 ## Roadmap
 
-- Rename the program file from `Filee.exe` to `Squeezy.exe`.
 - A drop window, for people who'd rather not use the Ctrl + drag gesture.
 - mozjpeg, pngquant and cwebp for smaller lossy images.
 - Office files: shrink their embedded images.
@@ -86,8 +83,8 @@ Run the tests with `dotnet test`.
 
 **Installer:** the **Installer** workflow (`.github/workflows/installer.yml`) builds it on a Windows machine on every push to `main`. Its runs keep the installer under **Artifacts**. To release a version, publish a release on GitHub (**Releases → Draft a new release**, with a new tag like `v0.1.1`). The workflow then builds the installer and attaches it to that release. Set the same version in `Directory.Build.props` first.
 
-The code projects are still named `Filee.*`. [NOTES.md](NOTES.md) explains how Squeezy is wired into Filee's code.
+## Credits and license
 
-## License
+Squeezy is released under the [MIT license](LICENSE).
 
-Squeezy is released under the [MIT license](LICENSE). It contains Filee's code, whose MIT copyright notice is kept in [LICENSE-Filee](LICENSE-Filee).
+Its gesture menu, engine downloader and converters come from [Filee](https://github.com/KnifeLemon/Filee) by KnifeLemon, used under the MIT license ([LICENSE-Filee](LICENSE-Filee)). Thank you!
