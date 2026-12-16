@@ -78,16 +78,16 @@ public class UpdateServiceTests
     {
         using var release = JsonDocument.Parse($$"""
             {"tag_name": "v9.9.9", "assets": [
-              {"name": "Filee-9.9.9-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-SHA256SUMS.txt"},
-              {"name": "Filee-9.9.9-win-Portable.zip", "size": 5, "browser_download_url": "{{Base}}Filee-9.9.9-win-Portable.zip"},
-              {"name": "Filee-9.9.9-win-Setup.exe", "size": 1234, "browser_download_url": "{{Base}}Filee-9.9.9-win-Setup.exe"}
+              {"name": "Squeezy-9.9.9-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-SHA256SUMS.txt"},
+              {"name": "Squeezy-9.9.9-win-Portable.zip", "size": 5, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-Portable.zip"},
+              {"name": "Squeezy-9.9.9-win-Setup.exe", "size": 1234, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-Setup.exe"}
             ]}
             """);
 
         var (installer, checksums) = UpdateService.FindFiles(release.RootElement);
 
-        Assert.Equal(new UpdateService.ReleaseFile("Filee-9.9.9-win-Setup.exe", Base + "Filee-9.9.9-win-Setup.exe", 1234), installer);
-        Assert.Equal("Filee-9.9.9-SHA256SUMS.txt", checksums?.Name);
+        Assert.Equal(new UpdateService.ReleaseFile("Squeezy-9.9.9-win-Setup.exe", Base + "Squeezy-9.9.9-win-Setup.exe", 1234), installer);
+        Assert.Equal("Squeezy-9.9.9-SHA256SUMS.txt", checksums?.Name);
     }
 
     [Fact]
@@ -95,45 +95,45 @@ public class UpdateServiceTests
     {
         using var release = JsonDocument.Parse($$"""
             {"tag_name": "v9.9.9", "assets": [
-              {"name": "Filee-9.9.9-linux-arm64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-linux-arm64-SHA256SUMS.txt"},
-              {"name": "Filee-9.9.9-linux-x64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-linux-x64-SHA256SUMS.txt"},
-              {"name": "Filee-9.9.9-osx-arm64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-osx-arm64-SHA256SUMS.txt"},
-              {"name": "Filee-9.9.9-osx-x64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-osx-x64-SHA256SUMS.txt"},
-              {"name": "Filee-9.9.9-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-SHA256SUMS.txt"},
-              {"name": "Filee-9.9.9-win-Portable.zip", "size": 5000, "browser_download_url": "{{Base}}Filee-9.9.9-win-Portable.zip"},
-              {"name": "Filee-9.9.9-win-Setup.exe", "size": 6000, "browser_download_url": "{{Base}}Filee-9.9.9-win-Setup.exe"}
+              {"name": "Squeezy-9.9.9-linux-arm64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-linux-arm64-SHA256SUMS.txt"},
+              {"name": "Squeezy-9.9.9-linux-x64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-linux-x64-SHA256SUMS.txt"},
+              {"name": "Squeezy-9.9.9-osx-arm64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-osx-arm64-SHA256SUMS.txt"},
+              {"name": "Squeezy-9.9.9-osx-x64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-osx-x64-SHA256SUMS.txt"},
+              {"name": "Squeezy-9.9.9-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-SHA256SUMS.txt"},
+              {"name": "Squeezy-9.9.9-win-Portable.zip", "size": 5000, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-Portable.zip"},
+              {"name": "Squeezy-9.9.9-win-Setup.exe", "size": 6000, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-Setup.exe"}
             ]}
             """);
 
         var (installer, checksums) = UpdateService.FindFiles(release.RootElement);
-        Assert.Equal("Filee-9.9.9-win-Setup.exe", installer?.Name);
-        Assert.Equal("Filee-9.9.9-SHA256SUMS.txt", checksums?.Name);
+        Assert.Equal("Squeezy-9.9.9-win-Setup.exe", installer?.Name);
+        Assert.Equal("Squeezy-9.9.9-SHA256SUMS.txt", checksums?.Name);
     }
 
     // A release as sign-release.ps1 leaves it: x64 and ARM64 Windows files with one checksum file for both, next to the
     // Linux and macOS packages.
     private const string EveryPlatformAssets = $$"""
-          {"name": "Filee-9.9.9-linux-arm64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-linux-arm64-SHA256SUMS.txt"},
-          {"name": "Filee-9.9.9-linux-arm64.tar.gz", "size": 4000, "browser_download_url": "{{Base}}Filee-9.9.9-linux-arm64.tar.gz"},
-          {"name": "Filee-9.9.9-linux-x64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-linux-x64-SHA256SUMS.txt"},
-          {"name": "Filee-9.9.9-linux-x64.tar.gz", "size": 4100, "browser_download_url": "{{Base}}Filee-9.9.9-linux-x64.tar.gz"},
-          {"name": "Filee-9.9.9-osx-arm64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-osx-arm64-SHA256SUMS.txt"},
-          {"name": "Filee-9.9.9-osx-x64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-osx-x64-SHA256SUMS.txt"},
-          {"name": "Filee-9.9.9-SHA256SUMS.txt", "size": 384, "browser_download_url": "{{Base}}Filee-9.9.9-SHA256SUMS.txt"},
-          {"name": "Filee-9.9.9-SHA256SUMS.txt.sig", "size": 89, "browser_download_url": "{{Base}}Filee-9.9.9-SHA256SUMS.txt.sig"},
-          {"name": "Filee-9.9.9-win-Portable.zip", "size": 5000, "browser_download_url": "{{Base}}Filee-9.9.9-win-Portable.zip"},
-          {"name": "Filee-9.9.9-win-Setup.exe", "size": 6000, "browser_download_url": "{{Base}}Filee-9.9.9-win-Setup.exe"},
-          {"name": "Filee-9.9.9-win-arm64-Portable.zip", "size": 5100, "browser_download_url": "{{Base}}Filee-9.9.9-win-arm64-Portable.zip"},
-          {"name": "Filee-9.9.9-win-arm64-Setup.exe", "size": 6100, "browser_download_url": "{{Base}}Filee-9.9.9-win-arm64-Setup.exe"}
+          {"name": "Squeezy-9.9.9-linux-arm64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-linux-arm64-SHA256SUMS.txt"},
+          {"name": "Squeezy-9.9.9-linux-arm64.tar.gz", "size": 4000, "browser_download_url": "{{Base}}Squeezy-9.9.9-linux-arm64.tar.gz"},
+          {"name": "Squeezy-9.9.9-linux-x64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-linux-x64-SHA256SUMS.txt"},
+          {"name": "Squeezy-9.9.9-linux-x64.tar.gz", "size": 4100, "browser_download_url": "{{Base}}Squeezy-9.9.9-linux-x64.tar.gz"},
+          {"name": "Squeezy-9.9.9-osx-arm64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-osx-arm64-SHA256SUMS.txt"},
+          {"name": "Squeezy-9.9.9-osx-x64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-osx-x64-SHA256SUMS.txt"},
+          {"name": "Squeezy-9.9.9-SHA256SUMS.txt", "size": 384, "browser_download_url": "{{Base}}Squeezy-9.9.9-SHA256SUMS.txt"},
+          {"name": "Squeezy-9.9.9-SHA256SUMS.txt.sig", "size": 89, "browser_download_url": "{{Base}}Squeezy-9.9.9-SHA256SUMS.txt.sig"},
+          {"name": "Squeezy-9.9.9-win-Portable.zip", "size": 5000, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-Portable.zip"},
+          {"name": "Squeezy-9.9.9-win-Setup.exe", "size": 6000, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-Setup.exe"},
+          {"name": "Squeezy-9.9.9-win-arm64-Portable.zip", "size": 5100, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-arm64-Portable.zip"},
+          {"name": "Squeezy-9.9.9-win-arm64-Setup.exe", "size": 6100, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-arm64-Setup.exe"}
         """;
 
     private static JsonDocument ReleaseWithEveryPlatform(string extraAssets = "") =>
         JsonDocument.Parse($$"""{"tag_name": "v9.9.9", "assets": [{{EveryPlatformAssets}}{{extraAssets}}]}""");
 
-    // Filee-9.9.9-SHA256SUMS.txt as sign-release.ps1 writes it: the x64 lines, then the ARM64 ones.
+    // Squeezy-9.9.9-SHA256SUMS.txt as sign-release.ps1 writes it: the x64 lines, then the ARM64 ones.
     private static readonly string CombinedSums =
-        $"{new string('a', 64)}  Filee-9.9.9-win-Setup.exe\r\n{new string('b', 64)}  Filee-9.9.9-win-Portable.zip\r\n" +
-        $"{new string('c', 64)}  Filee-9.9.9-win-arm64-Setup.exe\r\n{new string('d', 64)}  Filee-9.9.9-win-arm64-Portable.zip\r\n";
+        $"{new string('a', 64)}  Squeezy-9.9.9-win-Setup.exe\r\n{new string('b', 64)}  Squeezy-9.9.9-win-Portable.zip\r\n" +
+        $"{new string('c', 64)}  Squeezy-9.9.9-win-arm64-Setup.exe\r\n{new string('d', 64)}  Squeezy-9.9.9-win-arm64-Portable.zip\r\n";
 
     [Fact]
     public void X64_windows_takes_the_x64_setup_and_the_windows_checksums()
@@ -142,8 +142,8 @@ public class UpdateServiceTests
 
         var (installer, checksums) = UpdateService.FindFiles(release.RootElement, "win");
 
-        Assert.Equal(new UpdateService.ReleaseFile("Filee-9.9.9-win-Setup.exe", Base + "Filee-9.9.9-win-Setup.exe", 6000), installer);
-        Assert.Equal("Filee-9.9.9-SHA256SUMS.txt", checksums?.Name);
+        Assert.Equal(new UpdateService.ReleaseFile("Squeezy-9.9.9-win-Setup.exe", Base + "Squeezy-9.9.9-win-Setup.exe", 6000), installer);
+        Assert.Equal("Squeezy-9.9.9-SHA256SUMS.txt", checksums?.Name);
         Assert.Equal(new string('a', 64), UpdateService.ParseChecksum(CombinedSums, installer!.Name));
     }
 
@@ -154,8 +154,8 @@ public class UpdateServiceTests
 
         var (installer, checksums) = UpdateService.FindFiles(release.RootElement, "win-arm64");
 
-        Assert.Equal(new UpdateService.ReleaseFile("Filee-9.9.9-win-arm64-Setup.exe", Base + "Filee-9.9.9-win-arm64-Setup.exe", 6100), installer);
-        Assert.Equal(new UpdateService.ReleaseFile("Filee-9.9.9-SHA256SUMS.txt", Base + "Filee-9.9.9-SHA256SUMS.txt", 384), checksums);
+        Assert.Equal(new UpdateService.ReleaseFile("Squeezy-9.9.9-win-arm64-Setup.exe", Base + "Squeezy-9.9.9-win-arm64-Setup.exe", 6100), installer);
+        Assert.Equal(new UpdateService.ReleaseFile("Squeezy-9.9.9-SHA256SUMS.txt", Base + "Squeezy-9.9.9-SHA256SUMS.txt", 384), checksums);
         Assert.Equal(new string('c', 64), UpdateService.ParseChecksum(CombinedSums, installer!.Name));
     }
 
@@ -167,10 +167,10 @@ public class UpdateServiceTests
         // The ARM64 build's own sums file (CI's package): a release doesn't ship it, but if one were attached after
         // the Windows one, neither target may take it.
         using var release = ReleaseWithEveryPlatform($$"""
-            , {"name": "Filee-9.9.9-win-arm64-SHA256SUMS.txt", "size": 199, "browser_download_url": "{{Base}}Filee-9.9.9-win-arm64-SHA256SUMS.txt"}
+            , {"name": "Squeezy-9.9.9-win-arm64-SHA256SUMS.txt", "size": 199, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-arm64-SHA256SUMS.txt"}
             """);
 
-        Assert.Equal("Filee-9.9.9-SHA256SUMS.txt", UpdateService.FindFiles(release.RootElement, target).Checksums?.Name);
+        Assert.Equal("Squeezy-9.9.9-SHA256SUMS.txt", UpdateService.FindFiles(release.RootElement, target).Checksums?.Name);
     }
 
     /// <summary>FindFiles as Filee 2.4.0 and older have it (v2.4.0 UpdateService.cs), for Windows.</summary>
@@ -196,15 +196,15 @@ public class UpdateServiceTests
 
         var (installer, checksums) = FindFilesLikeFilee240(release.RootElement);
 
-        Assert.Equal("Filee-9.9.9-win-Setup.exe", installer);
-        Assert.Equal("Filee-9.9.9-SHA256SUMS.txt", checksums);
+        Assert.Equal("Squeezy-9.9.9-win-Setup.exe", installer);
+        Assert.Equal("Squeezy-9.9.9-SHA256SUMS.txt", checksums);
         Assert.Equal(new string('a', 64), UpdateService.ParseChecksum(CombinedSums, installer));
 
         // Why the ARM64 hashes share the file: a separate one listed after it would be 2.4.0's pick, without the x64 Setup.
         using var separate = ReleaseWithEveryPlatform($$"""
-            , {"name": "Filee-9.9.9-win-arm64-SHA256SUMS.txt", "size": 199, "browser_download_url": "{{Base}}Filee-9.9.9-win-arm64-SHA256SUMS.txt"}
+            , {"name": "Squeezy-9.9.9-win-arm64-SHA256SUMS.txt", "size": 199, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-arm64-SHA256SUMS.txt"}
             """);
-        Assert.Equal("Filee-9.9.9-win-arm64-SHA256SUMS.txt", FindFilesLikeFilee240(separate.RootElement).Checksums);
+        Assert.Equal("Squeezy-9.9.9-win-arm64-SHA256SUMS.txt", FindFilesLikeFilee240(separate.RootElement).Checksums);
     }
 
     [Fact]
@@ -214,13 +214,13 @@ public class UpdateServiceTests
 
         var (installer, checksums) = UpdateService.FindFiles(release.RootElement, "linux-arm64");
 
-        Assert.Equal("Filee-9.9.9-linux-arm64.tar.gz", installer?.Name);
-        Assert.Equal("Filee-9.9.9-linux-arm64-SHA256SUMS.txt", checksums?.Name);
+        Assert.Equal("Squeezy-9.9.9-linux-arm64.tar.gz", installer?.Name);
+        Assert.Equal("Squeezy-9.9.9-linux-arm64-SHA256SUMS.txt", checksums?.Name);
     }
 
     [Theory]
-    [InlineData("win-portable", "Filee-9.9.9-win-Portable.zip", "Filee-9.9.9-SHA256SUMS.txt")]
-    [InlineData("win-arm64-portable", "Filee-9.9.9-win-arm64-Portable.zip", "Filee-9.9.9-SHA256SUMS.txt")]
+    [InlineData("win-portable", "Squeezy-9.9.9-win-Portable.zip", "Squeezy-9.9.9-SHA256SUMS.txt")]
+    [InlineData("win-arm64-portable", "Squeezy-9.9.9-win-arm64-Portable.zip", "Squeezy-9.9.9-SHA256SUMS.txt")]
     public void Windows_portable_takes_portable_zip_and_shared_windows_checksums(string target, string expectedInstaller, string expectedSums)
     {
         using var release = ReleaseWithEveryPlatform();
@@ -236,10 +236,10 @@ public class UpdateServiceTests
     {
         using var release = JsonDocument.Parse($$"""
             {"tag_name": "v9.9.9", "assets": [
-              {"name": "Filee-9.9.9-linux-x64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-linux-x64-SHA256SUMS.txt"},
-              {"name": "Filee-9.9.9-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Filee-9.9.9-SHA256SUMS.txt"},
-              {"name": "Filee-9.9.9-win-Portable.zip", "size": 5000, "browser_download_url": "{{Base}}Filee-9.9.9-win-Portable.zip"},
-              {"name": "Filee-9.9.9-win-Setup.exe", "size": 6000, "browser_download_url": "{{Base}}Filee-9.9.9-win-Setup.exe"}
+              {"name": "Squeezy-9.9.9-linux-x64-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-linux-x64-SHA256SUMS.txt"},
+              {"name": "Squeezy-9.9.9-SHA256SUMS.txt", "size": 189, "browser_download_url": "{{Base}}Squeezy-9.9.9-SHA256SUMS.txt"},
+              {"name": "Squeezy-9.9.9-win-Portable.zip", "size": 5000, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-Portable.zip"},
+              {"name": "Squeezy-9.9.9-win-Setup.exe", "size": 6000, "browser_download_url": "{{Base}}Squeezy-9.9.9-win-Setup.exe"}
             ]}
             """);
 
@@ -258,7 +258,7 @@ public class UpdateServiceTests
     {
         using var empty = JsonDocument.Parse("""{"tag_name": "v9.9.9"}""");
         using var http = JsonDocument.Parse("""
-            {"assets": [{"name": "Filee-9.9.9-win-Setup.exe", "size": 1, "browser_download_url": "http://example.test/a.exe"}]}
+            {"assets": [{"name": "Squeezy-9.9.9-win-Setup.exe", "size": 1, "browser_download_url": "http://example.test/a.exe"}]}
             """);
 
         Assert.Equal((null, null), UpdateService.FindFiles(empty.RootElement));
@@ -269,12 +269,12 @@ public class UpdateServiceTests
     public void Checksum_lines_are_matched_by_file_name()
     {
         var hash = new string('A', 64);
-        var sums = $"{new string('1', 64)}  Filee-9.9.9-win-Portable.zip\r\n{hash}  Filee-9.9.9-win-Setup.exe\r\n";
+        var sums = $"{new string('1', 64)}  Squeezy-9.9.9-win-Portable.zip\r\n{hash}  Squeezy-9.9.9-win-Setup.exe\r\n";
 
-        Assert.Equal(hash.ToLowerInvariant(), UpdateService.ParseChecksum(sums, "Filee-9.9.9-win-Setup.exe"));
-        Assert.Equal(hash.ToLowerInvariant(), UpdateService.ParseChecksum($"{hash} *Filee-9.9.9-win-Setup.exe", "Filee-9.9.9-win-Setup.exe"));
-        Assert.Null(UpdateService.ParseChecksum(sums, "Filee-9.9.8-win-Setup.exe"));
-        Assert.Null(UpdateService.ParseChecksum("tooshort  Filee-9.9.9-win-Setup.exe", "Filee-9.9.9-win-Setup.exe"));
+        Assert.Equal(hash.ToLowerInvariant(), UpdateService.ParseChecksum(sums, "Squeezy-9.9.9-win-Setup.exe"));
+        Assert.Equal(hash.ToLowerInvariant(), UpdateService.ParseChecksum($"{hash} *Squeezy-9.9.9-win-Setup.exe", "Squeezy-9.9.9-win-Setup.exe"));
+        Assert.Null(UpdateService.ParseChecksum(sums, "Squeezy-9.9.8-win-Setup.exe"));
+        Assert.Null(UpdateService.ParseChecksum("tooshort  Squeezy-9.9.9-win-Setup.exe", "Squeezy-9.9.9-win-Setup.exe"));
     }
 
     [Fact]
@@ -284,12 +284,12 @@ public class UpdateServiceTests
         var network = new FakeRelease(installer, Sha256(installer));
         var updates = Updates(network, installer.Length);
         var folder = TempFolder();
-        File.WriteAllText(Path.Combine(folder, "Filee-9.9.8-win-Setup.exe"), "an older download");
+        File.WriteAllText(Path.Combine(folder, "Squeezy-9.9.8-win-Setup.exe"), "an older download");
         var progress = new List<int>();
 
         var path = await updates.DownloadInstallerAsync(folder, new SyncProgress(progress.Add), TestContext.Current.CancellationToken);
 
-        Assert.Equal(Path.Combine(folder, "Filee-9.9.9-win-Setup.exe"), path);
+        Assert.Equal(Path.Combine(folder, "Squeezy-9.9.9-win-Setup.exe"), path);
         Assert.Equal(installer, File.ReadAllBytes(path));
         Assert.Equal([path], Directory.GetFiles(folder)); // the older download and the .part file are gone
         Assert.Equal(100, progress[^1]);
@@ -327,7 +327,7 @@ public class UpdateServiceTests
     public async Task Checksum_file_without_the_installer_fails()
     {
         var installer = RandomNumberGenerator.GetBytes(1_000);
-        var updates = Updates(new FakeRelease(installer, Sha256(installer), sumsName: "Filee-9.9.8-win-Setup.exe"), installer.Length);
+        var updates = Updates(new FakeRelease(installer, Sha256(installer), sumsName: "Squeezy-9.9.8-win-Setup.exe"), installer.Length);
 
         await Assert.ThrowsAsync<InvalidDataException>(() =>
             updates.DownloadInstallerAsync(TempFolder(), null, TestContext.Current.CancellationToken));
@@ -357,7 +357,7 @@ public class UpdateServiceTests
     [Fact]
     public void Installer_signed_by_the_same_publisher_is_kept()
     {
-        var path = Path.Combine(TempFolder(), "Filee-9.9.9-win-Setup.exe");
+        var path = Path.Combine(TempFolder(), "Squeezy-9.9.9-win-Setup.exe");
         File.WriteAllText(path, "setup");
 
         Signed(Publisher, Publisher).CheckPublisher(path);
@@ -368,7 +368,7 @@ public class UpdateServiceTests
     [Fact]
     public void Installer_signed_with_a_renewed_certificate_of_the_same_publisher_is_kept()
     {
-        var path = Path.Combine(TempFolder(), "Filee-9.9.9-win-Setup.exe");
+        var path = Path.Combine(TempFolder(), "Squeezy-9.9.9-win-Setup.exe");
         File.WriteAllText(path, "setup");
 
         Signed(Publisher, Publisher with { KeySha256 = new string('b', 64) }).CheckPublisher(path);
@@ -382,7 +382,7 @@ public class UpdateServiceTests
     [InlineData(null)] // not signed, or signed with a certificate Windows does not trust
     public void Installer_signed_by_anyone_else_is_thrown_away(string? who)
     {
-        var path = Path.Combine(TempFolder(), "Filee-9.9.9-win-Setup.exe");
+        var path = Path.Combine(TempFolder(), "Squeezy-9.9.9-win-Setup.exe");
         File.WriteAllText(path, "setup");
         var signer = who switch
         {
@@ -400,7 +400,7 @@ public class UpdateServiceTests
     {
         // Offline or behind a proxy, the signature is fine but the certificate authority can't be asked: the
         // installer is still thrown away, and the log says why instead of blaming the publisher.
-        var path = Path.Combine(TempFolder(), "Filee-9.9.9-win-Setup.exe");
+        var path = Path.Combine(TempFolder(), "Squeezy-9.9.9-win-Setup.exe");
         File.WriteAllText(path, "setup");
         var updates = new UpdateService(NullLogger<UpdateService>.Instance, new FakeNetwork("no network"))
         {
@@ -437,7 +437,7 @@ public class UpdateServiceTests
     public void Unsigned_copy_keeps_to_the_checksum()
     {
         // Built from source: there is no publisher to compare with, so the installer is not refused for its signature.
-        var path = Path.Combine(TempFolder(), "Filee-9.9.9-win-Setup.exe");
+        var path = Path.Combine(TempFolder(), "Squeezy-9.9.9-win-Setup.exe");
         File.WriteAllText(path, "setup");
 
         Signed(null, null).CheckPublisher(path);
@@ -480,8 +480,8 @@ public class UpdateServiceTests
     private static UpdateService Updates(FakeRelease network, long installerSize)
     {
         var updates = new UpdateService(NullLogger<UpdateService>.Instance, network);
-        updates.UseRelease(new UpdateService.ReleaseFile("Filee-9.9.9-win-Setup.exe", Base + "Filee-9.9.9-win-Setup.exe", installerSize),
-            new UpdateService.ReleaseFile("Filee-9.9.9-SHA256SUMS.txt", Base + "Filee-9.9.9-SHA256SUMS.txt", 100));
+        updates.UseRelease(new UpdateService.ReleaseFile("Squeezy-9.9.9-win-Setup.exe", Base + "Squeezy-9.9.9-win-Setup.exe", installerSize),
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-SHA256SUMS.txt", Base + "Squeezy-9.9.9-SHA256SUMS.txt", 100));
         return updates;
     }
 
@@ -501,7 +501,7 @@ public class UpdateServiceTests
     }
 
     /// <summary>Serves a release's checksum file and installer.</summary>
-    private sealed class FakeRelease(byte[] installer, string hash, string sumsName = "Filee-9.9.9-win-Setup.exe",
+    private sealed class FakeRelease(byte[] installer, string hash, string sumsName = "Squeezy-9.9.9-win-Setup.exe",
         HttpStatusCode installerStatus = HttpStatusCode.OK) : HttpMessageHandler
     {
         public int InstallerRequests { get; private set; }
@@ -512,7 +512,7 @@ public class UpdateServiceTests
             if (url.EndsWith("SHA256SUMS.txt", StringComparison.Ordinal))
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
                 {
-                    Content = new StringContent($"{new string('1', 64)}  Filee-9.9.9-win-Portable.zip\n{hash}  {sumsName}\n", Encoding.ASCII),
+                    Content = new StringContent($"{new string('1', 64)}  Squeezy-9.9.9-win-Portable.zip\n{hash}  {sumsName}\n", Encoding.ASCII),
                 });
             if (url.EndsWith("-win-Setup.exe", StringComparison.Ordinal))
             {
@@ -544,14 +544,14 @@ public class UpdateServiceTests
     {
         // An earlier check found 9.9.9; 9.9.10 came out before Update was pressed.
         var updates = new UpdateService(NullLogger<UpdateService>.Instance, new LatestRelease("v9.9.10")) { TargetPlatform = "win" };
-        updates.UseRelease(new UpdateService.ReleaseFile("Filee-9.9.9-win-Setup.exe", Base + "Filee-9.9.9-win-Setup.exe", 1),
-            new UpdateService.ReleaseFile("Filee-9.9.9-SHA256SUMS.txt", Base + "Filee-9.9.9-SHA256SUMS.txt", 1));
+        updates.UseRelease(new UpdateService.ReleaseFile("Squeezy-9.9.9-win-Setup.exe", Base + "Squeezy-9.9.9-win-Setup.exe", 1),
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-SHA256SUMS.txt", Base + "Squeezy-9.9.9-SHA256SUMS.txt", 1));
         var announced = 0;
         updates.UpdateFound += (_, _) => announced++;
 
         Assert.True(await updates.RefreshAsync(announce: false));
 
-        Assert.Equal("Filee-9.9.10-win-Setup.exe", updates.Installer!.Name);
+        Assert.Equal("Squeezy-9.9.10-win-Setup.exe", updates.Installer!.Name);
         Assert.Equal("9.9.10", updates.LatestVersion);
         Assert.Equal(0, announced); // no second notice while updating
     }
@@ -654,8 +654,8 @@ public class UpdateServiceTests
             var version = tag.TrimStart('v');
             var json = $$"""
                 {"tag_name":"{{tag}}","prerelease":{{(preRelease ? "true" : "false")}},"draft":{{(draft ? "true" : "false")}},"assets":[
-                  {"name":"Filee-{{version}}-win-Setup.exe","browser_download_url":"{{Base}}Filee-{{version}}-win-Setup.exe","size":1234},
-                  {"name":"Filee-{{version}}-SHA256SUMS.txt","browser_download_url":"{{Base}}Filee-{{version}}-SHA256SUMS.txt","size":100}]}
+                  {"name":"Squeezy-{{version}}-win-Setup.exe","browser_download_url":"{{Base}}Squeezy-{{version}}-win-Setup.exe","size":1234},
+                  {"name":"Squeezy-{{version}}-SHA256SUMS.txt","browser_download_url":"{{Base}}Squeezy-{{version}}-SHA256SUMS.txt","size":100}]}
                 """;
             return Task.FromResult(request.RequestUri!.AbsolutePath.EndsWith("/releases/latest", StringComparison.Ordinal)
                 ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(json, Encoding.UTF8, "application/json") }
@@ -726,32 +726,32 @@ public class UpdateServiceTests
     {
         using var release = JsonDocument.Parse($$"""
             {"tag_name": "v1.2.3", "assets": [
-              {"name": "Filee-1.2.3-SHA256SUMS.txt", "size": 100, "browser_download_url": "{{Base}}Filee-1.2.3-SHA256SUMS.txt"},
-              {"name": "Filee-1.2.3-win-Setup.exe", "size": 1200, "browser_download_url": "{{Base}}Filee-1.2.3-win-Setup.exe"},
-              {"name": "Filee-1.2.3-linux-x64.tar.gz", "size": 2000, "browser_download_url": "{{Base}}Filee-1.2.3-linux-x64.tar.gz"},
-              {"name": "Filee-1.2.3-linux-x64-SHA256SUMS.txt", "size": 90, "browser_download_url": "{{Base}}Filee-1.2.3-linux-x64-SHA256SUMS.txt"},
-              {"name": "Filee-1.2.3-linux-arm64.tar.gz", "size": 1900, "browser_download_url": "{{Base}}Filee-1.2.3-linux-arm64.tar.gz"},
-              {"name": "Filee-1.2.3-linux-arm64-SHA256SUMS.txt", "size": 92, "browser_download_url": "{{Base}}Filee-1.2.3-linux-arm64-SHA256SUMS.txt"},
-              {"name": "Filee-1.2.3-osx-arm64.tar.gz", "size": 1800, "browser_download_url": "{{Base}}Filee-1.2.3-osx-arm64.tar.gz"},
-              {"name": "Filee-1.2.3-osx-arm64-SHA256SUMS.txt", "size": 88, "browser_download_url": "{{Base}}Filee-1.2.3-osx-arm64-SHA256SUMS.txt"}
+              {"name": "Squeezy-1.2.3-SHA256SUMS.txt", "size": 100, "browser_download_url": "{{Base}}Squeezy-1.2.3-SHA256SUMS.txt"},
+              {"name": "Squeezy-1.2.3-win-Setup.exe", "size": 1200, "browser_download_url": "{{Base}}Squeezy-1.2.3-win-Setup.exe"},
+              {"name": "Squeezy-1.2.3-linux-x64.tar.gz", "size": 2000, "browser_download_url": "{{Base}}Squeezy-1.2.3-linux-x64.tar.gz"},
+              {"name": "Squeezy-1.2.3-linux-x64-SHA256SUMS.txt", "size": 90, "browser_download_url": "{{Base}}Squeezy-1.2.3-linux-x64-SHA256SUMS.txt"},
+              {"name": "Squeezy-1.2.3-linux-arm64.tar.gz", "size": 1900, "browser_download_url": "{{Base}}Squeezy-1.2.3-linux-arm64.tar.gz"},
+              {"name": "Squeezy-1.2.3-linux-arm64-SHA256SUMS.txt", "size": 92, "browser_download_url": "{{Base}}Squeezy-1.2.3-linux-arm64-SHA256SUMS.txt"},
+              {"name": "Squeezy-1.2.3-osx-arm64.tar.gz", "size": 1800, "browser_download_url": "{{Base}}Squeezy-1.2.3-osx-arm64.tar.gz"},
+              {"name": "Squeezy-1.2.3-osx-arm64-SHA256SUMS.txt", "size": 88, "browser_download_url": "{{Base}}Squeezy-1.2.3-osx-arm64-SHA256SUMS.txt"}
             ]}
             """);
 
         var (installerX64, sumsX64) = UpdateService.FindFiles(release.RootElement, "linux-x64");
-        Assert.Equal("Filee-1.2.3-linux-x64.tar.gz", installerX64?.Name);
-        Assert.Equal("Filee-1.2.3-linux-x64-SHA256SUMS.txt", sumsX64?.Name);
+        Assert.Equal("Squeezy-1.2.3-linux-x64.tar.gz", installerX64?.Name);
+        Assert.Equal("Squeezy-1.2.3-linux-x64-SHA256SUMS.txt", sumsX64?.Name);
 
         var (installerArm64, sumsArm64) = UpdateService.FindFiles(release.RootElement, "linux-arm64");
-        Assert.Equal("Filee-1.2.3-linux-arm64.tar.gz", installerArm64?.Name);
-        Assert.Equal("Filee-1.2.3-linux-arm64-SHA256SUMS.txt", sumsArm64?.Name);
+        Assert.Equal("Squeezy-1.2.3-linux-arm64.tar.gz", installerArm64?.Name);
+        Assert.Equal("Squeezy-1.2.3-linux-arm64-SHA256SUMS.txt", sumsArm64?.Name);
 
         var (installerWin, sumsWin) = UpdateService.FindFiles(release.RootElement, "win");
-        Assert.Equal("Filee-1.2.3-win-Setup.exe", installerWin?.Name);
-        Assert.Equal("Filee-1.2.3-SHA256SUMS.txt", sumsWin?.Name);
+        Assert.Equal("Squeezy-1.2.3-win-Setup.exe", installerWin?.Name);
+        Assert.Equal("Squeezy-1.2.3-SHA256SUMS.txt", sumsWin?.Name);
 
         var (installerMac, sumsMac) = UpdateService.FindFiles(release.RootElement, "osx-arm64");
-        Assert.Equal("Filee-1.2.3-osx-arm64.tar.gz", installerMac?.Name);
-        Assert.Equal("Filee-1.2.3-osx-arm64-SHA256SUMS.txt", sumsMac?.Name);
+        Assert.Equal("Squeezy-1.2.3-osx-arm64.tar.gz", installerMac?.Name);
+        Assert.Equal("Squeezy-1.2.3-osx-arm64-SHA256SUMS.txt", sumsMac?.Name);
     }
 
     [Fact]
@@ -762,10 +762,10 @@ public class UpdateServiceTests
         var folder = TempFolder();
 
         var updates = new UpdateService(NullLogger<UpdateService>.Instance, new FakeUnixRelease(
-            installerData, hash, sumsArtifact: "Filee-1.2.3-linux-arm64.tar.gz"));
+            installerData, hash, sumsArtifact: "Squeezy-1.2.3-linux-arm64.tar.gz"));
         updates.UseRelease(
-            new UpdateService.ReleaseFile("Filee-1.2.3-linux-x64.tar.gz", Base + "Filee-1.2.3-linux-x64.tar.gz", installerData.Length),
-            new UpdateService.ReleaseFile("Filee-1.2.3-linux-x64-SHA256SUMS.txt", Base + "Filee-1.2.3-linux-x64-SHA256SUMS.txt", 100));
+            new UpdateService.ReleaseFile("Squeezy-1.2.3-linux-x64.tar.gz", Base + "Squeezy-1.2.3-linux-x64.tar.gz", installerData.Length),
+            new UpdateService.ReleaseFile("Squeezy-1.2.3-linux-x64-SHA256SUMS.txt", Base + "Squeezy-1.2.3-linux-x64-SHA256SUMS.txt", 100));
 
         await Assert.ThrowsAsync<InvalidDataException>(() =>
             updates.DownloadInstallerAsync(folder, null, TestContext.Current.CancellationToken));
@@ -780,15 +780,15 @@ public class UpdateServiceTests
 
         var tarBytes = CreateTarGz(writer =>
         {
-            AddFileEntry(writer, "Filee-1.0.0-linux-x64/Filee", "#!/bin/sh\necho app\n");
-            AddFileEntry(writer, "Filee-1.0.0-linux-x64/install.sh", "#!/bin/sh\necho installer\n");
-            AddFileEntry(writer, "Filee-1.0.0-linux-x64/filee.png", "fake png data");
+            AddFileEntry(writer, "Squeezy-1.0.0-linux-x64/Filee", "#!/bin/sh\necho app\n");
+            AddFileEntry(writer, "Squeezy-1.0.0-linux-x64/install.sh", "#!/bin/sh\necho installer\n");
+            AddFileEntry(writer, "Squeezy-1.0.0-linux-x64/filee.png", "fake png data");
         });
         File.WriteAllBytes(archiveFile, tarBytes);
 
         var payloadDir = UpdateService.ExtractLinuxArchive(archiveFile, destFolder);
 
-        Assert.Equal(Path.Combine(destFolder, "Filee-1.0.0-linux-x64"), payloadDir);
+        Assert.Equal(Path.Combine(destFolder, "Squeezy-1.0.0-linux-x64"), payloadDir);
         var installSh = Path.Combine(payloadDir, "install.sh");
         var fileeExe = Path.Combine(payloadDir, "Filee");
         Assert.True(File.Exists(installSh));
@@ -810,7 +810,7 @@ public class UpdateServiceTests
         var folder = TempFolder();
         var archiveFile = Path.Combine(folder, "package.tar.gz");
         var destFolder = Path.Combine(folder, "extracted");
-        var root = "Filee-1.0.0-osx-arm64";
+        var root = "Squeezy-1.0.0-osx-arm64";
         File.WriteAllBytes(archiveFile, CreateTarGz(writer =>
         {
             AddFileEntry(writer, $"{root}/install.sh", "#!/bin/sh\nexit 0\n", UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
@@ -833,7 +833,7 @@ public class UpdateServiceTests
         var folder = TempFolder();
         var source = Path.Combine(folder, "source");
         var destFolder = Path.Combine(folder, "extracted");
-        var root = "Filee-1.0.0-osx-arm64";
+        var root = "Squeezy-1.0.0-osx-arm64";
         var payload = Path.Combine(source, root);
         Directory.CreateDirectory(Path.Combine(payload, "Filee.app", "Contents", "MacOS"));
         File.WriteAllText(Path.Combine(payload, "install.sh"), "#!/bin/sh\nexit 0\n");
@@ -861,7 +861,7 @@ public class UpdateServiceTests
         var destFolder = Path.Combine(folder, "extracted");
         File.WriteAllBytes(archiveFile, CreateTarGz(writer =>
         {
-            AddSymlinkEntry(writer, "Filee-1.0.0-osx-arm64/escape", "/tmp/outside");
+            AddSymlinkEntry(writer, "Squeezy-1.0.0-osx-arm64/escape", "/tmp/outside");
         }));
 
         Assert.Throws<InvalidDataException>(() => UpdateService.ExtractMacArchive(archiveFile, destFolder));
@@ -908,7 +908,7 @@ public class UpdateServiceTests
 
         var tarBytes = CreateTarGz(writer =>
         {
-            AddSymlinkEntry(writer, "Filee-1.0.0/escape_link", "/etc/passwd");
+            AddSymlinkEntry(writer, "Squeezy-1.0.0/escape_link", "/etc/passwd");
         });
         File.WriteAllBytes(archiveFile, tarBytes);
 
@@ -924,7 +924,7 @@ public class UpdateServiceTests
 
         var tarBytes = CreateTarGz(writer =>
         {
-            AddFileEntry(writer, "Filee-1.0.0/filee.png", "png data");
+            AddFileEntry(writer, "Squeezy-1.0.0/filee.png", "png data");
         });
         File.WriteAllBytes(archiveFile, tarBytes);
 
@@ -936,12 +936,12 @@ public class UpdateServiceTests
     {
         var tarBytes = CreateTarGz(writer =>
         {
-            AddFileEntry(writer, "Filee-9.9.9-linux-x64/Filee", "#!/bin/sh\nexit 0\n");
-            AddFileEntry(writer, "Filee-9.9.9-linux-x64/install.sh", "#!/bin/sh\nexit 0\n");
-            AddFileEntry(writer, "Filee-9.9.9-linux-x64/filee.png", "png data");
+            AddFileEntry(writer, "Squeezy-9.9.9-linux-x64/Filee", "#!/bin/sh\nexit 0\n");
+            AddFileEntry(writer, "Squeezy-9.9.9-linux-x64/install.sh", "#!/bin/sh\nexit 0\n");
+            AddFileEntry(writer, "Squeezy-9.9.9-linux-x64/filee.png", "png data");
         });
         var hash = Sha256(tarBytes);
-        var network = new FakeUnixRelease(tarBytes, hash, "Filee-9.9.9-linux-x64.tar.gz", "9.9.9");
+        var network = new FakeUnixRelease(tarBytes, hash, "Squeezy-9.9.9-linux-x64.tar.gz", "9.9.9");
 
         var mockInstallDir = TempFolder();
 
@@ -952,8 +952,8 @@ public class UpdateServiceTests
             LinuxInstallDirectoryOverride = mockInstallDir,
         };
         updates.UseRelease(
-            new UpdateService.ReleaseFile("Filee-9.9.9-linux-x64.tar.gz", Base + "Filee-9.9.9-linux-x64.tar.gz", tarBytes.Length),
-            new UpdateService.ReleaseFile("Filee-9.9.9-linux-x64-SHA256SUMS.txt", Base + "Filee-9.9.9-linux-x64-SHA256SUMS.txt", 100));
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-linux-x64.tar.gz", Base + "Squeezy-9.9.9-linux-x64.tar.gz", tarBytes.Length),
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-linux-x64-SHA256SUMS.txt", Base + "Squeezy-9.9.9-linux-x64-SHA256SUMS.txt", 100));
 
         var processes = new List<ProcessStartInfo>();
         var shutdownRequested = false;
@@ -992,7 +992,7 @@ public class UpdateServiceTests
     public async Task UpdateAsync_on_macos_downloads_the_matching_archive_and_delegates_to_the_bundle_upgrader()
     {
         Assert.SkipUnless(OperatingSystem.IsMacOS(), "macOS archives require the system tar extractor.");
-        var root = "Filee-9.9.9-osx-arm64";
+        var root = "Squeezy-9.9.9-osx-arm64";
         var tarBytes = CreateTarGz(writer =>
         {
             AddFileEntry(writer, $"{root}/install.sh", "#!/bin/sh\nexit 0\n", UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
@@ -1000,7 +1000,7 @@ public class UpdateServiceTests
             AddFileEntry(writer, $"{root}/Filee.app/Contents/Info.plist", MacInfoPlist);
         });
         var hash = Sha256(tarBytes);
-        var network = new FakeUnixRelease(tarBytes, hash, "Filee-9.9.9-osx-arm64.tar.gz", "9.9.9", "osx-arm64");
+        var network = new FakeUnixRelease(tarBytes, hash, "Squeezy-9.9.9-osx-arm64.tar.gz", "9.9.9", "osx-arm64");
         var bundle = Path.Combine(TempFolder(), "Filee.app");
         var updates = new UpdateService(NullLogger<UpdateService>.Instance, network)
         {
@@ -1009,8 +1009,8 @@ public class UpdateServiceTests
             MacInstallDirectoryOverride = bundle,
         };
         updates.UseRelease(
-            new UpdateService.ReleaseFile("Filee-9.9.9-osx-arm64.tar.gz", Base + "Filee-9.9.9-osx-arm64.tar.gz", tarBytes.Length),
-            new UpdateService.ReleaseFile("Filee-9.9.9-osx-arm64-SHA256SUMS.txt", Base + "Filee-9.9.9-osx-arm64-SHA256SUMS.txt", 100));
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-osx-arm64.tar.gz", Base + "Squeezy-9.9.9-osx-arm64.tar.gz", tarBytes.Length),
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-osx-arm64-SHA256SUMS.txt", Base + "Squeezy-9.9.9-osx-arm64-SHA256SUMS.txt", 100));
 
         var processes = new List<ProcessStartInfo>();
         var shutdownRequested = false;
@@ -1033,12 +1033,12 @@ public class UpdateServiceTests
     {
         var tarBytes = CreateTarGz(writer =>
         {
-            AddFileEntry(writer, "Filee-9.9.9-linux-x64/Filee", "#!/bin/sh\nexit 0\n");
-            AddFileEntry(writer, "Filee-9.9.9-linux-x64/install.sh", "#!/bin/sh\nexit 0\n");
-            AddFileEntry(writer, "Filee-9.9.9-linux-x64/filee.png", "png data");
+            AddFileEntry(writer, "Squeezy-9.9.9-linux-x64/Filee", "#!/bin/sh\nexit 0\n");
+            AddFileEntry(writer, "Squeezy-9.9.9-linux-x64/install.sh", "#!/bin/sh\nexit 0\n");
+            AddFileEntry(writer, "Squeezy-9.9.9-linux-x64/filee.png", "png data");
         });
         var hash = Sha256(tarBytes);
-        var network = new FakeUnixRelease(tarBytes, hash, "Filee-9.9.9-linux-x64.tar.gz", "9.9.9");
+        var network = new FakeUnixRelease(tarBytes, hash, "Squeezy-9.9.9-linux-x64.tar.gz", "9.9.9");
 
         var mockInstallDir = TempFolder();
 
@@ -1049,8 +1049,8 @@ public class UpdateServiceTests
             LinuxInstallDirectoryOverride = mockInstallDir,
         };
         updates.UseRelease(
-            new UpdateService.ReleaseFile("Filee-9.9.9-linux-x64.tar.gz", Base + "Filee-9.9.9-linux-x64.tar.gz", tarBytes.Length),
-            new UpdateService.ReleaseFile("Filee-9.9.9-linux-x64-SHA256SUMS.txt", Base + "Filee-9.9.9-linux-x64-SHA256SUMS.txt", 100));
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-linux-x64.tar.gz", Base + "Squeezy-9.9.9-linux-x64.tar.gz", tarBytes.Length),
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-linux-x64-SHA256SUMS.txt", Base + "Squeezy-9.9.9-linux-x64-SHA256SUMS.txt", 100));
 
         var failedCount = 0;
         updates.UpdateFailed += (_, _) => failedCount++;
@@ -1079,7 +1079,7 @@ public class UpdateServiceTests
             AddZipEntry(archive, "filee.portable", "");
         });
         var hash = Sha256(zipBytes);
-        var network = new FakeArchiveRelease(zipBytes, hash, "Filee-9.9.9-win-Portable.zip", "Filee-9.9.9-SHA256SUMS.txt");
+        var network = new FakeArchiveRelease(zipBytes, hash, "Squeezy-9.9.9-win-Portable.zip", "Squeezy-9.9.9-SHA256SUMS.txt");
 
         var mockInstallDir = TempFolder();
 
@@ -1090,8 +1090,8 @@ public class UpdateServiceTests
             WindowsInstallDirectoryOverride = mockInstallDir,
         };
         updates.UseRelease(
-            new UpdateService.ReleaseFile("Filee-9.9.9-win-Portable.zip", Base + "Filee-9.9.9-win-Portable.zip", zipBytes.Length),
-            new UpdateService.ReleaseFile("Filee-9.9.9-SHA256SUMS.txt", Base + "Filee-9.9.9-SHA256SUMS.txt", 100));
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-win-Portable.zip", Base + "Squeezy-9.9.9-win-Portable.zip", zipBytes.Length),
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-SHA256SUMS.txt", Base + "Squeezy-9.9.9-SHA256SUMS.txt", 100));
 
         var processes = new List<ProcessStartInfo>();
         var shutdownRequested = false;
@@ -1127,7 +1127,7 @@ public class UpdateServiceTests
             AddZipEntry(archive, "filee.portable", "");
         });
         var hash = Sha256(zipBytes);
-        var network = new FakeArchiveRelease(zipBytes, hash, "Filee-9.9.9-win-Portable.zip", "Filee-9.9.9-SHA256SUMS.txt");
+        var network = new FakeArchiveRelease(zipBytes, hash, "Squeezy-9.9.9-win-Portable.zip", "Squeezy-9.9.9-SHA256SUMS.txt");
 
         var mockInstallDir = TempFolder();
 
@@ -1138,8 +1138,8 @@ public class UpdateServiceTests
             WindowsInstallDirectoryOverride = mockInstallDir,
         };
         updates.UseRelease(
-            new UpdateService.ReleaseFile("Filee-9.9.9-win-Portable.zip", Base + "Filee-9.9.9-win-Portable.zip", zipBytes.Length),
-            new UpdateService.ReleaseFile("Filee-9.9.9-SHA256SUMS.txt", Base + "Filee-9.9.9-SHA256SUMS.txt", 100));
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-win-Portable.zip", Base + "Squeezy-9.9.9-win-Portable.zip", zipBytes.Length),
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-SHA256SUMS.txt", Base + "Squeezy-9.9.9-SHA256SUMS.txt", 100));
 
         var failedCount = 0;
         updates.UpdateFailed += (_, _) => failedCount++;
@@ -1233,14 +1233,14 @@ public class UpdateServiceTests
 
         var zipBytes = CreateZip(archive =>
         {
-            AddZipEntry(archive, "Filee-1.0.0-win-Portable/Filee.exe", "fake exe");
-            AddZipEntry(archive, "Filee-1.0.0-win-Portable/filee.portable", "");
+            AddZipEntry(archive, "Squeezy-1.0.0-win-Portable/Filee.exe", "fake exe");
+            AddZipEntry(archive, "Squeezy-1.0.0-win-Portable/filee.portable", "");
         });
         File.WriteAllBytes(archiveFile, zipBytes);
 
         var payloadDir = UpdateService.ExtractZipArchive(archiveFile, destFolder);
 
-        Assert.Equal(Path.Combine(destFolder, "Filee-1.0.0-win-Portable"), payloadDir);
+        Assert.Equal(Path.Combine(destFolder, "Squeezy-1.0.0-win-Portable"), payloadDir);
         Assert.True(File.Exists(Path.Combine(payloadDir, "Filee.exe")));
     }
 
@@ -1757,8 +1757,8 @@ public class UpdateServiceTests
                              | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute;
             var setgidMode = UnixFileMode.SetGroup | UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute
                              | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute;
-            AddFileEntry(writer, "Filee-9.9.9-linux-x64/Filee", "#!/bin/sh\nexit 0\n", setuidMode);
-            AddFileEntry(writer, "Filee-9.9.9-linux-x64/install.sh", "#!/bin/sh\nexit 0\n", setgidMode);
+            AddFileEntry(writer, "Squeezy-9.9.9-linux-x64/Filee", "#!/bin/sh\nexit 0\n", setuidMode);
+            AddFileEntry(writer, "Squeezy-9.9.9-linux-x64/install.sh", "#!/bin/sh\nexit 0\n", setgidMode);
         });
         var archiveFile = Path.Combine(TempFolder(), "payload.tar.gz");
         File.WriteAllBytes(archiveFile, tarBytes);
@@ -2151,7 +2151,7 @@ public class UpdateServiceTests
         }
     }
 
-    private sealed class FakeUnixRelease(byte[] archive, string hash, string sumsArtifact = "Filee-9.9.9-linux-x64.tar.gz",
+    private sealed class FakeUnixRelease(byte[] archive, string hash, string sumsArtifact = "Squeezy-9.9.9-linux-x64.tar.gz",
         string version = "9.9.9", string target = "linux-x64") : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -2161,8 +2161,8 @@ public class UpdateServiceTests
             {
                 var json = $$"""
                     {"tag_name":"v{{version}}","assets":[
-                      {"name":"Filee-{{version}}-{{target}}.tar.gz","browser_download_url":"{{Base}}Filee-{{version}}-{{target}}.tar.gz","size":{{archive.Length}}},
-                      {"name":"Filee-{{version}}-{{target}}-SHA256SUMS.txt","browser_download_url":"{{Base}}Filee-{{version}}-{{target}}-SHA256SUMS.txt","size":100}]}
+                      {"name":"Squeezy-{{version}}-{{target}}.tar.gz","browser_download_url":"{{Base}}Squeezy-{{version}}-{{target}}.tar.gz","size":{{archive.Length}}},
+                      {"name":"Squeezy-{{version}}-{{target}}-SHA256SUMS.txt","browser_download_url":"{{Base}}Squeezy-{{version}}-{{target}}-SHA256SUMS.txt","size":100}]}
                     """;
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
                 {

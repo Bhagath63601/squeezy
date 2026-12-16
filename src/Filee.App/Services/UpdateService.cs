@@ -116,8 +116,8 @@ public sealed partial class UpdateService : ObservableObject
     /// <summary>Release page with every file, including the portable zip.</summary>
     public static string LatestReleaseUrl => RepositoryUrl.TrimEnd('/') + "/releases/latest";
 
-    /// <summary>The website: Squeezy has none yet, so its GitHub repository.</summary>
-    public static string WebsiteUrl => RepositoryUrl;
+    /// <summary>The website: Squeezy has none yet, so its releases page (every version, with its installer).</summary>
+    public static string WebsiteUrl => RepositoryUrl.TrimEnd('/') + "/releases";
 
     /// <summary>
     /// True when this copy was installed by Setup on Windows (uninstall.exe; the Inno Setup installer of 1.x put unins000.exe there),
@@ -785,8 +785,8 @@ public sealed partial class UpdateService : ObservableObject
         _log.LogInformation("{Name} is signed with Filee's update key", checksums.Name);
     }
 
-    /// <summary>"Filee-2.4.0-win-Setup.exe" → 2.4.0.</summary>
-    [GeneratedRegex(@"^Filee-(\d+\.\d+\.\d+)-")]
+    /// <summary>"Squeezy-2.4.0-win-Setup.exe" → 2.4.0.</summary>
+    [GeneratedRegex(@"^Squeezy-(\d+\.\d+\.\d+)-")]
     private static partial Regex VersionInName();
 
     /// <summary>

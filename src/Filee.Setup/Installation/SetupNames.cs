@@ -1,4 +1,6 @@
-// Names Setup shares with Filee 1.x's Inno Setup installer, the app and Windows. Changing one breaks updates.
+// Names Setup shares with the app and Windows. Changing one breaks updates.
+// Squeezy has names of its own (app id, folders, shortcuts), so its Setup never finds, updates or removes an installed
+// Filee, and Filee's never touches Squeezy.
 
 namespace Filee.Setup.Installation;
 
@@ -8,12 +10,12 @@ public static class SetupNames
     /// Inno Setup's AppId of Filee (installer/Filee.iss, 1.x). Apps &amp; Features lists Filee under the uninstall key
     /// "{id}_is1"; Setup keeps that key, so an update from 1.x leaves one entry.
     /// </summary>
-    public const string AppGuid = "C8686E06-8327-40A2-B0F7-3DEDD61D9248";
+    public const string AppGuid = "852EC44E-F6EB-43AB-B920-2388FCCB1437";
 
     public const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\{" + AppGuid + "}_is1";
 
     /// <summary>Filee 1.1 and earlier: Velopack installed it per user and registered it here (HKCU).</summary>
-    public const string VelopackUninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Filee";
+    public const string VelopackUninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Squeezy";
 
     public const string MachineEnvironmentKey = @"SYSTEM\CurrentControlSet\Control\Session Manager\Environment";
     public const string UserEnvironmentKey = "Environment";
@@ -21,8 +23,8 @@ public static class SetupNames
     /// <summary>Filee's startup entry is the value <see cref="AppName"/> here (HKCU; WindowsPlatformServices writes it).</summary>
     public const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
-    public const string AppName = "Filee";
-    public const string Publisher = "Filee contributors";
+    public const string AppName = "Squeezy";
+    public const string Publisher = "Squeezy contributors";
     public const string AppExe = "Filee.exe";
 
     /// <summary>The uninstaller next to Filee.exe (UpdateService.IsInstalled looks for it).</summary>
@@ -38,12 +40,12 @@ public static class SetupNames
     public static readonly IReadOnlyList<string> InnoUninstallerFiles = ["unins000.exe", "unins000.dat", "unins000.msg"];
 
     /// <summary>Start menu and desktop shortcut name.</summary>
-    public const string ShortcutName = "Filee.lnk";
+    public const string ShortcutName = "Squeezy.lnk";
 
     /// <summary>Registry values Setup adds to the uninstall key (Inno Setup kept the same in "Inno Setup: …").</summary>
-    public const string TasksValue = "Filee Setup: Tasks";
-    public const string LanguageValue = "Filee Setup: Language";
-    public const string ScopeValue = "Filee Setup: Scope";
+    public const string TasksValue = "Squeezy Setup: Tasks";
+    public const string LanguageValue = "Squeezy Setup: Language";
+    public const string ScopeValue = "Squeezy Setup: Scope";
     public const string InnoTasksValue = "Inno Setup: Selected Tasks";
     public const string InnoAppPathValue = "Inno Setup: App Path";
     public const string InnoVersionValue = "Inno Setup: Setup Version";

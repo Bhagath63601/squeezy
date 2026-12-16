@@ -37,7 +37,7 @@ public sealed class SqueezyLinksTests
     public void Updates_and_the_website_lead_to_squeezys_repository()
     {
         Assert.Equal("https://github.com/Bhagath63601/squeezy", UpdateService.RepositoryUrl);
-        Assert.Equal(UpdateService.RepositoryUrl, UpdateService.WebsiteUrl);
+        Assert.Equal(UpdateService.RepositoryUrl + "/releases", UpdateService.WebsiteUrl);
         // Filee's tests point MirrorRoot at Filee's server as they start (FileeLayoutForTests); Squeezy starts with none.
         Assert.Contains("internal static string MirrorRoot { get; set; } = \"\";",
             File.ReadAllText(Source("Services/UpdateService.cs")));

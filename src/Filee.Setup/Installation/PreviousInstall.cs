@@ -86,7 +86,8 @@ public sealed record PreviousInstall(
 /// <summary>Filee 1.1 and earlier, installed by Velopack into %LocalAppData%\Filee for one user.</summary>
 public static class VelopackInstall
 {
-    public static string Root(SetupPaths paths) => Path.Combine(paths.LocalAppData, "Filee");
+    // Squeezy never had a Velopack release: its own name, so an installed Filee 1.1 is never taken for one.
+    public static string Root(SetupPaths paths) => Path.Combine(paths.LocalAppData, SetupNames.AppName);
 
     public static bool Exists(SetupPaths paths) =>
         File.Exists(Path.Combine(Root(paths), "Update.exe")) && Directory.Exists(Path.Combine(Root(paths), "current"));

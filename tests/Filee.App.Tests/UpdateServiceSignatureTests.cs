@@ -16,7 +16,7 @@ namespace Filee.App.Tests;
 public class UpdateServiceSignatureTests
 {
     private const string Base = "https://example.test/v9.9.9/";
-    private const string Setup = "Filee-9.9.9-win-Setup.exe";
+    private const string Setup = "Squeezy-9.9.9-win-Setup.exe";
 
     // ───────── SHA256SUMS signed with the update key ─────────
 
@@ -96,11 +96,11 @@ public class UpdateServiceSignatureTests
         // A real, signed checksum file of an old release, attached to a release with a higher tag.
         using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
         var installer = RandomNumberGenerator.GetBytes(1_000);
-        var sums = Sums(installer, "Filee-1.0.0-win-Setup.exe");
+        var sums = Sums(installer, "Squeezy-1.0.0-win-Setup.exe");
         var network = new SignedRelease(installer, sums, Sign(key, sums));
 
         var error = await Assert.ThrowsAsync<UpdateVerificationException>(() =>
-            Updates(network, PublicKey(key), installer.Length, "Filee-1.0.0-win-Setup.exe")
+            Updates(network, PublicKey(key), installer.Length, "Squeezy-1.0.0-win-Setup.exe")
                 .DownloadInstallerAsync(TempFolder(), null, TestContext.Current.CancellationToken));
         Assert.Contains("not a newer version", error.Message);
     }
@@ -123,7 +123,7 @@ public class UpdateServiceSignatureTests
     {
         using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
         var archive = RandomNumberGenerator.GetBytes(1_000);
-        var name = "Filee-9.9.9-linux-x64.tar.gz";
+        var name = "Squeezy-9.9.9-linux-x64.tar.gz";
         var network = new SignedRelease(archive, Sums(archive, name), signature: null);
         var updates = new UpdateService(NullLogger<UpdateService>.Instance, network)
         {
@@ -132,7 +132,7 @@ public class UpdateServiceSignatureTests
             UpdatePublicKey = PublicKey(key),
         };
         updates.UseRelease(new UpdateService.ReleaseFile(name, Base + name, archive.Length),
-            new UpdateService.ReleaseFile("Filee-9.9.9-linux-x64-SHA256SUMS.txt", Base + "Filee-9.9.9-linux-x64-SHA256SUMS.txt", 100));
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-linux-x64-SHA256SUMS.txt", Base + "Squeezy-9.9.9-linux-x64-SHA256SUMS.txt", 100));
         var started = new List<ProcessStartInfo>();
         updates.StartProcess = psi =>
         {
@@ -259,7 +259,7 @@ public class UpdateServiceSignatureTests
     // ───────── Helpers ─────────
 
     private static byte[] Sums(byte[] installer, string name = Setup) =>
-        Encoding.ASCII.GetBytes($"{new string('1', 64)}  Filee-9.9.9-win-Portable.zip\n" +
+        Encoding.ASCII.GetBytes($"{new string('1', 64)}  Squeezy-9.9.9-win-Portable.zip\n" +
                                 $"{Convert.ToHexStringLower(SHA256.HashData(installer))}  {name}\n");
 
     private static string Sign(ECDsa key, byte[] data) => Convert.ToBase64String(key.SignData(data, HashAlgorithmName.SHA256)) + "\n";
@@ -270,7 +270,7 @@ public class UpdateServiceSignatureTests
     {
         var updates = new UpdateService(NullLogger<UpdateService>.Instance, network) { UpdatePublicKey = publicKey };
         updates.UseRelease(new UpdateService.ReleaseFile(name, Base + name, size),
-            new UpdateService.ReleaseFile("Filee-9.9.9-SHA256SUMS.txt", Base + "Filee-9.9.9-SHA256SUMS.txt", 100));
+            new UpdateService.ReleaseFile("Squeezy-9.9.9-SHA256SUMS.txt", Base + "Squeezy-9.9.9-SHA256SUMS.txt", 100));
         return updates;
     }
 
