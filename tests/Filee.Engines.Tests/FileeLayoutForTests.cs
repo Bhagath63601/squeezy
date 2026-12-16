@@ -8,5 +8,9 @@ namespace Filee.Engines.Tests;
 internal static class FileeLayoutForTests
 {
     [ModuleInitializer]
-    internal static void UseFileeLayout() => Filee.Core.Presets.BuiltInData.FileeLayout = true;
+    internal static void UseFileeLayout()
+    {
+        Filee.Core.Presets.BuiltInData.FileeLayout = true;
+        Filee.Engines.Infrastructure.EngineDownloads.MirrorRoot = "https://dl.filee.sh/engines/";
+    }
 }

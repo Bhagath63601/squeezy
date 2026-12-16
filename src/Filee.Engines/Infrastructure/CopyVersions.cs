@@ -130,6 +130,7 @@ public static partial class CopyVersions
         {
             "ffmpeg" => "-hide_banner -version",
             "exiftool" => "-ver",
+            "jpegtran" => "-version",
             _ => "--version",
         };
         try

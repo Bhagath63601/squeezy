@@ -92,6 +92,10 @@ public sealed class EngineEnvironment(string dataDirectory)
         ["whisper"] = [windows ? "whisper-cli.exe" : "whisper-cli"],
         ["exiftool"] = [windows ? "exiftool.exe" : "exiftool"],
         ["upscayl-bin"] = [windows ? "upscayl-bin.exe" : "upscayl-bin"],
+        // Squeezy's lossless engines (Filee.Engines.Compression.LosslessTools).
+        ["jpegtran"] = [windows ? "jpegtran.exe" : "jpegtran"],
+        ["oxipng"] = [windows ? "oxipng.exe" : "oxipng"],
+        ["qpdf"] = [windows ? "qpdf.exe" : "qpdf"],
     };
 
     public static string ProgramName(string name) => OperatingSystem.IsWindows() ? name

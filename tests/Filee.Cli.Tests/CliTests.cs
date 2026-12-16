@@ -2063,7 +2063,7 @@ public sealed class CliTests : IDisposable
         }
         else
         {
-            var catalog = new ConverterCatalog(EngineDownloads.Packages.Select(p => Package(p.Id, false)));
+            var catalog = new ConverterCatalog(EngineDownloads.Packages.Where(p => p.ConverterIds.Count > 0).Select(p => Package(p.Id, false)));
             Assert.Equal(packageIds.Order(), catalog.All.Select(c => c.Id).Order());
             Assert.All(catalog.All, c => Assert.False(catalog.StatusOf(c).IsAvailable));
             var (code, output, errors) = await RunWith(catalog, "formats", "md", "--json");

@@ -96,6 +96,7 @@ public sealed class PdfSharpConverter : IConverter, IPdfMerger, IPdfFinisher, II
 
     private static Task<IReadOnlyList<string>> Convert(ConversionStep step, IProgress<double>? progress, CancellationToken cancellationToken) =>
         step.From != "pdf" ? Task.Run(() => ImageToPdf(step, progress, cancellationToken), cancellationToken)
+        : step.Preset.Pdf.Lossless ? Compression.LosslessTools.PdfAsync(step, progress, cancellationToken, Repack)
         : step.Preset.Pdf.MakesSheets ? Task.Run(() => Sheets(step, progress, cancellationToken), cancellationToken)
         : step.Preset.Pdf is { Compression: PdfCompression.None, RemoveMetadata: true, SplitPages: false, PageRange: "" }
             ? Task.Run(() => WithoutMetadata(step, progress, cancellationToken), cancellationToken)
@@ -282,6 +283,15 @@ public sealed class PdfSharpConverter : IConverter, IPdfMerger, IPdfFinisher, II
     /// "Remove metadata": the whole PDF, opened for changes so links, bookmarks and form fields stay, without its
     /// document information (title, author, subject, keywords, creator, dates) and XMP packets.
     /// </summary>
+    /// <summary>"Lossless" without qpdf: the same document saved again by PDFsharp, its streams compressed.</summary>
+    private static void Repack(string input, string output)
+    {
+        using var document = OpenForChanges(input);
+        document.Options.CompressContentStreams = true;
+        document.Options.NoCompression = false;
+        SaveDated(document, output);
+    }
+
     private static IReadOnlyList<string> WithoutMetadata(ConversionStep step, IProgress<double>? progress, CancellationToken ct)
     {
         using var document = OpenForChanges(step.InputPath, ct);

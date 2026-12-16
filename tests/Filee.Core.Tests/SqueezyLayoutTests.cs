@@ -14,10 +14,10 @@ public sealed class SqueezyLayoutTests
     private static ToolbarProfile Donut(string id) => Squeezy.Single(p => p.Id == id);
 
     [Fact]
-    public void Images_and_pdfs_open_on_compress_to_size_then_their_quality_compressor()
+    public void Images_and_pdfs_open_on_compress_to_size_then_lossless_then_their_quality_compressor()
     {
-        Assert.Equal([AskedTargetSize.PresetId, "compress-image"], Donut("images").PresetIds.Take(2));
-        Assert.Equal([AskedTargetSize.PresetId, "compress-pdf"], Donut("pdf").PresetIds.Take(2));
+        Assert.Equal([AskedTargetSize.PresetId, BuiltInData.LosslessPresetId, "compress-image"], Donut("images").PresetIds.Take(3));
+        Assert.Equal([AskedTargetSize.PresetId, BuiltInData.LosslessPresetId, "compress-pdf"], Donut("pdf").PresetIds.Take(3));
         Assert.Equal("compress-video", Donut("video").PresetIds[0]);
         Assert.Equal("compress-audio", Donut("audio").PresetIds[0]);
     }
@@ -58,5 +58,21 @@ public sealed class SqueezyLayoutTests
         Assert.Equal(DonutFace.Back, drags[1].Face);
         Assert.Equal(drags[0].Modifiers | ModifierKeys.Shift, drags[1].Modifiers);
         Assert.Equal(gestures.Count - 1, TriggerGesture.Defaults(converterDonut: false).Count);
+    }
+
+    [Fact]
+    public void An_existing_library_gets_lossless_after_compress_to_size_on_no_donut()
+    {
+        var presets = BuiltInData.CreatePresets().Where(p => p.Id != BuiltInData.LosslessPresetId).ToList();
+        var profiles = BuiltInData.CreateFileeProfiles();
+        var before = profiles.Select(p => string.Join(",", p.PresetIds)).ToList();
+
+        Assert.True(SettingsMigrations.ApplyToLibrary(122, presets, profiles));
+
+        var at = presets.FindIndex(p => p.Id == AskedTargetSize.PresetId);
+        Assert.Equal(BuiltInData.LosslessPresetId, presets[at + 1].Id);
+        Assert.True(presets[at + 1].Image.Lossless && presets[at + 1].Pdf.Lossless);
+        Assert.Equal(before, profiles.Select(p => string.Join(",", p.PresetIds)));
+        Assert.False(SettingsMigrations.ApplyToLibrary(122, presets, profiles));
     }
 }

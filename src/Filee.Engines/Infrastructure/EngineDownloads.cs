@@ -69,7 +69,15 @@ public static class EngineDownloads
         new("whisper", ["whisper", "whisper-model"], 156_880_105, ["whisper"]),
         // The Metadata tool reads with it and its conversions write with it (Filee.Engines.Metadata).
         new("exiftool", ["exiftool"], 30_000_000, ["exiftool"]),
+        // Squeezy's lossless compression (LosslessTools): no converter of their own, the image and PDF converters
+        // use them when a preset asks for "Lossless". Downloads for Windows x64; elsewhere the system's copies.
+        new("jpegtran", OsDownload(architecture, ["jpegtran", "vcruntime"]), 3_000_000, []),
+        new("oxipng", OsDownload(architecture, ["oxipng", "vcruntime"]), 3_000_000, []),
+        new("qpdf", OsDownload(architecture, ["qpdf"]), 40_000_000, []),
     ];
+
+    private static string[] OsDownload(Architecture architecture, string[] components) =>
+        OperatingSystem.IsWindows() && architecture != Architecture.Arm64 ? components : [];
 
     /// <summary>Total download size of a package in bytes.</summary>
     public static long DownloadSize(EnginePackage package) => package.Components.Sum(c => Components.GetValueOrDefault(c)?.Size ?? 0);
@@ -94,11 +102,14 @@ public static class EngineDownloads
     /// Filee can't change its pinned URL, so when the URL fails the installer takes the file from here. The pinned
     /// SHA-256 is checked either way, so a copy here can't be anything but the pinned file.
     /// </summary>
-    public const string MirrorRoot = "https://dl.filee.sh/engines/";
+    /// <remarks>
+    /// Squeezy has no copy of its own yet: empty, so a failed URL is a failed download. Filee's tests set Filee's.
+    /// </remarks>
+    public static string MirrorRoot { get; set; } = "";
 
     /// <summary>Where Filee's copy of <paramref name="component"/> is: <see cref="MirrorRoot"/>/&lt;sha256&gt;/&lt;file name&gt;.</summary>
-    public static Uri MirrorUrl(EngineComponent component) =>
-        new(MirrorRoot + component.Sha256.ToLowerInvariant() + "/" + Uri.EscapeDataString(FileName(component)));
+    public static Uri? MirrorUrl(EngineComponent component) =>
+        MirrorRoot.Length == 0 ? null : new(MirrorRoot + component.Sha256.ToLowerInvariant() + "/" + Uri.EscapeDataString(FileName(component)));
 
     /// <summary>
     /// The package's downloads as text to copy (#447): per file its name, URL and SHA-256, to fetch them on a computer
@@ -121,6 +132,9 @@ public static class EngineDownloads
                 "ghostscript" => "Install Ghostscript with Homebrew (brew install ghostscript), then check again or select its bin folder.",
                 "tesseract" => "Install Tesseract with Homebrew (brew install tesseract), then check again or select its bin folder.",
                 "exiftool" => "Install ExifTool with Homebrew (brew install exiftool), then check again or select its folder.",
+                "jpegtran" => "Install jpegtran with Homebrew (brew install jpeg-turbo), then check again or select its bin folder.",
+                "oxipng" => "Install oxipng with Homebrew (brew install oxipng), then check again or select its folder.",
+                "qpdf" => "Install qpdf with Homebrew (brew install qpdf), then check again or select its bin folder.",
                 "calibre" => "The calibre Filee downloads needs macOS 14 or later. Install calibre 7.26 from calibre-ebook.com and select its .app folder.",
                 "whisper" => "Install whisper.cpp (brew install whisper-cpp), put whisper-cli and a ggml-*.bin model (e.g. ggml-base.bin) in one folder, and select that folder.",
                 _ => $"No Filee download is available for {RuntimeIdentifier}. Install {package.Id} for this Mac and select its program or .app folder.",
@@ -132,6 +146,9 @@ public static class EngineDownloads
                 "ghostscript" => "Install Ghostscript using your distribution's package manager (Ubuntu/Debian: sudo apt install ghostscript), then check again.",
                 "tesseract" => "Install Tesseract using your distribution's package manager (Ubuntu/Debian: sudo apt install tesseract-ocr), then check again.",
                 "whisper" => "Install or build whisper.cpp, put whisper-cli and a ggml-*.bin model (e.g. ggml-base.bin) in one folder, and select that folder.",
+                "jpegtran" => "Install jpegtran using your distribution's package manager (Ubuntu/Debian: sudo apt install libjpeg-turbo-progs), then check again.",
+                "oxipng" => "Install oxipng using your distribution's package manager (or cargo install oxipng), then check again.",
+                "qpdf" => "Install qpdf using your distribution's package manager (Ubuntu/Debian: sudo apt install qpdf), then check again.",
                 _ => $"No Filee download is available for {RuntimeIdentifier}. Install {package.Id} using your distribution's package manager and select its program folder.",
             };
         return $"No Filee download is available for {RuntimeIdentifier}. Select a compatible installed copy.";

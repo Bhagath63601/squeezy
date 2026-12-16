@@ -49,7 +49,7 @@ This repository holds Filee's source (MIT; its notice is kept in [LICENSE-Filee]
 
 | Gesture | Donut | Slices |
 | --- | --- | --- |
-| Ctrl + drag (Option on macOS) | Compressor | Compress to size, Compress image / PDF / video / audio, Half size, Remove metadata, Zip |
+| Ctrl + drag (Option on macOS) | Compressor | Compress to size, Lossless, Compress image / PDF / video / audio, Half size, Remove metadata, Zip |
 | Ctrl + Shift + drag | Converter | Filee's converters and tools for those files (PNG, JPG, DOCX, XLSX, ...) |
 
 Both gestures can be changed in Settings → Triggers. `BuiltInData.FileeLayout` switches back to Filee's one-donut layout; Filee's own tests run with it on.
@@ -61,6 +61,15 @@ Both gestures can be changed in Settings → Triggers. `BuiltInData.FileeLayout`
 - PDF: a ladder of resolution and quality steps through the built-in compressor and Ghostscript (if installed), keeping the smaller one at each step.
 - If the result isn't smaller, the original is kept.
 - Measured on test files: a 4.3 MB photo became 49 KB; a 24.6 MB 8-page scanned PDF became 1.9 MB.
+
+**Lossless** (smaller, nothing changed):
+
+- Ctrl + drag JPEGs, PNGs or PDFs and choose **Lossless**. It writes `name-small.ext` with the same pixels, pages and metadata.
+- JPEG: jpegtran (optimized tables, progressive). Without it, a JPEG can't be shrunk losslessly and the file is refused with a hint.
+- PNG: oxipng; without it, ImageMagick at zlib's best.
+- PDF: qpdf (object streams, recompressed streams); without it, PDFsharp saves it again.
+- On Windows, Settings → Engines downloads jpegtran, oxipng and qpdf (pinned versions, SHA-256 checked). On Linux and macOS, install them with the package manager or Homebrew.
+- If the result isn't smaller, the original is kept. Measured: a photo −9%, a screenshot PNG −25%; a PDF of already-compressed photos barely changes.
 
 See [NOTES.md](NOTES.md) for how it's wired into Filee and what's left.
 

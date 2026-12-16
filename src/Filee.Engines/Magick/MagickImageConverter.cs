@@ -108,6 +108,9 @@ public sealed class MagickImageConverter(ILogger? logger = null) : IConverter, I
     public Task<IReadOnlyList<string>> ConvertAsync(ConversionStep step, IProgress<double>? progress, CancellationToken cancellationToken) =>
         Task.Run<IReadOnlyList<string>>(async () =>
         {
+            // Squeezy's "Lossless": a JPEG or PNG made smaller with every pixel kept (jpegtran, oxipng).
+            if (Compression.LosslessTools.TakesImage(step))
+                return await Compression.LosslessTools.ImageAsync(step, progress, cancellationToken);
             // An animated cursor as CUR is its first frame as stored, every size and the hotspot, unless the preset
             // changes it; then the hotspot follows the picture into the converted cursor (below).
             if (step.From == "ani" && step.To == "cur" && Ani.KeptAsItIs(step.Preset.Image) && Ani.SaveFirstCursor(step, progress) is { } cursor)

@@ -538,7 +538,20 @@ public static class BuiltInData
             Pdf = { Compression = PdfCompression.Print, MaxSizeMb = 0.05 },
             Output = { FileNamePattern = "{name}-small", OnlyIfSmaller = true },
         },
+        new()
+        {
+            // "Lossless" (Squeezy, added in settings schema 123): smaller with nothing changed. JPEG through jpegtran,
+            // PNG through oxipng, PDF through qpdf (Filee.Engines.Compression.LosslessTools); metadata stays. A result
+            // that isn't smaller is thrown away and the original stands.
+            Id = LosslessPresetId, NameKey = "preset.compress_lossless", TargetFormat = SameAsSource,
+            Image = { Lossless = true, KeepSourceQuality = true, MaxCompression = true, TiffCompression = TiffCompression.Zip },
+            Pdf = { Lossless = true },
+            Output = { FileNamePattern = "{name}-small", OnlyIfSmaller = true },
+        },
     ];
+
+    /// <summary>The "Lossless" preset (<see cref="TargetSizePresets"/>).</summary>
+    public const string LosslessPresetId = "compress-lossless";
 
     /// <summary>
     /// "Searchable PDF": scans and pictures with their text recognized by Tesseract (added in settings schema 40). On no
@@ -975,8 +988,8 @@ public static class BuiltInData
     /// <summary>What the compressor donut shows for a family of files. Every file can at least be zipped.</summary>
     internal static List<string> CompressorSlices(string profileId) => profileId switch
     {
-        "images" => [AskedTargetSize.PresetId, "compress-image", "half-size", "remove-metadata", "zip-all"],
-        "pdf" => [AskedTargetSize.PresetId, "compress-pdf", "remove-metadata", "zip-all"],
+        "images" => [AskedTargetSize.PresetId, LosslessPresetId, "compress-image", "half-size", "remove-metadata", "zip-all"],
+        "pdf" => [AskedTargetSize.PresetId, LosslessPresetId, "compress-pdf", "remove-metadata", "zip-all"],
         "video" => ["compress-video", "mp4-720", "remove-metadata", "zip-all"],
         "audio" => ["compress-audio", "mp3-128", "remove-metadata", "zip-all"],
         "archives" => ["to-7z", "to-zip"],

@@ -1065,6 +1065,13 @@ public sealed class ImageOptions
     public bool MaxCompression { get; set; }
 
     /// <summary>
+    /// "Lossless" (Squeezy): a JPEG or PNG kept in its own format with every pixel as it was. A JPEG is rewritten by
+    /// jpegtran (optimized Huffman tables, progressive), a PNG by oxipng (or ImageMagick at zlib's best without it);
+    /// metadata stays. Other formats are saved at their own quality with the best compression.
+    /// </summary>
+    public bool Lossless { get; set; }
+
+    /// <summary>
     /// JPEG → JPEG at the quality the photo had (ImageMagick's estimate), not at <see cref="Quality"/>: "Remove
     /// metadata" re-encodes the picture as little as it can. Other targets use <see cref="Quality"/>.
     /// </summary>
@@ -1412,6 +1419,12 @@ public sealed class PdfOptions
     /// even at the lowest is refused. Text, fonts and drawings stay as they are.
     /// </summary>
     public double MaxSizeMb { get; set; }
+
+    /// <summary>
+    /// For PDF → PDF, "Lossless" (Squeezy): the same pages, pictures and metadata, packed tighter by qpdf (object
+    /// streams, every stream compressed at zlib's best); without qpdf, PDFsharp saves it with compressed streams.
+    /// </summary>
+    public bool Lossless { get; set; }
 
     /// <summary>Combine all dropped files into one PDF instead of one PDF per file.</summary>
     public bool MergeIntoSingle { get; set; }
