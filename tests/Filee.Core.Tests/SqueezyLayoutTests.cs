@@ -1,0 +1,62 @@
+// Squeezy's donuts: the compressor on the front (Ctrl + drag), Filee's converters on the back (Ctrl + Shift + drag).
+
+using Filee.Core.Presets;
+using Filee.Core.Profiles;
+using Filee.Core.Settings;
+
+namespace Filee.Core.Tests;
+
+public sealed class SqueezyLayoutTests
+{
+    private static readonly List<ToolbarProfile> Squeezy = BuiltInData.CreateSqueezyProfiles();
+    private static readonly List<ToolbarProfile> Filee = BuiltInData.CreateFileeProfiles();
+
+    private static ToolbarProfile Donut(string id) => Squeezy.Single(p => p.Id == id);
+
+    [Fact]
+    public void Images_and_pdfs_open_on_compress_to_size_then_their_quality_compressor()
+    {
+        Assert.Equal([AskedTargetSize.PresetId, "compress-image"], Donut("images").PresetIds.Take(2));
+        Assert.Equal([AskedTargetSize.PresetId, "compress-pdf"], Donut("pdf").PresetIds.Take(2));
+        Assert.Equal("compress-video", Donut("video").PresetIds[0]);
+        Assert.Equal("compress-audio", Donut("audio").PresetIds[0]);
+    }
+
+    [Fact]
+    public void Every_donut_can_at_least_zip_and_holds_only_built_in_presets()
+    {
+        var ids = BuiltInData.CreatePresets().Select(p => p.Id).ToHashSet();
+        foreach (var donut in Squeezy)
+        {
+            Assert.NotEmpty(donut.PresetIds);
+            Assert.True(donut.PresetIds.Contains("zip-all") || donut.Id == "archives", donut.Id);
+            Assert.All(donut.PresetIds.Concat(donut.BackPresetIds!), id => Assert.Contains(id, ids));
+        }
+    }
+
+    [Fact]
+    public void The_converter_donut_is_filees_layout_without_the_compressor_slices()
+    {
+        foreach (var donut in Squeezy)
+        {
+            var filee = Filee.Single(p => p.Id == donut.Id);
+            var expected = filee.PresetIds.Concat(filee.BackPresetIds!).Distinct()
+                .Where(id => !donut.PresetIds.Contains(id)).Take(ToolbarProfile.MaxSlices);
+            Assert.Equal(expected, donut.BackPresetIds!);
+            Assert.True(donut.BackPresetIds!.Count <= ToolbarProfile.MaxSlices, donut.Id);
+        }
+        Assert.Equal(["to-png", "to-jpg", "to-docx", "to-xlsx"], Donut("pdf").BackPresetIds!.Take(4));
+    }
+
+    [Fact]
+    public void Shift_and_the_drag_opens_the_converter_donut()
+    {
+        var gestures = TriggerGesture.Defaults(converterDonut: true);
+        var drags = gestures.Where(g => g.Kind == TriggerKind.Drag).ToList();
+        Assert.Equal(2, drags.Count);
+        Assert.Equal(DonutFace.Front, drags[0].Face);
+        Assert.Equal(DonutFace.Back, drags[1].Face);
+        Assert.Equal(drags[0].Modifiers | ModifierKeys.Shift, drags[1].Modifiers);
+        Assert.Equal(gestures.Count - 1, TriggerGesture.Defaults(converterDonut: false).Count);
+    }
+}

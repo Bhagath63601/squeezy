@@ -1135,7 +1135,7 @@ internal static class SettingsMigrations
                 var at = profiles.FindIndex(p => p.Id == "archives");
                 if (at >= 0) at++;
                 else { at = profiles.FindIndex(p => p.IsFallback); if (at < 0) at = profiles.Count; }
-                profiles.Insert(at, BuiltInData.CreateProfiles().Single(p => p.Id == "folders"));
+                profiles.Insert(at, BuiltInData.CreateFileeProfiles().Single(p => p.Id == "folders"));
                 changed = true;
             }
         }
@@ -1577,7 +1577,7 @@ internal static class SettingsMigrations
         IReadOnlyDictionary<string, List<string>>? storedFronts = null)
     {
         var frozen = BuiltInData.ProfilesSchema58().ToDictionary(p => p.Id);
-        var current = BuiltInData.CreateProfiles().ToDictionary(p => p.Id);
+        var current = BuiltInData.CreateFileeProfiles().ToDictionary(p => p.Id);
         var ids = presets.Select(p => p.Id).ToHashSet();
         var changed = false;
         foreach (var profile in profiles.Where(p => p.BackPresetIds is null && frozen.ContainsKey(p.Id)))
@@ -1829,7 +1829,7 @@ internal static class SettingsMigrations
         var changed = false;
         // Extensions checked on a mixed-selection profile only limit that profile; they don't claim files.
         claimed = profiles.Where(p => !p.IsFallback).SelectMany(p => p.Extensions).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var defaults = BuiltInData.CreateProfiles().ToDictionary(p => p.Id);
+        var defaults = BuiltInData.CreateFileeProfiles().ToDictionary(p => p.Id);
         foreach (var profile in profiles.Where(p => !p.IsFallback && defaults.ContainsKey(p.Id)))
         {
             foreach (var extension in defaults[profile.Id].Extensions.Where(e => only is null || only.Contains(e)).Where(claimed.Add))
