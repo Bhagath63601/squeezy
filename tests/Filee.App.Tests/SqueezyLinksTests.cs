@@ -1,4 +1,5 @@
-// Squeezy doesn't send people to Filee's author: no sponsor buttons, no Filee download server, its own website link.
+// Squeezy doesn't send people to Filee's author: no sponsor buttons, no preset gallery, no Filee download server, its
+// own website link.
 
 using System.Xml.Linq;
 using Filee.App.Services;
@@ -18,6 +19,17 @@ public sealed class SqueezyLinksTests
         var buttons = XDocument.Load(Source(layout)).Descendants()
             .Where(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Click") == "OnSponsor").ToList();
         Assert.NotEmpty(buttons);
+        Assert.All(buttons, b => Assert.Equal("False", (string?)b.Attribute("IsVisible")));
+    }
+
+    [Fact]
+    public void The_preset_gallery_buttons_are_hidden()
+    {
+        var buttons = XDocument.Load(Source("Views/Pages/PresetsPage.axaml")).Descendants()
+            .Where(e => e.Name.LocalName == "Button"
+                        && (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2006/xaml")) is "GalleryButton" or "GalleryExportButton")
+            .ToList();
+        Assert.Equal(2, buttons.Count);
         Assert.All(buttons, b => Assert.Equal("False", (string?)b.Attribute("IsVisible")));
     }
 
