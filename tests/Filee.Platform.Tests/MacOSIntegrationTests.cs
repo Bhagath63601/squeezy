@@ -64,7 +64,7 @@ public sealed class MacOSIntegrationTests
         foreach (var (key, value) in permissions)
         {
             Assert.NotEqual(Property(root, key).Value, value);
-            Assert.StartsWith("O Filee ", value);
+            Assert.StartsWith("O Squeezy ", value);
             Assert.True(value.IsNormalized(), $"{language}: {key} is not NFC");
         }
         Assert.Contains(files, permissions["NSAppleEventsUsageDescription"]);
