@@ -1,0 +1,78 @@
+# Builds Squeezy's Windows installer (Squeezy-<version>-win-Setup.exe) on a Windows runner.
+#
+# - Every push to compress-to-size or main, and "Run workflow" on the Actions tab: the installer is kept as the
+#   "squeezy-windows" artifact of the run (Actions tab → the run → Artifacts) for 30 days.
+# - A tag like v0.1.0: the same, plus a GitHub release with the installer, the portable zip and their checksums.
+#
+# The installer is not code signed (Squeezy has no certificate yet): Windows SmartScreen warns before it runs
+# ("More info" → "Run anyway"). Setup checks its own payload against the SHA-256 manifest inside it either way.
+
+name: Installer
+
+on:
+  push:
+    branches: [compress-to-size, main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Version
+        id: version
+        shell: pwsh
+        run: |
+          $version = if ('${{ github.ref_type }}' -eq 'tag') { '${{ github.ref_name }}'.TrimStart('v') }
+                     else { ([xml](Get-Content Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1 }
+          "value=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Fonts
+        shell: pwsh
+        run: ./build/fetch-fonts.ps1
+
+      - name: Restore Zig toolchain
+        uses: actions/cache@v4
+        with:
+          path: build/.cache/zig-x86_64-windows-0.16.0
+          key: zig-0.16.0-x86_64-windows
+
+      # Install, update and uninstall a stand-in app in a sandbox: Setup's own check, a minute.
+      - name: Check Setup
+        shell: pwsh
+        run: ./build/build-installer.ps1 -CheckOnly
+
+      # The app (self-contained, ReadyToRun) with the Windows 11 menu extension, rhwp, 7-Zip and the C++ runtime, then
+      # Setup with the app appended as a checked payload, and the portable zip.
+      - name: Build installer and portable zip
+        shell: pwsh
+        run: ./build/build-installer.ps1 -Version ${{ steps.version.outputs.value }} -Portable
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: squeezy-windows
+          path: |
+            Releases/Squeezy-*-Setup.exe
+            Releases/Squeezy-*-Portable.zip
+            Releases/Squeezy-*-SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = Get-ChildItem Releases -Filter 'Squeezy-*' | ForEach-Object FullName
+          gh release create '${{ github.ref_name }}' @files --title 'Squeezy ${{ steps.version.outputs.value }}' --generate-notes

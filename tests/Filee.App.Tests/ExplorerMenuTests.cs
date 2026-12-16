@@ -84,7 +84,7 @@ public class ExplorerMenuTests
         Assert.Equal(ExplorerMenuPackage.ClassId, fromSource);
 
         Assert.Contains($"#define LIST_PREFIX L\"{CommandLine.ListFilePrefix}\"", source);
-        Assert.Contains($"#define TITLE_FILE L\"Filee\\\\{ExplorerMenuPackage.TitleFileName}\"", source);
+        Assert.Contains($"#define TITLE_FILE L\"Squeezy\\\\{ExplorerMenuPackage.TitleFileName}\"", source);
     }
 
     [Fact]
@@ -131,8 +131,8 @@ public class ExplorerMenuTests
         // Setup switches an install between x64 and ARM64 in place: same folder, same package version.
         const string folder = @"C:\Program Files\Filee";
         var version = ExplorerMenuPackage.ManifestVersion;
-        var x64 = new ExplorerMenuRegistration.RegisteredPackage($"Filee.ExplorerMenu_{version}_x64__c73vxh346rtay", version, folder, "x64");
-        var arm64 = x64 with { FullName = $"Filee.ExplorerMenu_{version}_arm64__c73vxh346rtay", Architecture = "arm64" };
+        var x64 = new ExplorerMenuRegistration.RegisteredPackage($"Squeezy.ExplorerMenu_{version}_x64__40pyb9bprgm22", version, folder, "x64");
+        var arm64 = x64 with { FullName = $"Squeezy.ExplorerMenu_{version}_arm64__40pyb9bprgm22", Architecture = "arm64" };
 
         Assert.Equal(ModernContextMenuState.On, ExplorerMenuRegistration.StateOf(x64, folder, "x64"));
         Assert.Equal(ModernContextMenuState.On, ExplorerMenuRegistration.StateOf(arm64, folder, "arm64"));
@@ -145,7 +145,7 @@ public class ExplorerMenuTests
         Assert.Equal(RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? "arm64" : "x64", ExplorerMenuRegistration.BuildArchitecture);
 
         var replace = ExplorerMenuRegistration.BuildAddScript(@"C:\Program Files\Filee\FileeExplorerMenu.msix", folder, @"C:\Temp\err.txt", removeFirst: true);
-        Assert.Matches(@"Get-AppxPackage -Name 'Filee\.ExplorerMenu' \| Remove-AppxPackage; Add-AppxPackage ", replace);
+        Assert.Matches(@"Get-AppxPackage -Name 'Squeezy\.ExplorerMenu' \| Remove-AppxPackage; Add-AppxPackage ", replace);
         Assert.DoesNotContain("Remove-AppxPackage", ExplorerMenuRegistration.BuildAddScript(@"C:\a.msix", folder, @"C:\Temp\err.txt"));
     }
 
@@ -166,7 +166,7 @@ public class ExplorerMenuTests
         Assert.DoesNotContain("\"", script);
 
         var remove = ExplorerMenuRegistration.BuildRemoveScript(@"C:\Temp\err.txt");
-        Assert.Contains("Get-AppxPackage -Name 'Filee.ExplorerMenu' | Remove-AppxPackage", remove);
+        Assert.Contains("Get-AppxPackage -Name 'Squeezy.ExplorerMenu' | Remove-AppxPackage", remove);
     }
 
     [Fact]
@@ -257,7 +257,7 @@ public class ExplorerMenuTests
         using var command = NativeCommand.Create(dll);
         // The title comes from the file the app writes into its data folder; without it the English default is used.
         var expectedTitle = ExplorerMenuRegistration.ReadTitle();
-        Assert.Equal(expectedTitle ?? "Convert with Filee", command.GetTitle());
+        Assert.Equal(expectedTitle ?? "Compress with Squeezy", command.GetTitle());
         Assert.Equal(Path.Combine(BuiltFolder, "Filee.exe") + ",0", command.GetIcon(), ignoreCase: true);
         Assert.Equal(ExplorerMenuPackage.ClassId, command.GetCanonicalName());
 

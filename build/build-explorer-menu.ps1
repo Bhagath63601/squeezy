@@ -101,8 +101,8 @@ $rc = Join-Path $obj 'FileeExplorerMenu.rc'
 $defines = "#define FILEE_VERSION_MAJOR $major`r`n#define FILEE_VERSION_MINOR $minor`r`n#define FILEE_VERSION_PATCH $patch`r`n#define FILEE_VERSION_TEXT `"$Version`"`r`n"
 Set-Content -Path $rc -Value ($defines + (Get-Content (Join-Path $source 'FileeExplorerMenu.rc') -Raw)) -Encoding utf8NoBOM -NoNewline
 
-Write-Host "build FileeExplorerMenu.dll $Version ($Architecture)"
-$dll = Join-Path $obj 'FileeExplorerMenu.dll'
+Write-Host "build SqueezyExplorerMenu.dll $Version ($Architecture)"
+$dll = Join-Path $obj 'SqueezyExplorerMenu.dll'
 $target = @{ 'x64' = 'x86_64-windows-gnu'; 'arm64' = 'aarch64-windows-gnu' }[$Architecture]
 # -nostdlib: no C runtime inside explorer.exe; the entry point is DllMain itself. -s strips symbols.
 $zigArgs = @('cc', '-target', $target, '-shared', '-O2', '-s', '-nostdlib', '-Wall', '-Wextra', '-Werror',
@@ -131,7 +131,7 @@ for ($attempt = 1; ; $attempt++) {
 }
 Copy-Item $dll $Destination -Force
 
-Write-Host "pack FileeExplorerMenu.msix"
+Write-Host "pack SqueezyExplorerMenu.msix"
 $Destination = (Resolve-Path $Destination).Path
 Push-Location $root
 try {

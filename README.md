@@ -75,6 +75,18 @@ Both gestures can be changed in Settings → Triggers. `BuiltInData.FileeLayout`
 
 See [NOTES.md](NOTES.md) for how it's wired into Filee and what's left.
 
+## Install it (Windows)
+
+GitHub builds the installer on a Windows machine (`.github/workflows/installer.yml`) on every push to `compress-to-size` or `main`:
+
+1. Open the repository's **Actions** tab → **Installer** → the newest run with a green check.
+2. Under **Artifacts**, download **squeezy-windows** and unzip it.
+3. Run `Squeezy-<version>-win-Setup.exe`. It isn't code signed yet, so SmartScreen warns: **More info** → **Run anyway**.
+
+Squeezy installs into its own folder (`%LocalAppData%\Programs\Squeezy`, or Program Files for all users) with its own Start menu entry, settings and uninstaller, so an installed Filee stays as it is. Tagging a commit `v0.1.0` (any `v*`) also makes a GitHub release with the installer.
+
+The installer adds **Compress with Squeezy** at the top of the Windows 11 right-click menu (Squeezy's own package, `Squeezy.ExplorerMenu`; registering it asks for administrator rights once), and under "Show more options".
+
 ## Run it
 
 Install the [.NET 10 SDK](https://dotnet.microsoft.com/download), then:

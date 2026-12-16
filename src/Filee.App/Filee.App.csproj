@@ -5,6 +5,8 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>Filee</AssemblyName>
+    <!-- The name Windows shows for the program (Task Manager, "Open with"); the file stays Filee.exe for now. -->
+    <AssemblyTitle>Squeezy</AssemblyTitle>
     <RootNamespace>Filee.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\Icons\filee.ico</ApplicationIcon>

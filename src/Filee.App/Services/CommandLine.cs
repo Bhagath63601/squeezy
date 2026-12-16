@@ -48,8 +48,8 @@ public sealed record CommandLine(
     bool WhatsNew = false,
     string? UpdatedFrom = null)
 {
-    /// <summary>File name prefix of list files written by FileeExplorerMenu.dll (LIST_PREFIX there) into %TEMP%.</summary>
-    public const string ListFilePrefix = "Filee-convert-";
+    /// <summary>File name prefix of list files written by SqueezyExplorerMenu.dll (LIST_PREFIX there) into %TEMP%.</summary>
+    public const string ListFilePrefix = "Squeezy-convert-";
 
     public static CommandLine Parse(IReadOnlyList<string> args)
     {
@@ -155,7 +155,7 @@ public sealed record CommandLine(
         catch (UnauthorizedAccessException) { }
     }
 
-    /// <summary>True for <c>%TEMP%\Filee-convert-*.txt</c>.</summary>
+    /// <summary>True for <c>%TEMP%\Squeezy-convert-*.txt</c>.</summary>
     internal static bool IsOwnListFile(string path)
     {
         try

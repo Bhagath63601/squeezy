@@ -14,15 +14,15 @@ public class UpdateServiceMirrorTests
 {
     private const string GitHub = "https://github.com/KnifeLemon/Filee/releases/download/v9.9.9/";
     private const string Mirror = "https://dl.filee.sh/9.9.9/";
-    private const string Setup = "Filee-9.9.9-win-Setup.exe";
-    private const string SumsName = "Filee-9.9.9-SHA256SUMS.txt";
+    private const string Setup = "Squeezy-9.9.9-win-Setup.exe";
+    private const string SumsName = "Squeezy-9.9.9-SHA256SUMS.txt";
 
     [Theory]
-    [InlineData("win", "Filee-2.5.0-win-Setup.exe", "https://dl.filee.sh/2.5.0/Filee-2.5.0-win-Setup.exe")]
-    [InlineData("win-arm64", "Filee-2.5.0-win-arm64-Setup.exe", "https://dl.filee.sh/2.5.0/Filee-2.5.0-win-arm64-Setup.exe")]
-    [InlineData("win", "Filee-2.5.0-SHA256SUMS.txt.sig", "https://dl.filee.sh/2.5.0/Filee-2.5.0-SHA256SUMS.txt.sig")]
+    [InlineData("win", "Squeezy-2.5.0-win-Setup.exe", "https://dl.filee.sh/2.5.0/Squeezy-2.5.0-win-Setup.exe")]
+    [InlineData("win-arm64", "Squeezy-2.5.0-win-arm64-Setup.exe", "https://dl.filee.sh/2.5.0/Squeezy-2.5.0-win-arm64-Setup.exe")]
+    [InlineData("win", "Squeezy-2.5.0-SHA256SUMS.txt.sig", "https://dl.filee.sh/2.5.0/Squeezy-2.5.0-SHA256SUMS.txt.sig")]
     [InlineData("win", "Setup.exe", null)]
-    [InlineData("linux-x64", "Filee-2.5.0-linux-x64.tar.gz", null)]
+    [InlineData("linux-x64", "Squeezy-2.5.0-linux-x64.tar.gz", null)]
     public void Mirror_has_the_windows_files_under_their_version(string target, string name, string? expected)
     {
         var updates = new UpdateService(NullLogger<UpdateService>.Instance, new Network()) { TargetPlatform = target };
@@ -134,8 +134,8 @@ public class UpdateServiceMirrorTests
     public async Task Linux_files_are_not_taken_from_the_mirror()
     {
         var archive = RandomNumberGenerator.GetBytes(1_000);
-        const string name = "Filee-9.9.9-linux-x64.tar.gz";
-        const string sums = "Filee-9.9.9-linux-x64-SHA256SUMS.txt";
+        const string name = "Squeezy-9.9.9-linux-x64.tar.gz";
+        const string sums = "Squeezy-9.9.9-linux-x64-SHA256SUMS.txt";
         var network = new Network { GitHubFails = true };
         network.Serve(sums, Sums(archive, name)).Serve(name, archive);
         var updates = new UpdateService(NullLogger<UpdateService>.Instance, network) { TargetPlatform = "linux-x64" };
@@ -161,7 +161,7 @@ public class UpdateServiceMirrorTests
     // ───────── Helpers ─────────
 
     private static byte[] Sums(byte[] installer, string name = Setup) =>
-        Encoding.ASCII.GetBytes($"{new string('1', 64)}  Filee-9.9.9-win-Portable.zip\n" +
+        Encoding.ASCII.GetBytes($"{new string('1', 64)}  Squeezy-9.9.9-win-Portable.zip\n" +
                                 $"{Convert.ToHexStringLower(SHA256.HashData(installer))}  {name}\n");
 
     private static byte[] Sign(ECDsa key, byte[] data) =>

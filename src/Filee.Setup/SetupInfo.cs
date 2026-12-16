@@ -8,10 +8,10 @@ public static class SetupInfo
     /// <summary>GitHub repository from Directory.Build.props (FileeRepositoryUrl).</summary>
     public static string RepositoryUrl =>
         typeof(SetupInfo).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
-            .FirstOrDefault(a => a.Key == "RepositoryUrl")?.Value ?? "https://github.com/KnifeLemon/Filee";
+            .FirstOrDefault(a => a.Key == "RepositoryUrl")?.Value ?? "https://github.com/Bhagath63601/squeezy";
 
-    /// <summary>The website: one big download button.</summary>
-    public const string WebsiteUrl = "https://filee.sh/";
+    /// <summary>Where Squeezy is downloaded: its releases page (Filee's was filee.sh).</summary>
+    public static string WebsiteUrl => RepositoryUrl.TrimEnd('/') + "/releases";
 
     /// <summary>The version this Setup program was built as (the payload says which Filee it installs).</summary>
     public static string Version =>

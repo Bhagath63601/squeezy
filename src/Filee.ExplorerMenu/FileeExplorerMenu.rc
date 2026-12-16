@@ -23,13 +23,13 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "CompanyName", "Filee contributors"
-            VALUE "FileDescription", "Filee File Explorer context menu"
+            VALUE "CompanyName", "Squeezy contributors"
+            VALUE "FileDescription", "Squeezy File Explorer context menu"
             VALUE "FileVersion", FILEE_VERSION_TEXT
-            VALUE "InternalName", "FileeExplorerMenu"
-            VALUE "LegalCopyright", "Copyright (c) Filee contributors. MIT License."
-            VALUE "OriginalFilename", "FileeExplorerMenu.dll"
-            VALUE "ProductName", "Filee"
+            VALUE "InternalName", "SqueezyExplorerMenu"
+            VALUE "LegalCopyright", "Copyright (c) Filee contributors, Squeezy contributors. MIT License."
+            VALUE "OriginalFilename", "SqueezyExplorerMenu.dll"
+            VALUE "ProductName", "Squeezy"
             VALUE "ProductVersion", FILEE_VERSION_TEXT
         END
     END
