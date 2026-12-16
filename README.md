@@ -1,107 +1,80 @@
-# Squeezy
+<p align="center"><img src="src/Filee.App/Assets/Icons/filee.png" width="112" alt="Squeezy logo"></p>
 
-A drag-and-drop file compressor for Windows. Drop images, PDFs, videos or Office files on it, pick a size target like "Under 2 MB", and it finds the best quality that fits.
+<h1 align="center">Squeezy</h1>
 
-Squeezy is planned as a fork of [Filee](https://github.com/KnifeLemon/Filee) (MIT), reusing its drag gesture, donut menu, on-demand engine downloader and preset toolbars, with compression in place of conversion.
+<p align="center">Drag files, pick a size like <b>under 50 KB</b>, and Squeezy finds the best quality that fits.</p>
+
+<p align="center"><a href="https://github.com/Bhagath63601/squeezy/releases/latest"><b>Download for Windows</b></a></p>
+
+Squeezy is a drag-and-drop file compressor for Windows. Hold **Ctrl** and drag photos or PDFs from Explorer, and a donut menu opens at your cursor. Drop them on a slice and Squeezy writes a smaller copy, `name-small.jpg` or `name-small.pdf`, next to the original.
+
+It's built on [Filee](https://github.com/KnifeLemon/Filee), the drag-and-drop file converter by KnifeLemon (MIT license).
 
 ## What it does
 
-- **Three modes:** Lossless ("smallest, same quality"), Quality (High, Balanced, Small) and Target size (50 KB, 100 KB, 500 KB, 1 MB, 2 MB, 10 MB, 25 MB or custom).
-- **Never worse:** if the result isn't smaller, the original is kept.
-- **Safe output:** writes `name-small.ext` next to the original; overwrite is opt-in.
+- **Compress to size:** asks for a target (50 KB, 100 KB, 500 KB, 1 MB, 2 MB, 10 MB, 25 MB or any size you type) and finds the best quality under it. A 4.3 MB photo came out at 49 KB; a 24.6 MB scanned PDF at 1.9 MB.
+- **Lossless:** makes JPEG, PNG and PDF files smaller without changing a pixel, page or tag, using jpegtran, oxipng and qpdf.
+- **Compress image, PDF, video or audio** at a set quality, plus Half size, Remove metadata and Zip.
+- **Never worse:** if the result isn't smaller, you get the original back.
+- **Results with Undo:** a pop-up shows the sizes before and after, like "4.3 MB → 49 KB · 99% smaller". Undo moves the new files to the Recycle Bin.
+- **Converters too:** **Ctrl + Shift + drag** opens a second donut with Filee's converters (PDF → Word, image → PNG and many more).
+- **Right-click menu:** **Compress with Squeezy** on any file in Explorer.
+
+## Install
+
+1. Download `Squeezy-<version>-win-Setup.exe` from the [latest release](https://github.com/Bhagath63601/squeezy/releases/latest).
+2. Run it. The installer isn't code-signed yet, so Windows SmartScreen warns you: click **More info**, then **Run anyway**.
+
+Squeezy runs in the system tray. It installs into its own folder with its own settings, so an installed Filee keeps working alongside it.
+
+Some tools download the first time you need them, such as Ghostscript for PDFs or FFmpeg for video. You can also get them in **Settings → Engines**.
+
+## How to use it
+
+| Hold, then drag files | What opens |
+| --- | --- |
+| **Ctrl** | The compressor donut: Compress to size, Lossless, Compress image / PDF / video / audio, Half size, Remove metadata, Zip |
+| **Ctrl + Shift** | The converter donut: Filee's converters and tools for those files |
+
+Or right-click files in Explorer and choose **Compress with Squeezy**. On Windows 11 it's under **Show more options**; Setup can also add it to the top of the menu, which asks for administrator rights once.
+
+Both gestures can be changed in **Settings → Triggers**.
 
 ## Engines
 
-| File type | Lossless | Lossy | Phase |
-| --- | --- | --- | --- |
-| JPEG | jpegtran | mozjpeg | MVP |
-| PNG | oxipng | pngquant (downloaded on demand) | MVP |
-| WebP | cwebp lossless | cwebp | MVP |
-| PDF | qpdf | Ghostscript (downloaded on demand) | MVP |
-| Video, audio | - | FFmpeg (downloaded on demand) | Phase 2 |
-| DOCX, XLSX, PPTX | re-zip | shrink embedded images, re-zip | Phase 2 |
+| File type | Lossless | Smaller, at a quality or size |
+| --- | --- | --- |
+| JPEG | jpegtran | ImageMagick |
+| PNG | oxipng | ImageMagick |
+| WebP and other images | - | ImageMagick |
+| PDF | qpdf | Built-in, plus Ghostscript if installed |
+| Video, audio | - | FFmpeg |
 
-Copyleft engines (Ghostscript AGPL, pngquant GPL, FFmpeg builds with x264 GPL) are downloaded when first needed and run as separate programs, never bundled.
+Engines under copyleft licenses (Ghostscript AGPL, FFmpeg builds with GPL parts) are downloaded when first needed and run as separate programs, never bundled.
 
 ## Roadmap
 
-1. **MVP:** JPEG, PNG, WebP, PDF; drop window; Explorer right-click menu; results panel with before and after sizes.
-2. **Phase 2:** Filee's gesture menu; video and audio; Office files; before and after preview.
-3. **Phase 3:** AVIF; folders to ZIP or 7z; watch folders; CLI; GPU video encoding.
+- Rename the program file from `Filee.exe` to `Squeezy.exe`.
+- A drop window, for people who'd rather not use the Ctrl + drag gesture.
+- mozjpeg, pngquant and cwebp for smaller lossy images.
+- Office files: shrink their embedded images.
+- Code signing, so SmartScreen stops warning.
 
-## Build order
-
-1. Bring in Filee's source, keeping its MIT license and copyright notice, and build it with the .NET 10 SDK.
-2. Rename, and hide the converters behind a flag.
-3. Add an `ICompressor` interface: `CanHandle`, `CompressLossless`, `CompressQuality`, `CompressToSize`.
-4. JPEG and PNG compressors with a binary search for target size, plus tests.
-5. PDF via qpdf and Ghostscript presets.
-6. Drop window, results panel, right-click menu.
-7. Installer (Inno Setup) and portable ZIP on GitHub Releases.
-
-Full plan: see the build plan doc.
-
-## Current state
-
-This repository holds Filee's source (MIT; its notice is kept in [LICENSE-Filee](LICENSE-Filee)) with Squeezy's first features added. The app shows itself as Squeezy and keeps its own settings, so it runs next to an installed Filee; the code projects are still named `Filee.*`.
-
-**Two donuts** (hold the keys, then drag files from Explorer):
-
-| Gesture | Donut | Slices |
-| --- | --- | --- |
-| Ctrl + drag (Option on macOS) | Compressor | Compress to size, Lossless, Compress image / PDF / video / audio, Half size, Remove metadata, Zip |
-| Ctrl + Shift + drag | Converter | Filee's converters and tools for those files (PNG, JPG, DOCX, XLSX, ...) |
-
-Both gestures can be changed in Settings → Triggers. `BuiltInData.FileeLayout` switches back to Filee's one-donut layout; Filee's own tests run with it on.
-
-**Compress to size:**
-
-- Ctrl + drag images (JPEG, PNG, WebP and more) or PDFs and choose **Compress to size**. It asks for a target (50 KB, 100 KB, 500 KB, 1 MB, 2 MB, 10 MB, 25 MB or a typed size) and writes `name-small.ext` under it.
-- Images: binary search on quality (at most about 7 tries), then a smaller picture if quality 30 still doesn't fit.
-- PDF: a ladder of resolution and quality steps through the built-in compressor and Ghostscript (if installed), keeping the smaller one at each step.
-- If the result isn't smaller, the original is kept.
-- Measured on test files: a 4.3 MB photo became 49 KB; a 24.6 MB 8-page scanned PDF became 1.9 MB.
-
-**Right-click menu:** "Compress with Squeezy" on any file (Explorer, Finder's Services, Linux file managers) opens the compressor donut for the selection. The Windows 11 top-level entry is a signed package that still carries Filee's identity; it arrives with Squeezy's installer.
-
-**Lossless** (smaller, nothing changed):
-
-- Ctrl + drag JPEGs, PNGs or PDFs and choose **Lossless**. It writes `name-small.ext` with the same pixels, pages and metadata.
-- JPEG: jpegtran (optimized tables, progressive). Without it, a JPEG can't be shrunk losslessly and the file is refused with a hint.
-- PNG: oxipng; without it, ImageMagick at zlib's best.
-- PDF: qpdf (object streams, recompressed streams); without it, PDFsharp saves it again.
-- On Windows, Settings → Engines downloads jpegtran, oxipng and qpdf (pinned versions, SHA-256 checked). On Linux and macOS, install them with the package manager or Homebrew.
-- If the result isn't smaller, the original is kept. Measured: a photo −9%, a screenshot PNG −25%; a PDF of already-compressed photos barely changes.
-
-See [NOTES.md](NOTES.md) for how it's wired into Filee and what's left.
-
-## Install it (Windows)
-
-GitHub builds the installer on a Windows machine (`.github/workflows/installer.yml`) on every push to `compress-to-size` or `main`:
-
-1. Open the repository's **Actions** tab → **Installer** → the newest run with a green check.
-2. Under **Artifacts**, download **squeezy-windows** and unzip it.
-3. Run `Squeezy-<version>-win-Setup.exe`. It isn't code signed yet, so SmartScreen warns: **More info** → **Run anyway**.
-
-Squeezy installs into its own folder (`%LocalAppData%\Programs\Squeezy`, or Program Files for all users) with its own Start menu entry, settings and uninstaller, so an installed Filee stays as it is. Tagging a commit `v0.1.0` (any `v*`) also makes a GitHub release with the installer.
-
-The installer adds **Compress with Squeezy** at the top of the Windows 11 right-click menu (Squeezy's own package, `Squeezy.ExplorerMenu`; registering it asks for administrator rights once), and under "Show more options".
-
-## Run it
+## Build from source
 
 Install the [.NET 10 SDK](https://dotnet.microsoft.com/download), then:
 
 ```bash
+git clone https://github.com/Bhagath63601/squeezy.git
+cd squeezy
 dotnet run --project src/Filee.App
 ```
 
-A copy run this way leaves your system alone: no right-click entry, no start with Windows. To get **Compress with Squeezy** in the right-click menu, run the release build instead:
+A copy run this way leaves your system alone: no right-click entry and no start with Windows. To get those, run the release build instead:
 
 ```bash
 dotnet run --project src/Filee.App -c Release -p:FileeRelease=true
 ```
-
-It adds the entry for all files (on Windows 11 under "Show more options"; on Windows 10 at the top) and a Send To shortcut, and starts Squeezy with Windows. Both can be turned off in Settings → General. Picking the entry opens the compressor donut for the selected files.
 
 From a terminal, without the window:
 
@@ -110,3 +83,11 @@ dotnet run --project src/Filee.Cli -- convert photo.jpg scan.pdf --target-size 5
 ```
 
 Run the tests with `dotnet test`.
+
+**Installer:** the **Installer** workflow (`.github/workflows/installer.yml`) builds it on a Windows machine on every push to `main`. Its runs keep the installer under **Artifacts**. Pushing a tag that starts with `v`, like `v0.1.1`, also publishes a GitHub release with the installer.
+
+The code projects are still named `Filee.*`. [NOTES.md](NOTES.md) explains how Squeezy is wired into Filee's code.
+
+## License
+
+Squeezy is released under the [MIT license](LICENSE). It contains Filee's code, whose MIT copyright notice is kept in [LICENSE-Filee](LICENSE-Filee).
