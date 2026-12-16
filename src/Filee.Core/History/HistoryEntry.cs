@@ -53,6 +53,15 @@ public sealed class HistoryEntry
     /// <summary>Undo moved the results to the Recycle Bin / Trash.</summary>
     public bool Undone { get; set; }
 
+    /// <summary>
+    /// Bytes of the sources that got a new result, as the job finished (Squeezy's "4.3 MB → 49 KB"); 0 when not known,
+    /// as for a job that replaced its originals or made a folder, and in entries from before.
+    /// </summary>
+    public long SourceBytes { get; set; }
+
+    /// <summary>Bytes of those results; 0 with <see cref="SourceBytes"/>.</summary>
+    public long OutputBytes { get; set; }
+
     public static HistoryEntry From(ConversionJob job)
     {
         var failures = job.Files
@@ -79,7 +88,30 @@ public sealed class HistoryEntry
                 : null,
             Undoable = UndoableOutputs(job),
             OriginalsInTrash = job.Files.Any(f => f.OriginalInTrash),
-        };
+        }.WithSizes(job);
+    }
+
+    /// <summary>
+    /// Sets <see cref="SourceBytes"/> and <see cref="OutputBytes"/> from the files of <paramref name="job"/> that were
+    /// made into new files next to their sources. A file kept as it was (nothing smaller came out) adds nothing; any
+    /// file whose original was replaced or sent to the Trash, or whose result is a folder, leaves both at 0: there is
+    /// nothing reliable to compare it with.
+    /// </summary>
+    internal HistoryEntry WithSizes(ConversionJob job)
+    {
+        long before = 0, after = 0;
+        foreach (var file in job.Files.Where(f => f.State == FileState.Done && f.Outputs.Count > 0))
+        {
+            if (file.OriginalInTrash || file.IsFolder || !File.Exists(file.SourcePath)
+                || file.Outputs.Any(o => !File.Exists(o)
+                    || string.Equals(Path.GetFullPath(o), Path.GetFullPath(file.SourcePath), Platform.FileSystemPaths.Comparison)))
+                return this;
+            before += new FileInfo(file.SourcePath).Length;
+            after += file.Outputs.Distinct().Sum(o => new FileInfo(o).Length);
+        }
+        if (before > 0 && after > 0)
+            (SourceBytes, OutputBytes) = (before, after);
+        return this;
     }
 
     /// <summary>

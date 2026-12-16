@@ -252,6 +252,65 @@ public class RecentConversionTests
     }
 
     [AvaloniaFact]
+    public async Task The_toast_shows_the_sizes_and_undoes_like_the_home_card()
+    {
+        TestServices.EnsureInitialized("en");
+        var loc = AppHost.Get<ILocalizer>();
+        var store = AppHost.Get<UserDataStore>();
+        var folder = Directory.CreateTempSubdirectory("squeezy-toast-").FullName;
+        store.ClearHistory();
+        try
+        {
+            var source = Path.Combine(folder, "photo.jpg");
+            var output = Path.Combine(folder, "photo-small.jpg");
+            File.WriteAllBytes(source, new byte[4_300_000]);
+            File.WriteAllBytes(output, new byte[49_000]);
+            var job = new ConversionJob([source], Filee.Core.Presets.BuiltInData.CreatePresets()
+                .Single(p => p.Id == Filee.Core.Presets.AskedTargetSize.PresetId), "Compress to size");
+            var file = Assert.Single(job.Files);
+            file.State = FileState.Done;
+            file.Outputs.Add(output);
+            var entry = HistoryEntry.From(job);
+            Assert.Equal((4_300_000L, 49_000L), (entry.SourceBytes, entry.OutputBytes));
+            store.AddHistory(entry);
+            var platform = new OpeningPlatform(false);
+
+            var toast = new JobViewModel(job, loc, platform, _ => { });
+            Assert.Null(toast.SizeText);
+            Assert.False(toast.CanUndo);
+            toast.Finished(entry, store);
+            Assert.Equal("4.3 MB → 49 KB · 99% smaller", toast.SizeText);
+            Assert.True(toast.CanUndo);
+            Assert.Equal(toast.SizeText, new HistoryItemViewModel(entry, loc, platform, store: store).SizeText);
+
+            await toast.UndoCommand.ExecuteAsync(null);
+            Assert.Equal([output], platform.Trashed);
+            Assert.True(File.Exists(source));
+            Assert.True(Assert.Single(store.History).Undone);
+            Assert.False(toast.CanUndo);
+            Assert.Null(toast.SizeText);
+            Assert.Equal("Undone: the results are in the Recycle Bin / Trash", toast.UndoText);
+            Assert.Null(new HistoryItemViewModel(store.History[0], loc, platform, store: store).SizeText);
+        }
+        finally
+        {
+            store.ClearHistory();
+            Directory.Delete(folder, true);
+        }
+    }
+
+    [AvaloniaFact]
+    public void Sizes_read_as_smaller_larger_or_the_same()
+    {
+        TestServices.EnsureInitialized("en");
+        var loc = AppHost.Get<ILocalizer>();
+        Assert.Equal("24.6 MB → 1.9 MB · 92% smaller", ResultSizes.Text(loc, 24_600_000, 1_915_104));
+        Assert.Equal("100 KB → 150 KB · 50% larger", ResultSizes.Text(loc, 100_000, 150_000));
+        Assert.Equal("100 KB → 100 KB", ResultSizes.Text(loc, 100_000, 100_400));
+        Assert.Null(ResultSizes.Text(loc, 0, 5));
+    }
+
+    [AvaloniaFact]
     public async Task Undo_moves_the_results_to_the_trash_while_they_are_as_the_job_left_them()
     {
         TestServices.EnsureInitialized("en");

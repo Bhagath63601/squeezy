@@ -330,6 +330,7 @@ public sealed class ConversionService
             if (!_byId.TryGetValue(job.Id, out var vm))
                 return;
             vm.Refresh();
+            vm.Finished(entry, _store);
             var keep = vm.HasErrors ? KeepErrors : KeepSuccess;
             _toastLifetime.Finished(vm, keep, _visibleToasts.Contains(vm) || !ToastJobs.Contains(vm));
             if (!vm.HasErrors && CountSuccess(job))

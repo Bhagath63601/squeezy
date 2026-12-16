@@ -116,6 +116,8 @@
                     <TextBlock Text="{DynamicResource common.retry}" />
                   </StackPanel>
                 </Button>
+                <Button x:Name="UndoResults" Command="{Binding UndoCommand}" IsVisible="{Binding CanUndo}" Padding="10,4"
+                        Content="{DynamicResource home.undo}" ToolTip.Tip="{DynamicResource home.undo_hint}" />
                 <Button Classes="accent" Command="{Binding OpenFolderCommand}" IsVisible="{Binding HasOutputs}" Padding="10,4">
                   <StackPanel Orientation="Horizontal" Spacing="6">
                     <PathIcon Width="13" Height="13" Data="{StaticResource Icon.Folder}" />
@@ -125,6 +127,10 @@
               </StackPanel>
               <TextBlock Classes="caption" Text="{Binding Status}" VerticalAlignment="Center" />
             </DockPanel>
+            <!-- Squeezy: what the job made of the sizes, "4.3 MB → 49 KB · 99% smaller". -->
+            <TextBlock x:Name="ResultSizes" Text="{Binding SizeText}" IsVisible="{Binding HasSizeText}"
+                       FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <TextBlock Classes="caption" Text="{Binding UndoText}" IsVisible="{Binding HasUndoText}" TextWrapping="Wrap" MaxLines="3" />
             <ScrollViewer x:Name="ErrorScroller" MaxHeight="96" IsVisible="{Binding HasErrors}"
                           HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
               <SelectableTextBlock FontSize="12" LineHeight="16" Foreground="{DynamicResource DangerBrush}"
