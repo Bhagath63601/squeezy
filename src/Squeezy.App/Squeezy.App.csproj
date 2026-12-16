@@ -1,0 +1,112 @@
+<!--
+  Squeezy.App: the Avalonia desktop application (tray, donut toolbar, settings window).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Squeezy</AssemblyName>
+    <!-- The name Windows shows for the program (Task Manager, "Open with"); the file stays Squeezy.exe for now. -->
+    <AssemblyTitle>Squeezy</AssemblyTitle>
+    <RootNamespace>Squeezy.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Icons\squeezy.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Squeezy.Core\Squeezy.Core.csproj" />
+    <ProjectReference Include="..\Squeezy.Engines\Squeezy.Engines.csproj" />
+    <ProjectReference Include="..\Squeezy.Platform.Windows\Squeezy.Platform.Windows.csproj" />
+    <ProjectReference Include="..\Squeezy.Platform.Linux\Squeezy.Platform.Linux.csproj" />
+    <ProjectReference Include="..\Squeezy.Platform.MacOS\Squeezy.Platform.MacOS.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Markdig" />
+    <PackageReference Include="SharpHook" />
+    <PackageReference Include="QRCoder" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <SqueezyNativeWayland Condition="$(RuntimeIdentifier.StartsWith('linux')) Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('Linux')))">true</SqueezyNativeWayland>
+    <DefineConstants Condition="'$(SqueezyNativeWayland)' == 'true'">$(DefineConstants);SQUEEZY_NATIVE_WAYLAND</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Linux-only Wayland packages to keep Windows and macOS binaries small -->
+  <ItemGroup Condition="'$(SqueezyNativeWayland)' == 'true'">
+    <PackageReference Include="Avalonia.Wayland" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <!-- Shown on the About page. -->
+    <AvaloniaResource Include="..\..\THIRD-PARTY-NOTICES.md" Link="Assets\THIRD-PARTY-NOTICES.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Squeezy.App.Tests" />
+  </ItemGroup>
+
+  <!-- Native debug symbols from NuGet packages (SkiaSharp, HarfBuzz: ~100 MB) are useless to users. -->
+  <Target Name="SqueezyRemoveNativeSymbols" AfterTargets="Publish" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <_SqueezyNativePdb Include="$(PublishDir)lib*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(_SqueezyNativePdb)" />
+  </Target>
+
+  <!-- Repository URL for the updater / About page, taken from Directory.Build.props. -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepositoryUrl</_Parameter1>
+      <_Parameter2>$(SqueezyRepositoryUrl)</_Parameter2>
+    </AssemblyAttribute>
+    <!-- Published builds (installer, portable zip) set -p:SqueezyRelease=true: only they register Explorer and startup
+         entries (UpdateService.IsReleaseBuild), so running from source leaves the user's system alone. -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(SqueezyRelease)' == 'true'">
+      <_Parameter1>SqueezyRelease</_Parameter1>
+      <_Parameter2>true</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- How official builds check updates (Directory.Build.props): the update key and the expected publisher. Running
+       from source and the tests keep to today's checks. -->
+  <ItemGroup Condition="'$(SqueezyRelease)' == 'true'">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(SqueezyUpdatePublicKey)' != ''">
+      <_Parameter1>SqueezyUpdatePublicKey</_Parameter1>
+      <_Parameter2>$(SqueezyUpdatePublicKey)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(SqueezyExpectedPublisher)' != ''">
+      <_Parameter1>SqueezyExpectedPublisher</_Parameter1>
+      <_Parameter2>$(SqueezyExpectedPublisher)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(SqueezyExpectedIssuer)' != ''">
+      <_Parameter1>SqueezyExpectedIssuer</_Parameter1>
+      <_Parameter2>$(SqueezyExpectedIssuer)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(SqueezyExpectedSignerKeys)' != ''">
+      <_Parameter1>SqueezyExpectedSignerKeys</_Parameter1>
+      <_Parameter2>$(SqueezyExpectedSignerKeys)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- A subject alone is only text: an expected publisher needs the certificate authority that issued it. -->
+  <Target Name="SqueezyCheckExpectedPublisher" BeforeTargets="CoreCompile"
+          Condition="'$(SqueezyRelease)' == 'true' And '$(SqueezyExpectedPublisher)' != '' And '$(SqueezyExpectedIssuer)' == ''">
+    <Error Text="SqueezyExpectedPublisher is set without SqueezyExpectedIssuer (Directory.Build.props)." />
+  </Target>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="Resources\Connect\**" />
+  </ItemGroup>
+</Project>

@@ -1,4 +1,4 @@
-<p align="center"><img src="src/Filee.App/Assets/Icons/filee.png" width="112" alt="Squeezy logo"></p>
+<p align="center"><img src="src/Squeezy.App/Assets/Icons/squeezy.png" width="112" alt="Squeezy logo"></p>
 
 <h1 align="center">Squeezy</h1>
 
@@ -64,19 +64,19 @@ Install the [.NET 10 SDK](https://dotnet.microsoft.com/download), then:
 ```bash
 git clone https://github.com/Bhagath63601/squeezy.git
 cd squeezy
-dotnet run --project src/Filee.App
+dotnet run --project src/Squeezy.App
 ```
 
 A copy run this way leaves your system alone: no right-click entry and no start with Windows. To get those, run the release build instead:
 
 ```bash
-dotnet run --project src/Filee.App -c Release -p:FileeRelease=true
+dotnet run --project src/Squeezy.App -c Release -p:SqueezyRelease=true
 ```
 
 From a terminal, without the window:
 
 ```bash
-dotnet run --project src/Filee.Cli -- convert photo.jpg scan.pdf --target-size 50KB
+dotnet run --project src/Squeezy.Cli -- convert photo.jpg scan.pdf --target-size 50KB
 ```
 
 Run the tests with `dotnet test`.

@@ -1,25 +1,25 @@
 ### True portable mode
 
-Portable release archives include an empty `filee.portable` beside `Filee.exe` (or the `Filee` executable on Linux).
-For other copies, create this marker before starting Filee to enable portable mode.
-On macOS, put the marker beside `Filee.app`, outside the bundle. Settings, downloaded engines and logs then live
+Portable release archives include an empty `squeezy.portable` beside `Squeezy.exe` (or the `Squeezy` executable on Linux).
+For other copies, create this marker before starting Squeezy to enable portable mode.
+On macOS, put the marker beside `Squeezy.app`, outside the bundle. Settings, downloaded engines and logs then live
 in a `data` folder beside the marker. Both the app and CLI use it. Login startup and file-manager integration
-are disabled, leaving an installed copy's entries untouched. The data folder must be writable; Filee reports
+are disabled, leaving an installed copy's entries untouched. The data folder must be writable; Squeezy reports
 an error instead of falling back to the user profile.
 
 Conversion work folders, temporary files and engine caches keep their existing behavior and locations.
 A proxy set in Settings → General → Network is kept in `data/settings.json` as well, so the copy downloads engines
 and updates through it on any computer without touching that computer's proxy settings.
-An explicit `FILEE_DATA_DIR` still takes precedence.
+An explicit `SQUEEZY_DATA_DIR` still takes precedence.
 Installer packages keep using the normal user profile. A distribution package made from the Linux archive must
-leave out `filee.portable` and any `data` folder (`installer/linux/INSTALL.txt` says so for packagers), or every user
-of it gets portable mode in a folder they can't write to. When the data folder can't be written, Filee shows the
+leave out `squeezy.portable` and any `data` folder (`installer/linux/INSTALL.txt` says so for packagers), or every user
+of it gets portable mode in a folder they can't write to. When the data folder can't be written, Squeezy shows the
 error in the UI language's fonts and writes it to stderr too, with the cause, since the log would be in that folder.
-Update a marked copy by replacing its application files while keeping `filee.portable` and `data`.
+Update a marked copy by replacing its application files while keeping `squeezy.portable` and `data`.
 
 ### Bringing existing data along
 
-Close the previous Filee copy before starting the portable app. If portable data has no settings, library,
+Close the previous Squeezy copy before starting the portable app. If portable data has no settings, library,
 history or downloaded engines and the normal profile contains `settings.json`, the app offers a one-time import.
 It copies settings, presets, profiles, history and downloaded engines, with percentage progress. Originals stay
 untouched. Settings, presets, profiles and history each have their own checkbox; downloaded engines are one
@@ -41,18 +41,18 @@ A failed cleanup can be retried in the dialog. Closing the dialog also remembers
 
 On Linux, cleanup checks autostart, Thunar actions and shortcuts, and the Thunar, Nautilus, Nemo, KDE and Flea file-manager
 entries. On macOS, it checks the LaunchAgent and legacy Automator Quick Action. The shared Finder service preference
-is left alone because it does not identify a specific executable. Cleanup recognizes the command formats Filee
+is left alone because it does not identify a specific executable. Cleanup recognizes the command formats Squeezy
 generated; malformed or unrecognized entries and linked files are preserved. Removing a macOS LaunchAgent prevents
 future login starts; it does not terminate an already running copy.
 
 ### macOS quarantine
 
-Extract the tar.gz into a writable folder and keep the marker beside `Filee.app`. Finder can launch a quarantined
+Extract the tar.gz into a writable folder and keep the marker beside `Squeezy.app`. Finder can launch a quarantined
 app from an App Translocation path, where the marker is not visible. After verifying the download's source and
 checksum, remove quarantine from the extracted app before launching:
 
 ```sh
-xattr -dr com.apple.quarantine /path/to/Filee.app
+xattr -dr com.apple.quarantine /path/to/Squeezy.app
 ```
 
 The .dmg is an installation image, not a writable portable folder. Installation copies only the app bundle.

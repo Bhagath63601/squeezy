@@ -1,2 +1,2 @@
-/* Finder's right-click menu: the title of Filee's service (NSServices in Info.plist). */
-"Convert with Filee" = "用 Squeezy 壓縮";
+/* Finder's right-click menu: the title of Squeezy's service (NSServices in Info.plist). */
+"Convert with Squeezy" = "用 Squeezy 壓縮";

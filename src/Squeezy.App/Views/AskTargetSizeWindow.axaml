@@ -1,0 +1,75 @@
+<!-- "Compress to size": opens when pictures or PDFs are dropped on a preset that asks for a target size
+     (RadialController, Preset.AskTargetSize). The common limits are buttons; any other is typed. Enter starts it, Esc or
+     closing the window starts nothing. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Squeezy.App.ViewModels"
+        x:Class="Squeezy.App.Views.AskTargetSizeWindow"
+        x:DataType="vm:AskTargetSizeViewModel"
+        Title="{DynamicResource target_size.title}"
+        Icon="avares://Squeezy/Assets/Icons/squeezy.ico"
+        Width="540" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Padding="20,12" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SubtleBorderBrush}"
+            Background="{DynamicResource SurfaceBrush}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+        <Button Content="{DynamicResource common.cancel}" Click="OnCancel" IsCancel="True" />
+        <Button x:Name="StartCompression" Classes="accent" Content="{DynamicResource preset.compress_to_size}" Click="OnStart"
+                IsDefault="True" IsEnabled="{Binding IsValid}" />
+      </StackPanel>
+    </Border>
+    <StackPanel Margin="20,18,20,16" Spacing="14">
+      <TextBlock Classes="h2" Text="{DynamicResource target_size.title}" />
+      <!-- The files and their size now. -->
+      <Border Padding="14,10" CornerRadius="10" Background="{DynamicResource SurfaceAltBrush}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+          <PathIcon Width="18" Height="18" VerticalAlignment="Center" Data="{StaticResource Icon.File}"
+                    Foreground="{DynamicResource TextSecondaryBrush}" />
+          <StackPanel Grid.Column="1" Spacing="2">
+            <TextBlock Text="{Binding FilesText}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding FilesText}" />
+            <TextBlock Classes="caption" Text="{Binding SizeNowText}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+      <!-- The common limits, smallest first. -->
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{DynamicResource target_size.under}" />
+        <ListBox x:Name="Sizes" ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" SelectionMode="Single"
+                 Background="Transparent" AutomationProperties.Name="{DynamicResource target_size.under}">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel ItemSpacing="6" LineSpacing="6" />
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem">
+              <Setter Property="Padding" Value="14,7" />
+              <Setter Property="CornerRadius" Value="16" />
+              <Setter Property="BorderThickness" Value="1" />
+              <Setter Property="BorderBrush" Value="{DynamicResource SubtleBorderBrush}" />
+            </Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:TargetSizeChoice">
+              <TextBlock Text="{Binding Label}" FontWeight="SemiBold" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </StackPanel>
+      <!-- Any other limit, typed. -->
+      <StackPanel Spacing="4">
+        <TextBlock Classes="label" Text="{DynamicResource target_size.custom}" />
+        <TextBox x:Name="CustomBox" Height="38" Text="{Binding CustomText}" Watermark="{DynamicResource target_size.custom_hint}"
+                 AutomationProperties.Name="{DynamicResource target_size.custom}" />
+        <TextBlock Classes="caption danger" TextWrapping="Wrap" Text="{Binding Error}"
+                   IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding AlreadyUnderText}" FontWeight="SemiBold"
+                   IsVisible="{Binding AlreadyUnderText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <TextBlock Classes="caption" TextWrapping="Wrap" Text="{DynamicResource target_size.hint}" />
+      </StackPanel>
+    </StackPanel>
+  </DockPanel>
+</Window>

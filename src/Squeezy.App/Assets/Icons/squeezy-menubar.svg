@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- macOS menu bar template: only the alpha counts, the system paints it white or black to match the bar.
+       squeezy-menubar.png is this drawing cropped to its edges. Squeezy's logo without its badge: the file and the
+       two arrows, with a gap cut around the fold so it reads at 18 pt. -->
+  <path d="M196 100 H284 L332 148 V412 H196 Z" fill="#000" stroke="#000" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M40 176 L124 256 L40 336" fill="none" stroke="#000" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M472 176 L388 256 L472 336" fill="none" stroke="#000" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

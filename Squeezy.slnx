@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Squeezy.Core/Squeezy.Core.csproj" />
+    <Project Path="src/Squeezy.Engines/Squeezy.Engines.csproj" />
+    <Project Path="src/Squeezy.Platform.Windows/Squeezy.Platform.Windows.csproj" />
+    <Project Path="src/Squeezy.Platform.Linux/Squeezy.Platform.Linux.csproj" />
+    <Project Path="src/Squeezy.Platform.MacOS/Squeezy.Platform.MacOS.csproj" />
+    <Project Path="src/Squeezy.App/Squeezy.App.csproj" />
+    <Project Path="src/Squeezy.Cli/Squeezy.Cli.csproj" />
+    <Project Path="src/Squeezy.Setup/Squeezy.Setup.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Squeezy.Core.Tests/Squeezy.Core.Tests.csproj" />
+    <Project Path="tests/Squeezy.Engines.Tests/Squeezy.Engines.Tests.csproj" />
+    <Project Path="tests/Squeezy.App.Tests/Squeezy.App.Tests.csproj" />
+    <Project Path="tests/Squeezy.Cli.Tests/Squeezy.Cli.Tests.csproj" />
+    <Project Path="tests/Squeezy.Platform.Tests/Squeezy.Platform.Tests.csproj" />
+    <Project Path="tests/Squeezy.Setup.Tests/Squeezy.Setup.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path=".editorconfig" />
+  </Folder>
+</Solution>

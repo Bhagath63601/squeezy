@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Rust native pieces of Filee's packages that upstream doesn't build for a platform Filee supports.
+"""Builds the Rust native pieces of Squeezy's packages that upstream doesn't build for a platform Squeezy supports.
 
 Linux packages must start on Ubuntu 22.04 (glibc 2.35). The rhwp CLI (HWP/HWPX -> PDF) release binary is linked on
 Ubuntu 24.04 (GLIBC_2.39), so CI builds it from its pinned source on Ubuntu 22.04 and build/build-portable.ps1 puts it
@@ -50,7 +50,7 @@ UNHWP_VERSION = "0.13.0"
 UNHWP_REPOSITORY = "https://github.com/iyulab/unhwp"
 UNHWP_COMMIT = "405b17e137b3ca06299dcbc8a156599ac7027e91"
 
-# Visual C++ runtime DLLs, as src/Filee.Setup/Installation/RuntimeCheck.cs matches them.
+# Visual C++ runtime DLLs, as src/Squeezy.Setup/Installation/RuntimeCheck.cs matches them.
 VC_RUNTIME_DLL = re.compile(r"^(vcruntime|msvcp|concrt|vcomp|vccorlib|mfc|mfcm)140[a-z0-9_]*\.dll$", re.IGNORECASE)
 PE_MACHINES = {0x8664: "x64", 0xAA64: "arm64"}
 
@@ -69,7 +69,7 @@ def run(command, cwd=None, env=None, capture=False):
 
 
 def pinned_rhwp_versions():
-    path = os.path.join(ROOT, "src", "Filee.Engines", "Infrastructure", "engines.json")
+    path = os.path.join(ROOT, "src", "Squeezy.Engines", "Infrastructure", "engines.json")
     with open(path, encoding="utf-8") as stream:
         manifest = json.load(stream)
     versions = {rid: manifest["platforms"][rid]["components"]["rhwp"]["version"] for rid in ("linux-x64", "linux-arm64")}
@@ -256,7 +256,7 @@ def pe_imports(path):
 
 def write_source_note(output, name, repository, commit, details):
     with open(os.path.join(output, "SOURCE.txt"), "w", encoding="utf-8") as stream:
-        stream.write(f"{name} built from source by Filee's CI on {distribution()}.\n"
+        stream.write(f"{name} built from source by Squeezy's CI on {distribution()}.\n"
                      f"Source: {repository}/tree/{commit}\n{details}\n")
 
 
@@ -290,7 +290,7 @@ def main(argv=None):
             raise BuildError(f"{output} already exists. Use a fresh output folder.")
         if shutil.which("git") is None:
             raise BuildError("Git is required to build native components. Install Git and add it to PATH.")
-        work = os.path.abspath(options.work) if options.work else tempfile.mkdtemp(prefix=f"filee-{options.component}-")
+        work = os.path.abspath(options.work) if options.work else tempfile.mkdtemp(prefix=f"squeezy-{options.component}-")
         os.makedirs(work, exist_ok=True)
         if options.component == "rhwp":
             build_rhwp(output, work)

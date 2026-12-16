@@ -429,7 +429,7 @@ FodyWeavers.xsd
 [Bb]in/
 [Oo]bj/
 
-# ---- From Filee ----
+# ---- From Squeezy ----
 # Build output
 bin/
 obj/
@@ -460,5 +460,5 @@ Thumbs.db
 .DS_Store
 
 # Fonts are downloaded by build/fetch-fonts.ps1
-src/Filee.App/Assets/Fonts/*.ttf
-src/Filee.App/Assets/Fonts/*.otf
+src/Squeezy.App/Assets/Fonts/*.ttf
+src/Squeezy.App/Assets/Fonts/*.otf

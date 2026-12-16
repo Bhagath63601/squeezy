@@ -1,11 +1,11 @@
 # Conversion engines
 
-Filee chooses engines automatically. Settings → *Engines* shows their status, lets you change the priority
+Squeezy chooses engines automatically. Settings → *Engines* shows their status, lets you change the priority
 (higher wins when two engines can do the same conversion), and install or remove the optional engines.
 
 | Engine | How it gets there | Handles |
 |---|---|---|
-| ImageMagick (Magick.NET) | built in (library) | JPG, PNG, WEBP, TIFF, BMP, GIF, ICO, AVIF, JPEG XL, JPEG 2000, PSD/PSB, TGA, PPM, MNG, QOI, DDS, PCX, CUR, XPM, XBM, WBMP, PAM, PFM, SGI, Sun Raster, MIFF ↔ each other, and **APNG** (Filee's own reader and writer); HEIC (written with FFmpeg), camera RAW (LibRaw), DICOM (uncompressed ones by Filee's own reader), **FITS** (Filee's own reader; TIFF at the file's own depth by Filee's own writer), **SRTM elevation tiles (`.hgt`)** (Filee's own reader; signed 16-bit GeoTIFF by Filee's own writer), Photo CD, OpenEXR, Radiance HDR, EMF/WMF (Windows), the photo of an iPhone LIVP, the merged picture of a Krita KRA, a **Paint.NET PDN** (Filee's own reader and writer: layers merged as Paint.NET shows them, or kept between PDN and PSD/PSB), a **GIMP XCF** (Filee's own reader and writer: layers merged as GIMP shows them, or kept between XCF, PDN and PSD/PSB), a **Valve Texture VTF** (Filee's own reader and writer, for the Source engine and Garry's Mod), a **Blizzard Texture BLP** (Filee's own reader, for Warcraft III and World of Warcraft), the icon of a Windows program or library (EXE, DLL) and a Windows **animated cursor** (ANI, Filee's own reader) read |
+| ImageMagick (Magick.NET) | built in (library) | JPG, PNG, WEBP, TIFF, BMP, GIF, ICO, AVIF, JPEG XL, JPEG 2000, PSD/PSB, TGA, PPM, MNG, QOI, DDS, PCX, CUR, XPM, XBM, WBMP, PAM, PFM, SGI, Sun Raster, MIFF ↔ each other, and **APNG** (Squeezy's own reader and writer); HEIC (written with FFmpeg), camera RAW (LibRaw), DICOM (uncompressed ones by Squeezy's own reader), **FITS** (Squeezy's own reader; TIFF at the file's own depth by Squeezy's own writer), **SRTM elevation tiles (`.hgt`)** (Squeezy's own reader; signed 16-bit GeoTIFF by Squeezy's own writer), Photo CD, OpenEXR, Radiance HDR, EMF/WMF (Windows), the photo of an iPhone LIVP, the merged picture of a Krita KRA, a **Paint.NET PDN** (Squeezy's own reader and writer: layers merged as Paint.NET shows them, or kept between PDN and PSD/PSB), a **GIMP XCF** (Squeezy's own reader and writer: layers merged as GIMP shows them, or kept between XCF, PDN and PSD/PSB), a **Valve Texture VTF** (Squeezy's own reader and writer, for the Source engine and Garry's Mod), a **Blizzard Texture BLP** (Squeezy's own reader, for Warcraft III and World of Warcraft), the icon of a Windows program or library (EXE, DLL) and a Windows **animated cursor** (ANI, Squeezy's own reader) read |
 | Windows Imaging Component | part of Windows (Windows only) | **JPEG XR** (JXR, WDP, HDP; HDR screenshots of Windows) → the images ImageMagick writes, and PDF, ICNS, HEIC and SVG through PNG; HDR tone-mapped to SDR |
 | Vector graphics | built in (Svg.Skia, SkiaSharp, ACadSharp) | **SVG/SVGZ → PDF (vector) and images**, SVG ↔ SVGZ, **SVG → DXF** (→ DWG with the CAD engine), **raster images → SVG (tracing)**, PDF-compatible AI/AIT → PDF, **HP-GL / HP-GL/2 plot files (PLT) → SVG**, PDF and images (pen moves, packed PE polylines, arcs and filled polygons; text labels are not drawn), **Tajima DST and Janome JEF embroidery → SVG** (stitches as lines; DST has no thread colours, so a palette colour per thread, JEF in its threads' Janome chart colours; → PNG, JPG, PDF from there), **Obsidian boards (JSON Canvas `.canvas`) → SVG** (→ PDF, PNG, … from there) **and Markdown** (→ DOCX, HTML, TXT, … from there), **MOL chemical structures (V2000 `.mol`) → PNG, SVG** (→ PDF, JPG, … from there), **Gerber PCB layers → SVG** (RS-274X / X2, see [below](#gerber-pcb-layers); → PDF, PNG, DXF from there) |
 | ICNS | built in | images → ICNS (16–1024 px), ICNS → images |
@@ -28,7 +28,7 @@ Filee chooses engines automatically. Settings → *Engines* shows their status, 
 | **E-books** | built in | **EPUB, MOBI/AZW/AZW3/PRC, FB2, HTMLZ, TXTZ → EPUB, HWPX (→ PDF), TXT, HTML, Markdown, FB2, HTMLZ, TXTZ**; HTML, Markdown, TXT, DOCX → EPUB/FB2/HTMLZ/TXTZ; HTML → TXT; comics CBZ/CBR/CB7/CBT/CBC → PDF, EPUB, CBZ; PDF → CBZ; ZIP → CBZ, RAR → CBR (copied as they are); AZW4 → PDF; **EPUB ↔ KEPUB** (Kobo) |
 | CAD (ACadSharp + built-in renderer) | built in (library) | **DWG ↔ DXF**; DWG/DXF → **PDF** (vector), **SVG**, PNG, JPG, WEBP, TIFF, BMP, GIF, ICO, AVIF |
 | G-code | built in | **G-code (3D printers, CNC machines) → PDF** (vector), **SVG**, PNG, JPG, WEBP, TIFF, …: the toolpath from above or isometric, or the preview the slicer saved in the file |
-| **Subtitles** | built in | **SRT, ASS/SSA, WebVTT, SAMI (SMI), LRC, KuGou KRC, TTML, MicroDVD, SCC → SRT, ASS, WebVTT, SAMI, LRC, TTML, MicroDVD, TXT**, always UTF-8 (Korean CP949 / EUC-KR files read correctly); **Blu-ray picture subtitles (`.sup`)** read by Filee's own PGS reader, text recognized with Tesseract or Apple Vision (see *Text recognition (OCR)*) |
+| **Subtitles** | built in | **SRT, ASS/SSA, WebVTT, SAMI (SMI), LRC, KuGou KRC, TTML, MicroDVD, SCC → SRT, ASS, WebVTT, SAMI, LRC, TTML, MicroDVD, TXT**, always UTF-8 (Korean CP949 / EUC-KR files read correctly); **Blu-ray picture subtitles (`.sup`)** read by Squeezy's own PGS reader, text recognized with Tesseract or Apple Vision (see *Text recognition (OCR)*) |
 | Color palettes | built in | **PAL (RIFF, JASC-PAL or a raw 768-byte palette), GIMP GPL, Adobe ACT → GPL, ACT**, a list of HEX codes (**TXT, JSON**) or a **swatch (SVG**; → PNG, JPG, PDF from there), see [below](#color-palettes-pal-gpl-act) |
 | 3D models (SharpGLTF for glTF) | built in (library) | **GLB, glTF, STL, OBJ (+ MTL), 3MF, PLY ↔ each other**; FBX, 3DS → each of them; → PNG, JPG, … (an isometric preview) |
 | Pictures to 3D relief | built in | **PNG, JPG, WEBP, … (every picture ImageMagick reads) → GLB, glTF, STL, OBJ, 3MF, PLY**: a relief, brighter areas higher |
@@ -65,7 +65,7 @@ LibreOffice to convert correctly" and the script's name instead of becoming a br
 text rhwp has no widths for: its width tables cover only ASCII and Latin-1, general punctuation, math, the CJK forms
 and Hangul (rhwp#8143), so a letter of any other script — Polish, Turkish, Vietnamese, Greek, Cyrillic, ... — or a
 combining mark is laid out at a fixed half-em. Such a document takes a route without unshaped edges when one exists
-and is never refused when none does: Filee then gives those letters a letter spacing that takes rhwp's half-em to the
+and is never refused when none does: Squeezy then gives those letters a letter spacing that takes rhwp's half-em to the
 real width in the font rhwp draws them with (LATIN for Latin Extended, HANGUL for other scripts; issue #1262), so
 they don't overlap. Combining marks keep the half-em. Only letters inside words
 count (an extended Latin letter next to any letter, a letter of another script next to one of its own script), so a
@@ -77,28 +77,28 @@ All built-in document readers are registered in one place, `Hwp/Hwpx/DocumentRea
 which formats need Pandoc). The HWPX writer and the DOCX writer take their input formats from it: adding a reader
 there is one line and makes both writers (and every route through them) accept the format.
 
-Every engine is built in, bundled with the installer or downloaded into Filee's own folder, so a conversion behaves
+Every engine is built in, bundled with the installer or downloaded into Squeezy's own folder, so a conversion behaves
 the same on every PC. An external engine is looked for in this order:
 
 1. a copy the user picked in Settings → *Engines*;
-2. Filee's own copy (bundled or downloaded);
+2. Squeezy's own copy (bundled or downloaded);
 3. a copy already on the computer: on `PATH`, in Homebrew's and the usual Unix folders, or where the LibreOffice,
    calibre, Ghostscript and Tesseract installers put it. Not for WeasyPrint (see *WeasyPrint*), rhwp or 7-Zip.
 
 Settings → *Engines* shows every engine that works as "Ready" (green, or amber while its card recommends an update),
-with where it comes from underneath ("Filee's download", "On this computer", "Your copy", with the folder and version),
-and a note when a copy is older than the one Filee is tested with. Filee's download is offered over a copy on the
+with where it comes from underneath ("Squeezy's download", "On this computer", "Your copy", with the folder and version),
+and a note when a copy is older than the one Squeezy is tested with. Squeezy's download is offered over a copy on the
 computer only when that copy is older, or when its version can't be read (it may not start at all, or tell no version,
-as an FFmpeg nightly named by date or Upscayl), once its version check has come back. When Filee's download is installed
+as an FFmpeg nightly named by date or Upscayl), once its version check has come back. When Squeezy's download is installed
 and a copy that runs is also on the computer, the card says so and offers to use that copy instead, which removes
-Filee's download (`EngineInstaller.StatusOf` reports it as `EngineCopy.OtherFolder`). Only where Filee's download is
+Squeezy's download (`EngineInstaller.StatusOf` reports it as `EngineCopy.OtherFolder`). Only where Squeezy's download is
 that one program: on Windows, LibreOffice's (with H2Orestart and Java), Whisper's (with its model), Ghostscript's and
 Upscayl's (with a C++ runtime) have parts the copy on the computer doesn't, so none is offered there. The copy is
-started again just before Filee's download is removed, and Filee's download is kept if it no longer starts. A copy whose
-folder or programs lead (through links at any level) to a folder with Filee's installed marker is Filee's own download
-reached by another path, not another copy; a wrapper script that runs Filee's download can't be told apart.
+started again just before Squeezy's download is removed, and Squeezy's download is kept if it no longer starts. A copy whose
+folder or programs lead (through links at any level) to a folder with Squeezy's installed marker is Squeezy's own download
+reached by another path, not another copy; a wrapper script that runs Squeezy's download can't be told apart.
 
-Where Filee has no download of an engine (FFmpeg, Ghostscript and Tesseract on macOS, LibreOffice, Ghostscript and
+Where Squeezy has no download of an engine (FFmpeg, Ghostscript and Tesseract on macOS, LibreOffice, Ghostscript and
 Tesseract on Linux),
 step 3 is how it is found. Microsoft Office
 and Hancom Office are never used, even when installed. Running from source, the repository's `engines/` folder
@@ -106,30 +106,30 @@ and Hancom Office are never used, even when installed. Running from source, the 
 
 ## Optional engines
 
-The installer contains only the small engines. On first start Filee asks which of the large ones to download;
+The installer contains only the small engines. On first start Squeezy asks which of the large ones to download;
 they can be installed or removed later in Settings → *Engines*. A conversion that needs a missing engine shows
 "Needs LibreOffice …" on its donut slice.
 
-- Downloads are pinned in `src/Filee.Engines/Infrastructure/engines.json` (URL, SHA-256, size). The same file is
+- Downloads are pinned in `src/Squeezy.Engines/Infrastructure/engines.json` (URL, SHA-256, size). The same file is
   read by `build/fetch-engines.ps1`, so development and the app always use the same versions. A macOS download can
   name the oldest macOS it runs on (`minimumMacOS`); an older Mac isn't offered it.
 - `EngineInstaller` verifies the SHA-256 before unpacking and unpacks into a staging folder that replaces the
   engine folder only when complete. Redirects to mirrors (even plain HTTP) are followed, because the hash decides.
 - Without internet (#447) the same downloads can come from a folder: the card's *Offline* menu saves them on a
-  computer with internet (*Save the files for another computer…*, `filee engines download <id> -o <folder>`), copies
-  their links, and installs them (*Install from downloaded files…*, `filee engines install <id> --from <folder>`). A
+  computer with internet (*Save the files for another computer…*, `squeezy engines download <id> -o <folder>`), copies
+  their links, and installs them (*Install from downloaded files…*, `squeezy engines install <id> --from <folder>`). A
   file counts as a component's when it has the exact size engines.json pins (its download's name breaks a tie), and
   only the top level of a folder is looked at. Every file is copied into `.downloads` and checked against its
   SHA-256 before the first one is unpacked, so a missing or wrong file leaves the package as it was. Only the
   downloads are taken, never an installed engine folder: an unpacked and trimmed folder has nothing pinned to check
-  it against. The other computer needs the same Filee version (the same engines.json).
+  it against. The other computer needs the same Squeezy version (the same engines.json).
 - Downloads (engines, OCR languages, update checks, links dragged from a browser) go through the proxy in
   Settings → *General* → *Network* when one is set (`AppSettings.Proxy`, `ProxySetting`): `http`, `https`, `socks4`,
   `socks4a` or `socks5` with a host and port (`http://127.0.0.1:7890`), optionally with `user:password@`. It is for
-  Filee alone (#879), so the system can stay without a proxy, and the CLI reads the same setting. Empty: the system
+  Squeezy alone (#879), so the system can stay without a proxy, and the CLI reads the same setting. Empty: the system
   proxy and `HTTPS_PROXY` / `NO_PROXY`, as before. Addresses on this computer and the local network (Ollama, an
   intranet) never go through it, and logs show only its scheme, host and port.
-- Engines go to `%LOCALAPPDATA%\Filee\engines`: outside the app folder, so updates keep them, and inside Filee's
+- Engines go to `%LOCALAPPDATA%\Squeezy\engines`: outside the app folder, so updates keep them, and inside Squeezy's
   install root, so uninstalling removes them.
 - LibreOffice and calibre come as MSIs and are unpacked with an administrative install (`msiexec /a`): files only,
   no registry entries, no admin rights. LibreOffice's help, gallery and most dictionaries are removed afterwards
@@ -140,7 +140,7 @@ they can be installed or removed later in Settings → *Engines*. A conversion t
   Its fonts and resources are compiled into `gsdll64.dll`. The Microsoft C++ runtime it was built against
   (`vcruntime` component) is copied next to `gswin64c.exe`, so it runs on PCs without the VC++ Redistributable.
 - Tesseract is UB Mannheim's Windows build (the one Tesseract's documentation points to), published only as an NSIS
-  installer. It is never run: Filee's own 7-Zip unpacks it (`nsis` kind), and the training programs, manuals,
+  installer. It is never run: Squeezy's own 7-Zip unpacks it (`nsis` kind), and the training programs, manuals,
   installer files and bundled language data are removed (`TrimTesseract`, ~80 MB). The languages come from
   `tessdata_fast` 4.1.0, pinned like the engines in `Infrastructure/ocr-languages.json` (`traineddata` kind, one
   folder per language under `engines/ocr-languages`), and are downloaded the first time a preset uses one.
@@ -151,20 +151,20 @@ they can be installed or removed later in Settings → *Engines*. A conversion t
 ### Microsoft C++ runtime (Windows)
 
 Programs built with Visual C++ import `MSVCP140.dll` / `VCRUNTIME140.dll`, which a fresh Windows does not have (they
-come with the Visual C++ Redistributable). Windows looks for a program's DLLs in its own folder first, so Filee puts
+come with the Visual C++ Redistributable). Windows looks for a program's DLLs in its own folder first, so Squeezy puts
 the runtime next to every program that needs it and does not ship it (`Infrastructure/AppLocalRuntime.cs`):
 
 | Binary | Runtime |
 |---|---|
 | `engines/rhwp/rhwp.exe` (bundled) | `vcruntime` component copied next to it by `fetch-engines.ps1` (#248) |
-| `unhwp.dll` (NuGet, loaded into Filee.exe and filee-cli.exe) | `vcruntime` component copied next to `Filee.exe` (`build-installer.ps1` → `fetch-engines.ps1 -RuntimeTo`) |
+| `unhwp.dll` (NuGet, loaded into Squeezy.exe and squeezy-cli.exe) | `vcruntime` component copied next to `Squeezy.exe` (`build-installer.ps1` → `fetch-engines.ps1 -RuntimeTo`) |
 | Ghostscript (download) | `vcruntime` component copied next to `gswin64c.exe` (`EngineInstaller`, `fetch-engines.ps1`) |
-| LibreOffice (download) | its own copy, which the administrative install leaves in `System64`, copied into `program/` (`EngineInstaller`, `fetch-engines.ps1`; `LibreOfficeConverter` also repairs a copy installed by an earlier Filee) |
+| LibreOffice (download) | its own copy, which the administrative install leaves in `System64`, copied into `program/` (`EngineInstaller`, `fetch-engines.ps1`; `LibreOfficeConverter` also repairs a copy installed by an earlier Squeezy) |
 | calibre, Java (downloads) | ship their own next to their programs (`app/bin`, `bin`) |
 | WeasyPrint (download) | ships its own (the MinGW / UCRT runtime and `VCRUNTIME140.dll` of its Python) in `_internal` |
 | 7-Zip, FFmpeg (GyanD), Tesseract (UB Mannheim, MinGW), Pandoc, PDFium, SkiaSharp / HarfBuzz, Magick.Native, the Explorer menu DLL, .NET | import neither (static runtime or MinGW / GHC builds) |
 
-The installer and the portable zip are made from the same publish folder, so both have the DLLs. Filee installed in
+The installer and the portable zip are made from the same publish folder, so both have the DLLs. Squeezy installed in
 Program Files cannot repair its own bundled files, so an older installation gets them by installing the new version.
 When a DLL is still missing, Windows does not start the program and reports `0xC0000135` (STATUS_DLL_NOT_FOUND;
 `0xC0000139` for an outdated one) as its exit code: `ProcessRunner` and `FfmpegRunner` turn that into
@@ -174,14 +174,14 @@ cannot be loaded. To check binaries after an engine update, list the DLLs each `
 table, e.g. `dumpbin /dependents`) and look for `MSVCP140*.dll`, `VCRUNTIME140*.dll` or `CONCRT140.dll`.
 
 To bump a version, change `url`, `sha256` and `size` in engines.json together, run
-`pwsh build/fetch-engines.ps1`, test, and update `THIRD-PARTY-NOTICES.md`. Then run `pwsh build/mirror-engines.ps1` so Filee's mirror has the
+`pwsh build/fetch-engines.ps1`, test, and update `THIRD-PARTY-NOTICES.md`. Then run `pwsh build/mirror-engines.ps1` so Squeezy's mirror has the
 new file: when a pinned URL stops working, the app and `fetch-engines.ps1` take the file from
-`https://dl.filee.sh/engines/<sha256>/<file name>` (Cloudflare R2, bucket `filee-downloads`) and check the same SHA-256. For rhwp, also update `RHWP_VERSION`,
+`https://dl.filee.sh/engines/<sha256>/<file name>` (Cloudflare R2, bucket `squeezy-downloads`) and check the same SHA-256. For rhwp, also update `RHWP_VERSION`,
 `RHWP_COMMIT` and `RUST_TOOLCHAIN` in `build/build-native.py` (see below); CI fails until they match. The Windows
 ARM64 builds of rhwp and Unhwp need a new build and pin too (see [Windows on ARM64](#windows-on-arm64)).
 LibreOffice is pinned to its permanent archive, `downloadarchive.documentfoundation.org/libreoffice/old/<build>/`, where
 `<build>` is the full build number (26.2.6.3): `download.documentfoundation.org/libreoffice/stable/` drops a version as
-soon as the next one comes out, and a URL there stops working in released copies of Filee (#1474). The file in the
+soon as the next one comes out, and a URL there stops working in released copies of Squeezy (#1474). The file in the
 archive is the same one, so its `sha256` and `size` stay; check them against the archive's `.sha256` file.
 
 ## Linux builds for older glibc
@@ -210,7 +210,7 @@ pinned source in `build/build-native.py` like rhwp (PR #113 did this for SharpHo
 
 ## Windows on ARM64
 
-`build/build-installer.ps1 -Runtime win-arm64` builds `Filee-<version>-win-arm64-Setup.exe` (and `-Portable.zip`): the
+`build/build-installer.ps1 -Runtime win-arm64` builds `Squeezy-<version>-win-arm64-Setup.exe` (and `-Portable.zip`): the
 app, the command line and Setup for win-arm64, the Explorer menu DLL for ARM64 (`build-explorer-menu.ps1
 -Architecture arm64`, packaged as `arm64`), and ARM64 builds of the bundled engines (`fetch-engines.ps1 -Runtime
 win-arm64`). The engines the app downloads stay x64: on Windows 11 on ARM, which runs them under emulation, the app
@@ -225,7 +225,7 @@ that signs the release): the x64 downloads, without the packages the ARM64 app h
   pinned commits as above, with the C runtime linked statically (`+crt-static`): they import no Visual C++ runtime DLL,
   so the ARM64 build ships none. Its artifact is hosted on dl.filee.sh and pinned by SHA-256 in `$arm64Pins` of
   `build/fetch-engines.ps1`; until a pin is filled in, a win-arm64 build stops and says so. `unhwp.dll` goes next to
-  `Filee.exe` through the build (`-p:UnhwpNativeLibrary`).
+  `Squeezy.exe` through the build (`-p:UnhwpNativeLibrary`).
 
 `UnhwpConverter` reports Unhwp as available where its library loads, so a build without it shows the engine as not
 available on this platform. CI's `windows / build (win-arm64)` job builds and tests on Windows 11 ARM64; once both pins are filled
@@ -233,7 +233,7 @@ in it also builds the package (artifact `windows-arm64-package`). Releases ship 
 workflow's `windows-arm64` job builds and tests it the same way and keeps it unsigned for `build/sign-release.ps1`
 (see [Releasing](../CONTRIBUTING.md#releasing-maintainers)), and the in-app updater of an ARM64 build takes
 `-win-arm64-Setup.exe` (an x64 build keeps to the x64 Setup, also on Windows on ARM). Both are in the one Windows
-`Filee-<version>-SHA256SUMS.txt`: Filee 2.4.0 and older take the last Windows-looking SHA256SUMS file of a release,
+`Squeezy-<version>-SHA256SUMS.txt`: Squeezy 2.4.0 and older take the last Windows-looking SHA256SUMS file of a release,
 so a separate ARM64 one would break their updates.
 
 ## Images and vector graphics
@@ -278,7 +278,7 @@ so a separate ARM64 one would break their updates.
     picture quality for a video → WebP (`AskedCompression.KindOf`); its size estimate reads a picture tile, so it can
     show "unknown" for a video.
   - **Animated AVIF** (#1200) needs no FFmpeg, but goes much faster with it. ImageMagick reads the frames and applies
-    the preset either way. With FFmpeg and its libaom-av1 encoder (Filee's FFmpeg download has it),
+    the preset either way. With FFmpeg and its libaom-av1 encoder (Squeezy's FFmpeg download has it),
     `Media/AvifSequenceWriter.cs` packs the frames into an APNG in the work folder (`Magick/Apng.cs`, exact delays) and
     FFmpeg's avif muxer writes the image sequence (`avis`): FFmpeg encodes 60 busy 480 × 270 frames in about 3 s, where
     ImageMagick's writer takes 50 s or more. Cancelling stops it, and the loop count stays (the muxer's `-loop`, the edit list's repeat). Only
@@ -306,9 +306,9 @@ so a separate ARM64 one would break their updates.
   disposal stay; 1× (also every preset saved before the option) leaves the timing untouched. Video → GIF / APNG / WebP
   (FFmpeg) puts `setpts=PTS/<speed>` before the `fps` filter, so the frame rate limits stay. The speed changes only in
   the step that writes the output (`JobQueue`), never twice on a longer route.
-- **APNG** (`Magick/Apng.cs`) is Filee's own code, written from the APNG specification: ImageMagick reads only an
+- **APNG** (`Magick/Apng.cs`) is Squeezy's own code, written from the APNG specification: ImageMagick reads only an
   APNG's default image and writes APNG through an external FFmpeg. Every frame is an ordinary PNG decoded or encoded by
-  ImageMagick; Filee handles the chunks around them.
+  ImageMagick; Squeezy handles the chunks around them.
   - Reading composes each frame onto the canvas as a player shows it: `fcTL` regions and offsets, blend `SOURCE` / `OVER`,
     dispose `NONE` / `BACKGROUND` / `PREVIOUS`, delays (a denominator of 0 means hundredths) and the loop count. A
     default image that comes before the first `fcTL` is not part of the animation and is skipped. Animated PNGs saved
@@ -394,7 +394,7 @@ so a separate ARM64 one would break their updates.
     (`Magick/RasterColouring.cs`). HGT → TIFF costs a little more than other edges so multi-step routes use the
     stretched picture.
 - **GeoTIFF** (`Magick/GeoTiff.cs`, `Magick/RasterColouring.cs`, `Magick/GeoTiffBands.cs`): 16/32-bit integer and
-  32/64-bit float GeoTIFF bands are read by Filee and stretched linearly to grayscale (1–2 bands) or RGB (3+ bands)
+  32/64-bit float GeoTIFF bands are read by Squeezy and stretched linearly to grayscale (1–2 bands) or RGB (3+ bands)
   pictures, with `GDAL_NODATA` and NaN cells drawn black; ordinary 8-bit TIFFs stay on ImageMagick. With
   `ImageOptions.RasterColours` (`Terrain` or `Viridis`, built-in **Elevation colours** and **Value colours** presets in
   the Maps field) and a PNG target, single-band GeoTIFFs (including 8-bit unsigned) and SRTM `.hgt` tiles render onto a
@@ -412,7 +412,7 @@ so a separate ARM64 one would break their updates.
   (`IImageTransformer`). There is no lossless JPEG rotation: a turned JPEG is re-encoded, at its own estimated quality
   when that is lower than the preset's, so a phone photo saved at 75 doesn't come back bigger at 95.
 - **Layered files.** PSD/PSB convert from Photoshop's composite (ImageMagick merges the layers when a file was saved
-  without "maximize compatibility"). GIMP's XCF and Paint.NET's PDN are read by Filee itself (below).
+  without "maximize compatibility"). GIMP's XCF and Paint.NET's PDN are read by Squeezy itself (below).
 - **LIVP** (an iPhone Live Photo as iCloud downloads it: a ZIP of the photo, HEIC or JPEG, and its MOV) is read as its
   photo, taken out of the package in memory (`LivePhotoSource.ReadStill`, at most 64 MB); its video is FFmpeg's (see
   Live / Motion Photos there).
@@ -430,7 +430,7 @@ so a separate ARM64 one would break their updates.
   without one gives a clear error. Krita's backup of the previous save, `name.kra~`, is the same file and is read the
   same way; its output is named `name.png`. Watch folders skip it (and any name ending in `~`), as it is written next
   to the drawing on every save.
-- **PDN** (Paint.NET's own file) is read by Filee itself (`PaintNet`): an XML header, the document in .NET binary
+- **PDN** (Paint.NET's own file) is read by Squeezy itself (`PaintNet`): an XML header, the document in .NET binary
   serialization, read as plain data with System.Formats.Nrbf (no type it names is ever created), then each layer's BGRA
   pixels in gzip-compressed chunks. For PNG, JPG and every other target the visible layers are merged with Paint.NET's
   own blend formulas (all 14 modes, layer opacity), so the picture looks as it does in Paint.NET. To **PSD / PSB** the
@@ -439,16 +439,16 @@ so a separate ARM64 one would break their updates.
   Darken, Screen; Reflect, Glow, Negation and Xor become Normal), with the merged picture first. ImageMagick's PSD
   writer stores a layer's visibility in the wrong bit and locks its transparency, so `PaintNet.SetLayerFlags` sets the
   flags afterwards. A preset that changes the picture (resize, rotate, …) gives one merged picture instead.
-  Filee also **writes** PDN (`PaintNetWriter`), in the shape Paint.NET 4.2 saves and every later version opens (the
+  Squeezy also **writes** PDN (`PaintNetWriter`), in the shape Paint.NET 4.2 saves and every later version opens (the
   same records, class metadata and 256 KB gzip chunks, and a thumbnail in the header): any picture becomes one layer
   named Background, and a **PSD / PSB** keeps its pixel layers, each at its place on the canvas, with its Unicode name,
   opacity, visibility and the blend modes Paint.NET shares. PDN → PSD → PDN gives back the same layers, pixel for
   pixel. A PDN is a target only where the Design & print field is on.
-- **XCF** (GIMP's own file) is read by Filee itself (`Xcf`), for every version GIMP writes (0 to the latest of GIMP 3):
+- **XCF** (GIMP's own file) is read by Squeezy itself (`Xcf`), for every version GIMP writes (0 to the latest of GIMP 3):
   64-bit pointers from XCF 11, tiles uncompressed, RLE or zlib, 8, 16 and 32-bit integer, half, float and double
   precision, RGB, grayscale and indexed, layer groups and layer masks. ImageMagick reads only 8-bit files without
   zlib and merges them its own way. For PNG, JPG and every other target the layers are merged as GIMP 2.10 and 3 draw
-  them (`XcfBlend`): every layer mode, legacy ones included, but Dissolve (GIMP scatters its pixels at random; Filee
+  them (`XcfBlend`): every layer mode, legacy ones included, but Dissolve (GIMP scatters its pixels at random; Squeezy
   draws it as Normal, so a Dissolve layer that isn't fully opaque looks different), each in its blend and composite space (linear RGB,
   perceptual RGB or CIE Lab) with its composite mode, the opacity, masks, groups and pass-through groups (with GIMP's
   shortcut of drawing some as ordinary groups), and GIMP's rule that a layer over nothing yet is drawn as it is. On
@@ -464,17 +464,17 @@ so a separate ARM64 one would break their updates.
   names (Unicode), opacity, visibility, the place on the canvas and the blend modes the target shares (others become
   Normal), with GIMP's merged picture first in a PSD. When the layers, each on a canvas of its own, would take more
   than Paint.NET's pixel budget (canvas × layers), the merged picture becomes the one layer instead, so the
-  conversion still works and Filee can read the result back. Neither has layer groups: a group whose layers look the same
+  conversion still works and Squeezy can read the result back. Neither has layer groups: a group whose layers look the same
   without it (pass-through at full opacity, or Normal holding only Normal layers, without a mask) gives its layers,
   named "Group / Layer"; any other becomes one layer of its merged result. Masks are applied to the layers' alpha.
-  Filee also **writes** XCF (`XcfWriter`): 8-bit RGB with alpha, RLE tiles, no groups, at the lowest version that
+  Squeezy also **writes** XCF (`XcfWriter`): 8-bit RGB with alpha, RLE tiles, no groups, at the lowest version that
   holds the layers as GIMP itself chooses it (version 0 for most, 2, 9 or 10 for later modes), with 32-bit pointers,
   which GIMP 2.10 and 3 open. Any picture becomes one layer named Background; PDN and PSD / PSB keep their layers,
   each cut to its pixels at its place, in GIMP's legacy modes, which mix in perceptual RGB as Paint.NET and Photoshop
   do. XCF → PDN → XCF gives back the same layers pixel for pixel; through PSD, ImageMagick rounds the alpha of layers
   below full opacity. An XCF is a target only where the Design & print field is on.
 - **VTF** (Valve Texture, the Source engine's texture: Garry's Mod, Counter-Strike: Source, Team Fortress 2, Half-Life 2
-  mods) is read and written by Filee itself (`Vtf`, `VtfWriter`), so no VTFLib or VTFEdit is needed. Written as VTFEdit
+  mods) is read and written by Squeezy itself (`Vtf`, `VtfWriter`), so no VTFLib or VTFEdit is needed. Written as VTFEdit
   does by default: version 7.2, each side rounded to the nearest power of two (at most 4096 px, as Source draws other
   sizes wrong), every mipmap down to 1 × 1 made from the full-size picture, **DXT1** for an opaque picture and **DXT5**
   (with the eight-bit-alpha flag) for one with transparency, a DXT1 thumbnail of at most 16 × 16 and the reflectivity
@@ -485,10 +485,10 @@ so a separate ARM64 one would break their updates.
   the first face of a cube map and the first slice of a volume texture. Before any pixel is read, a file is refused
   when a side is over 16,384 px, its frames claim more than Paint.NET's pixel budget (256 million pixels), it claims
   more mipmaps than its sides allow or it holds less image data than its header claims (sizes counted in 64 bits); the
-  writer keeps to the same budget (16 frames at 4096 × 4096), so Filee reads back every texture it writes. The `.vmt`
+  writer keeps to the same budget (16 frames at 4096 × 4096), so Squeezy reads back every texture it writes. The `.vmt`
   material that points to a texture is not written: its path depends on where the texture goes under `materials/`. A
   VTF is a target only where the Games field is on.
-- **BLP** (Blizzard Texture, #644: Warcraft III's BLP1 and World of Warcraft's BLP2) is read by Filee itself (`Blp`,
+- **BLP** (Blizzard Texture, #644: Warcraft III's BLP1 and World of Warcraft's BLP2) is read by Squeezy itself (`Blp`,
   read only). The largest mipmap (level 0) is decoded as one picture. **BLP1** reads palette-indexed textures (0, 1, 4
   or 8 alpha bits) and JPEG-compressed textures (shared header plus mipmap 0 decoded by ImageMagick, blue-first 3- and
   4-channel data mapped back to RGBA, opaque when `alphaBits` is 0). **BLP2** reads palette-indexed textures, DXT1,
@@ -496,13 +496,13 @@ so a separate ARM64 one would break their updates.
   (Warcraft III beta, mipmaps in separate files), dimensions of 0 or over 65,535 px, textures over the 256-million-pixel
   budget and files whose offsets or sizes extend past the end are refused before allocating pixel buffers.
 - **EXE / DLL** (a Windows program or library, #1188) is read as its icon, the one Explorer shows: the first icon group
-  of its resources, put back together as an `.ico` in memory (`ProgramIcon`, Filee's own reader for 32 and 64-bit PE
+  of its resources, put back together as an `.ico` in memory (`ProgramIcon`, Squeezy's own reader for 32 and 64-bit PE
   files; only the headers and the icon are read, at most 64 MB, and the file is never loaded or run). To ICO it is
   that icon as it is, every size the program has, unless the preset changes the picture or asks for other icon
   sizes; then, as for every other target, the largest size is converted. A file without an icon of its own, or a
   16-bit or damaged one, gives a clear error. Programs are converted only when dropped or named: watch folders and
   folders given to the command line skip them, and Recent conversions never opens one.
-- **ANI** (a Windows animated cursor, #1365) is read by Filee itself (`Ani`): a RIFF file whose frames are whole .cur or
+- **ANI** (a Windows animated cursor, #1365) is read by Squeezy itself (`Ani`): a RIFF file whose frames are whole .cur or
   .ico files, each decoded by ImageMagick at its largest size. To GIF, APNG, WebP and the other animated targets every
   step plays in the order of its `seq ` chunk (frames can come back), for the time its `rate` chunk or the header gives
   (jiffies of 1/60 s, rounded to hundredths), looping forever; other targets get the first step. To **CUR** the first
@@ -537,7 +537,7 @@ so a separate ARM64 one would break their updates.
   every font whole (13 MB for one line of Korean). SVG → images is rendered at its final size: the preset's DPI, at
   least 1024 px on the long edge, or exactly the preset's resize target. External files next to the SVG are
   loaded; nothing is fetched from the network and scripts don't run.
-- **Obsidian Canvas** (`.canvas`, JSON Canvas 1.0, read only; `Vector/Canvas/`) is read by Filee itself and drawn as
+- **Obsidian Canvas** (`.canvas`, JSON Canvas 1.0, read only; `Vector/Canvas/`) is read by Squeezy itself and drawn as
   SVG in the look of Obsidian's light theme: groups as tinted frames with their label above, lines as curves from
   side to side with their arrow heads and labels, then the cards in the file's z-order. Text cards show their
   Markdown simply (headings, bold, italic, strikethrough, highlights, code, lists and task lists, quotes, tables,
@@ -554,7 +554,7 @@ so a separate ARM64 one would break their updates.
   px a side, 100,000 characters a card, an SVG of at most 96 MB): a `.canvas` without a `nodes` or `edges` array is
   refused as not a canvas, one without cards as empty, a damaged one with a clear error. Cards of an unknown type and
   lines to a missing card are left out, as Obsidian does.
-- **MOL chemical structures** (`.mol`, MDL CTfile V2000, #954, read only; `Vector/Chemistry/`) are read by Filee itself
+- **MOL chemical structures** (`.mol`, MDL CTfile V2000, #954, read only; `Vector/Chemistry/`) are read by Squeezy itself
   and rendered directly to **PNG** and **SVG** with SkiaSharp (PDF and other picture formats follow from there). The
   file's 2D coordinates (Z ignored) are scaled so the median bond length is 60 px on a white background with black
   anti-aliased lines and capped at 4096 px per side. Single, double (inset and shortened toward the centroid inside
@@ -587,7 +587,7 @@ so a separate ARM64 one would break their updates.
 
 ## Tracing (raster images → SVG)
 
-Built in (`Vector/Tracing`), no Potrace or other program: Filee's own code, written from published descriptions of the
+Built in (`Vector/Tracing`), no Potrace or other program: Squeezy's own code, written from published descriptions of the
 steps (no code of Potrace, AutoTrace or VTracer is used). Every raster format ImageMagick reads (PNG, JPG, BMP, GIF,
 WEBP, TIFF, HEIC, PSD, RAW, DICOM, …) is traced, and other raster images through PNG (ICNS, APNG). Only raster images are traced:
 PDF, EPS, PS, AI, EMF/WMF, CDR, documents and videos are never redrawn from a rendering, so without a real vector
@@ -646,7 +646,7 @@ nested `<svg>`, CSS and text are resolved the same way.
 
 ## HWPX writer
 
-Filee writes OWPML (HWPX) itself, so saving as HWPX needs no Hancom Office and shows no approval dialog.
+Squeezy writes OWPML (HWPX) itself, so saving as HWPX needs no Hancom Office and shows no approval dialog.
 Readers turn the source into a small document model (`Hwp/Hwpx/HwpxModel.cs`) and `HwpxWriter` writes the package:
 
 - **DOCX** is read directly (`Hwp/Hwpx/Docx/DocxReader*.cs`) so the layout survives:
@@ -696,7 +696,7 @@ Readers turn the source into a small document model (`Hwp/Hwpx/HwpxModel.cs`) an
   HTML; it refers to nothing but data: URIs, so no file outside the job's scratch folder is looked at.
 - **ODT, RTF** are parsed by Pandoc into its JSON AST (`PandocAstReader.cs`, following
   [pypandoc-hwpx](https://github.com/msjang/pypandoc-hwpx)), in Pandoc's `--sandbox`: Pandoc reads nothing but the
-  file, so include directives stay unread and pictures the document links to are found by Filee.
+  file, so include directives stay unread and pictures the document links to are found by Squeezy.
 - Markdown, HTML and Pandoc keep structure only, so page setup comes from the built-in template (A4).
 - Pictures (and HTML style sheets) a Markdown, HTML or Pandoc document links to are read only from the document's
   own folder and its subfolders (`DocumentFiles.cs`, also for e-books, MHTML and translation): `../`, absolute paths
@@ -720,7 +720,7 @@ Element order and attribute values follow files saved by 한글 where the schema
 - layout caches (table row heights, inline tab widths) are estimated, because simpler readers use them as-is.
 
 Every generated file is checked in the tests with three independent readers: rhwp (renders it), Unhwp (reads the
-text) and LibreOffice + H2Orestart (opens it), see `tests/Filee.Engines.Tests/DocxToHwpxTests.cs` and
+text) and LibreOffice + H2Orestart (opens it), see `tests/Squeezy.Engines.Tests/DocxToHwpxTests.cs` and
 `OfficeTests.cs`.
 
 Not converted: Word charts, SmartArt, free-form shapes, tracked changes and comments.
@@ -778,18 +778,18 @@ this interactive tool always requires LibreOffice regardless of engine priority:
 makes one disposable copy per selected sheet region, applies that region's print settings, and asks LibreOffice to
 render it. PDFsharp combines the resulting PDFs. The live preview follows this exact studio export path and uses
 PDFium/PDFtoImage for lazy thumbnails and the selected large page; the ordinary donut's PDF can differ because its
-built-in XLSX route reads the workbook into Filee's document model.
+built-in XLSX route reads the workbook into Squeezy's document model.
 
 ## Fonts
 
-Fonts are converted in-process (`Filee.Engines/Fonts`); zlib and Brotli come with .NET. The input format is
+Fonts are converted in-process (`Squeezy.Engines/Fonts`); zlib and Brotli come with .NET. The input format is
 recognised by content, so a mislabelled file still converts. FON is the exception: it is chosen by its `.fon`
 extension, and the file must then have an NE header with FNT resources.
 
 - **WOFF 1.0**: every table zlib-compressed (stored as-is when that isn't smaller). Lossless both ways.
 - **WOFF2**: one Brotli stream at the highest quality with the glyf/loca transform and, where it applies, the hmtx
   transform, so files come out the size of Google's reference encoder's. Reading handles both transforms, the
-  overlap bitmap, untransformed tables and the first font of a WOFF2 collection. Like other encoders, Filee drops
+  overlap bitmap, untransformed tables and the first font of a WOFF2 collection. Like other encoders, Squeezy drops
   the DSIG signature and sets bit 11 of head.flags. Brotli is slow on big fonts (about 10 s per MB, so about a
   minute for a 4.6 MB CJK font); the job shows progress and can be cancelled.
 - **EOT**: written as version 0x00020001 (names and OS/2 fields in the header, no MicroType Express compression, no
@@ -804,7 +804,7 @@ extension, and the file must then have an NE header with FNT resources.
   CID fonts) are built; head, hhea, hmtx and, from VORG, vmtx are updated; CFF, VORG and DSIG are dropped; every
   other table (cmap, name, OS/2, GSUB, GPOS, kern, ...) is kept. PostScript hints are not converted: the font gets a
   gasp table (smoothing at every size) and a prep that switches on dropout control instead.
-- **FON → TTF, OTF, WOFF, WOFF2, EOT** (input only): Filee reads the monochrome FNT v2/v3 bitmap resources of an NE
+- **FON → TTF, OTF, WOFF, WOFF2, EOT** (input only): Squeezy reads the monochrome FNT v2/v3 bitmap resources of an NE
   executable and turns each lit pixel into a straight, grid-aligned TrueType outline. The result retains the
   original pixel shape, per-glyph advance, ascent and baseline; there is no smoothing or curve tracing. A FON with a
   single font resource produces `Name.ttf` (or the corresponding OTF/WOFF/WOFF2/EOT extension). Several resources
@@ -821,10 +821,10 @@ extension, and the file must then have an NE header with FNT resources.
 - Not supported: CFF2 (variable) outlines to TTF or EOT (to WOFF, WOFF2 and OTF they convert), writing font
   collections, and WOFF/WOFF2 extended metadata (dropped).
 
-`tests/Filee.Engines.Tests/FontTests.cs` checks every conversion with small OFL fonts in
-`tests/Filee.Engines.Tests/Fonts` (see `OFL.txt` there): round trips keep every table byte for byte, a WOFF2 made
+`tests/Squeezy.Engines.Tests/FontTests.cs` checks every conversion with small OFL fonts in
+`tests/Squeezy.Engines.Tests/Fonts` (see `OFL.txt` there): round trips keep every table byte for byte, a WOFF2 made
 by Google's encoder decodes to the source font, and converted CFF glyphs are compared with the originals in Skia.
-`tests/Filee.Engines.Tests/FonTests.cs` builds synthetic FON samples in code (`FonBuilder`) and compares every
+`tests/Squeezy.Engines.Tests/FonTests.cs` builds synthetic FON samples in code (`FonBuilder`) and compares every
 rendered glyph with its source bitmap.
 
 ## DOCX writer
@@ -853,7 +853,7 @@ Pandoc. It writes:
 Parts, relationships and content types are written per part (pictures and links in headers and notes are related
 from their own part), children in schema order. The tests validate every file with the Open XML SDK schema
 validator, read it back with DocxReader (DOCX → model → DOCX → model keeps the layout) and convert it with
-LibreOffice as an independent reader, see `tests/Filee.Engines.Tests/DocxWriterTests.cs`.
+LibreOffice as an independent reader, see `tests/Squeezy.Engines.Tests/DocxWriterTests.cs`.
 
 Its edges cost 8, less than Pandoc's and LibreOffice's direct conversions, so Markdown → DOCX, PDF → DOCX, ... use
 it. DOCX → DOCX is no edge; the Word variants are the Office Open XML engine's job.
@@ -1075,7 +1075,7 @@ editable**: there are no text boxes to change, the PDF's layout is not rebuilt. 
   that PDFium renders, the deck is written without notes.
 - The package (`Pdf/PictureDeckWriter.cs`) is written by hand: presentation, one slide master with a blank layout,
   a theme, the slides with their pictures, a notes master and notes slides, and the document properties. The tests
-  validate it with the Open XML SDK and read it back with Filee's own PPTX reader.
+  validate it with the Open XML SDK and read it back with Squeezy's own PPTX reader.
 - The edge is `DirectOnly`: the route planner uses it only for a PDF converted to PPTX. A Word document or an image is
   never turned into picture slides through PDF, and a picture deck is never a step towards ODP, PPSX or another
   format (a test checks that every other pair of formats keeps its route).
@@ -1114,7 +1114,7 @@ PDFsharp and Magick.NET; nothing has to be installed.
   is; a page range or single pages are first copied into new PDFs, as without compression (which leaves bookmarks and
   form fields behind), and so is a PDF locked only against changes.
 - **Never bigger**: when nothing gets smaller (a PDF of text only, one compressed before), the PDF is written as it was
-  and the toast (and `filee convert`) says that it couldn't be made smaller. Password-protected PDFs fail with the same
+  and the toast (and `squeezy convert`) says that it couldn't be made smaller. Password-protected PDFs fail with the same
   message as the other PDF conversions.
 - **Ghostscript** (optional, *Also try Ghostscript* in the preset): when it is installed, the PDF is also run through
   `pdfwrite` with `-dPDFSETTINGS=/screen`, `/ebook` or `/printer` (the same 72, 150 and 300 dpi) and
@@ -1279,7 +1279,7 @@ file reader), RtfPipe (MIT) and UTF.Unknown (MPL-1.1, charset detection for old 
   sheets kept, scripts removed) or the text body; pictures sent inline (`cid:`) become data URIs.
 - **EML → TXT**: the same headers and the text body (or the HTML body as text).
 - **EML → ZIP**: the attachments (attached messages as .eml) with safe, unique file names.
-- **Outlook PST → ZIP / folder** (`Email/PstFile.cs`, #1056, read only): Filee reads Unicode (64-bit) and ANSI (32-bit)
+- **Outlook PST → ZIP / folder** (`Email/PstFile.cs`, #1056, read only): Squeezy reads Unicode (64-bit) and ANSI (32-bit)
   `.pst` mailbox files directly (NONE, PERMUTE and CYCLIC block encodings) and exports each message as an `.eml` file
   (`<n> - <subject>.eml`) inside its PST folder hierarchy, sharing the same MAPI → MIME builder as MSG. Password-protected
   `.pst` files, `.ost` offline caches and unsupported encryption methods are refused with a clear reason.
@@ -1313,7 +1313,7 @@ the other HTML targets go on from the page.
 - **Limits**: archives over 256 MB are refused; a picture over 32 MB (decoded) is left out, as is any picture once
   the page's data URIs reach 192 MB (a picture used many times counts each time); 8 MB of style sheet text per page.
 
-Tests (`tests/Filee.Engines.Tests/MhtmlTests.cs`) write archives in code: a Chrome-style one (quoted-printable page
+Tests (`tests/Squeezy.Engines.Tests/MhtmlTests.cs`) write archives in code: a Chrome-style one (quoted-printable page
 with the charset only in its meta tag, a `cid:` style sheet, pictures by absolute and relative URL and from CSS, one
 saved as octet-stream, and scripts, frames, remote pictures, fonts and style sheets that must go), a Word `.mht`
 (windows-1252, `file:///C:/` locations, VML fallbacks), a `cid:`-only page in EUC-KR, a picture on disk named by a
@@ -1373,17 +1373,17 @@ options: the output is always pretty-printed.
 |---|---|---|---|
 | JSON (`.json`) | System.Text.Json | comments and trailing commas allowed (JSONC) | non-ASCII text as it is; NaN / infinities as text ("NaN") |
 | HAR (`.har`, read only, #328) | System.Text.Json (`Data/HarData.cs`) | the HTTP Archive a browser's developer tools save: as JSON for JSON, YAML, TOML, XML and JSON Lines; as a table for CSV (and spreadsheets, Markdown, PDF through it), one row per request of `log.entries`: started, method, URL, status, time (ms), size (bytes), type. Pages, timings and headers stay in the JSON. A file without `log.entries` fails as no HAR | — (not written) |
-| Property list (`.plist`, read only, #1256) | Filee (`Data/PlistData.cs`) | both kinds. XML plists are read by what their elements say (`dict`, `array`, `string`, `integer`, `real`, `true` / `false`, `date`, `data`); the DOCTYPE naming Apple's DTD is ignored and never fetched. A `<date>` must have the shape Apple writes (`2020-05-17T10:00:00Z`) or one of its shortened forms that plistlib reads (`2020Z`, `2020-05Z`, …), which is written out in full; anything else is refused, so a date can't carry other text into a TOML file. An `<integer>` is decimal or hexadecimal (`0x10`) within Apple's 128 bits. Old-style OpenStep / NeXTSTEP text plists (`{ a = b; }`) aren't read: they are refused as neither binary nor XML. Binary ones (`bplist00`) are read by the layout in Apple's CFBinaryPList: integers of 1 to 16 bytes, floats, dates (seconds from 2001-01-01 UTC, converted), data, ASCII / UTF-16 / UTF-8 text, arrays, sets, dictionaries, UIDs. Values: dict → object (keys in file order), array and set → array, integers of any size exact, NaN and the infinities as in XML plists, a date → a date (a TOML date in TOML, text in the others), data → Base64 text, a UID → `{"CF$UID": n}` as `plutil` writes it; NSKeyedArchiver files come out as their raw `$objects` table. Every offset, length and reference of a binary plist is checked; a value that contains itself, a nesting deeper than 256 levels (also through a value shared by several others) and a file whose shared values would expand to more than 5 million values (a binary plist stores equal values once, so a few hundred bytes could otherwise name billions) are refused with a message, as are a dictionary key that isn't text, a version other than `bplist00` and a file cut short. Converts to JSON, JSON Lines, YAML, TOML, XML and CSV (a list of dictionaries) like any data file, and to **TXT**: the indented `key: value` listing of YAML, UTF-8 with a BOM | — (not written); null exists in binary plists only (TOML leaves it out, as always) |
+| Property list (`.plist`, read only, #1256) | Squeezy (`Data/PlistData.cs`) | both kinds. XML plists are read by what their elements say (`dict`, `array`, `string`, `integer`, `real`, `true` / `false`, `date`, `data`); the DOCTYPE naming Apple's DTD is ignored and never fetched. A `<date>` must have the shape Apple writes (`2020-05-17T10:00:00Z`) or one of its shortened forms that plistlib reads (`2020Z`, `2020-05Z`, …), which is written out in full; anything else is refused, so a date can't carry other text into a TOML file. An `<integer>` is decimal or hexadecimal (`0x10`) within Apple's 128 bits. Old-style OpenStep / NeXTSTEP text plists (`{ a = b; }`) aren't read: they are refused as neither binary nor XML. Binary ones (`bplist00`) are read by the layout in Apple's CFBinaryPList: integers of 1 to 16 bytes, floats, dates (seconds from 2001-01-01 UTC, converted), data, ASCII / UTF-16 / UTF-8 text, arrays, sets, dictionaries, UIDs. Values: dict → object (keys in file order), array and set → array, integers of any size exact, NaN and the infinities as in XML plists, a date → a date (a TOML date in TOML, text in the others), data → Base64 text, a UID → `{"CF$UID": n}` as `plutil` writes it; NSKeyedArchiver files come out as their raw `$objects` table. Every offset, length and reference of a binary plist is checked; a value that contains itself, a nesting deeper than 256 levels (also through a value shared by several others) and a file whose shared values would expand to more than 5 million values (a binary plist stores equal values once, so a few hundred bytes could otherwise name billions) are refused with a message, as are a dictionary key that isn't text, a version other than `bplist00` and a file cut short. Converts to JSON, JSON Lines, YAML, TOML, XML and CSV (a list of dictionaries) like any data file, and to **TXT**: the indented `key: value` listing of YAML, UTF-8 with a BOM | — (not written); null exists in binary plists only (TOML leaves it out, as always) |
 | JSON Lines (`.jsonl`, `.ndjson`) | System.Text.Json | one value per line, blank lines skipped, read as an array | one compact line per record (the array, or the array inside wrappers, see CSV) |
 | YAML (`.yaml`, `.yml`) | YamlDotNet (MIT) | YAML 1.2 core schema: unquoted `true`, `null` / `~`, numbers (`0x`, `0o`, `.inf`, `.nan`) are typed, the rest and anything quoted is text (`yes` / `no` stay text); explicit `!!str` / `!!int` … tags; anchors and aliases resolved (copied), merge keys (`<<`) applied; several documents (`---`) become an array; comments dropped; alias "bombs" (more than 5 million values) and nesting deeper than 256 refused | block style; text that would read back as another type (`"true"`, `"007"`, `""`, YAML 1.1's `yes` / `on`, dates) is quoted; multi-line text as a literal block (`\|`) |
-| TOML (`.toml`) | Tomlyn (BSD-2-Clause, TOML 1.1) | dates and times keep their TOML spelling (text in JSON / YAML) | written by Filee: plain keys, then `[tables]` and `[[arrays of tables]]`; **null values are left out** (TOML has none); a root that is not an object goes under `items` (`[[items]]`); integers beyond 64 bits as text |
+| TOML (`.toml`) | Tomlyn (BSD-2-Clause, TOML 1.1) | dates and times keep their TOML spelling (text in JSON / YAML) | written by Squeezy: plain keys, then `[tables]` and `[[arrays of tables]]`; **null values are left out** (TOML has none); a root that is not an object goes under `items` (`[[items]]`); integers beyond 64 bits as text |
 | XML (`.xml`) | System.Xml | root element = an object with one key; attributes as `@name`, text next to attributes or children as `#text`, repeated elements as an array (**one child is no array**), `<a/>` → null, `<a></a>` → empty text, CDATA as text; all values are text (XML has no types); comments, processing instructions and the DTD dropped, external entities never loaded; the encoding from the declaration (EUC-KR …) | a root that is not one object with one key goes into `<root>`, items of nested arrays into `<item>`; names that are not XML names are escaped (`first name` → `first_x0020_name`, unescaped when read back); `x:name` keeps its namespace when `@xmlns:x` declares it; control characters XML 1.0 can't hold are removed |
-| CSV (`.csv`) | Filee (`Office/Sheets/CsvFormat.cs`) | first row = keys, one object per row; plain numbers (not `007`) and `true` / `false` typed, the rest text; delimiter and encoding detected as for spreadsheets | only tables: an array of objects (columns = every key, first seen first; an object inside a row becomes `parent.child` columns, one level only), an object of arrays (columns), an array of arrays (rows) or one flat object (one row); objects that only wrap the array (`{"users": […]}`, `<rows><row/>…</rows>`) are looked through. Anything else stops with a message saying what is not a table |
+| CSV (`.csv`) | Squeezy (`Office/Sheets/CsvFormat.cs`) | first row = keys, one object per row; plain numbers (not `007`) and `true` / `false` typed, the rest text; delimiter and encoding detected as for spreadsheets | only tables: an array of objects (columns = every key, first seen first; an object inside a row becomes `parent.child` columns, one level only), an object of arrays (columns), an array of arrays (rows) or one flat object (one row); objects that only wrap the array (`{"users": […]}`, `<rows><row/>…</rows>`) are looked through. Anything else stops with a message saying what is not a table |
 
 **`.csv` and `.xml` ownership.** CSV stays a spreadsheet format: the spreadsheets donut, XLSX / ODS routes and
 "Merge into PDF" are unchanged. The data engine adds `csv ↔ json / jsonl / yaml / toml / xml` edges, and vCard and
 iCalendar each convert to and from CSV. Routes combine: XLSX → CSV → JSON, YAML → CSV → XLSX, vCard → CSV → JSON,
-and ICS → CSV → JSON. The spreadsheets donut gets "JSON". `.xml` had no owner before; XML-based formats Filee
+and ICS → CSV → JSON. The spreadsheets donut gets "JSON". `.xml` had no owner before; XML-based formats Squeezy
 converts have their own extensions (`.svg`, `.fb2`, `.dbk`, `.opml` …), so a plain `.xml` file is treated as data
 and opens the data donut.
 
@@ -1428,12 +1428,12 @@ instead of being guessed at. Files over 1 MB are not palettes and are refused to
 
 ## CAD drawings (DWG, DXF)
 
-Built in, no AutoCAD or ODA software (`Filee.Engines/Cad`). [ACadSharp](https://github.com/DomCR/ACadSharp) reads
-and writes the files; Filee's own renderer draws them with SkiaSharp (one drawing routine for PDF, SVG and images).
+Built in, no AutoCAD or ODA software (`Squeezy.Engines/Cad`). [ACadSharp](https://github.com/DomCR/ACadSharp) reads
+and writes the files; Squeezy's own renderer draws them with SkiaSharp (one drawing routine for PDF, SVG and images).
 
 - **Reading**: DWG from R14 (AC1014) to the AutoCAD 2018 format (AC1032, still current in AutoCAD 2026); DXF R12 to
   2018, ASCII and binary. DWG R13 and older fail with "version not supported". Korean AutoCAD writes pre-2007 DXF with
-  the code page name `ANSI_949`, which ACadSharp 3.8 does not map; Filee rewrites that header in memory so the text
+  the code page name `ANSI_949`, which ACadSharp 3.8 does not map; Squeezy rewrites that header in memory so the text
   is decoded as CP949 (`CadFile.OpenDxf`, covered by a test that fails once ACadSharp handles it).
 - **Writing** (DWG ↔ DXF, and DWG → DWG / DXF → DXF in another version): **AutoCAD 2018 (AC1032)** by default — the
   current DWG format (AutoCAD 2018 and later, DWG TrueView, BricsCAD, ODA tools); 2018 DXF stores text as UTF-8.
@@ -1504,7 +1504,7 @@ and writes the files; Filee's own renderer draws them with SkiaSharp (one drawin
 
 ## Gerber PCB layers
 
-Built in (`Filee.Engines/Vector/Gerber`), read only. A Gerber file (RS-274X, Gerber X2 and X3, "The Gerber Layer
+Built in (`Squeezy.Engines/Vector/Gerber`), read only. A Gerber file (RS-274X, Gerber X2 and X3, "The Gerber Layer
 Format Specification" published by Ucamco) is one layer of a printed circuit board as KiCad, Eagle, Altium, EasyEDA and
 other PCB programs write it for board makers: copper, solder mask, silkscreen, paste, board outline. Extensions:
 `.gbr`, `.ger`, and the Protel-style per-layer ones (`.gtl`/`.gbl` copper, `.gto`/`.gbo` silkscreen, `.gts`/`.gbs`
@@ -1554,12 +1554,12 @@ CAD donut (PDF, PNG, SVG, DXF, DWG) and in the CAD field.
   A file that stops early (no `M02`) keeps what was read.
 - **Checked against** gerbv 2.10 and tracespace's fixtures: every board layer of tracespace's KiCad and Eagle boards
   and gerbv's example boards (Eagle, OrCAD, Mentor, Protel, KiCad) render like gerbv's, apart from anti-aliasing
-  along thin lines; where the shapes differ, the specification and tracespace agree with Filee (single-quadrant arcs, rotated macro circles, `x` in macro expressions,
+  along thin lines; where the shapes differ, the specification and tracespace agree with Squeezy (single-quadrant arcs, rotated macro circles, `x` in macro expressions,
   LS on draws, polarity inside step and repeat).
 
 ## G-code (3D printers, CNC)
 
-`Filee.Engines/Gcode` reads the G-code a slicer (PrusaSlicer, Cura, OrcaSlicer, Bambu Studio, SuperSlicer …) writes for
+`Squeezy.Engines/Gcode` reads the G-code a slicer (PrusaSlicer, Cura, OrcaSlicer, Bambu Studio, SuperSlicer …) writes for
 a 3D printer, or a CAM program for a CNC machine, and draws its toolpath. Extensions: `.gcode`, `.gco` and `.ngc`
 (LinuxCNC). Left out: `.nc`, also NetCDF ([#562](https://github.com/KnifeLemon/Filee/issues/562)); `.tap`, also a
 cassette image of old home computers; `.g`, also ANTLR grammars and GAP (RepRapFirmware's macros seldom have a toolpath
@@ -1594,12 +1594,12 @@ to draw). G-code is a read-only CAD format (fields: 3D models and CAD).
 
 ## 3D models
 
-`Filee.Engines/Models3D` converts GLB, glTF, STL, OBJ, 3MF and PLY into each other, FBX, 3DS and Source engine models
+`Squeezy.Engines/Models3D` converts GLB, glTF, STL, OBJ, 3MF and PLY into each other, FBX, 3DS and Source engine models
 (MDL) into any of them, and studiomdl data (SMD) to and from them, in managed code: every reader
 fills one in-memory model (`Model3D`: parts with positions, normals, UVs, vertex colours and triangles; materials
 with a base colour and a base colour texture) and every writer takes it, so each pair is one step. glTF and GLB are
 read and written with [SharpGLTF](https://github.com/vpenades/SharpGLTF) (MIT); STL, OBJ/MTL, PLY, 3MF and the FBX and
-3DS readers are Filee's own code. No native library (Assimp, the FBX SDK) and no download.
+3DS readers are Squeezy's own code. No native library (Assimp, the FBX SDK) and no download.
 
 - **Units**: STL, OBJ, PLY and 3DS have none; they are read and written as **millimetres**, as slicers and CAD programs
   treat them (3DS's `0x0100` master scale has no unit tag and is skipped). 3MF has a `unit` attribute (micron to metre)
@@ -1637,7 +1637,7 @@ What each format keeps:
 Lost on the way (no place in the target): **STL** keeps only the triangles (no colours, UVs, normals or materials);
 **PLY** has no materials (their colours become vertex colours, textures are dropped); **OBJ** has no standard vertex
 colours (the common `v x y z r g b` extension is written and read; alpha is lost); **3MF** output has no normals, UVs or
-textures; and every format drops what Filee's model has no place for: animations, skins, morph targets, cameras,
+textures; and every format drops what Squeezy's model has no place for: animations, skins, morph targets, cameras,
 lights, metallic / roughness / normal / emissive maps, and lines and points. Draco- and meshopt-compressed glTF fail with
 a clear message, as do damaged files ("cut short", an index that does not exist, no triangles).
 
@@ -1654,7 +1654,7 @@ indexing the mesh's vertices). All three must have the `.mdl`'s checksum, else t
 the model is refused; a missing `.vvd` or `.vtx` is named. The model is read in its bind pose with its default body
 groups (the first model of each body part), the first skin and LOD 0; animations, flexes, attachments and the physics
 mesh (`.phy`) are not read. Source is Z up and measured in inches (25.4 mm), its triangles are clockwise and its UVs
-start at the top left, so the model is turned to Filee's Y up, millimetres, counter-clockwise and bottom-left UVs; each
+start at the top left, so the model is turned to Squeezy's Y up, millimetres, counter-clockwise and bottom-left UVs; each
 mesh becomes a part named after its model, with one material per texture. Later branches' 8-byte-longer strip groups
 (CS:GO) are read when the indices of the usual layout don't fit.
 The textures are found as Garry's Mod finds them: in the addon's or game's own layout, the `materials` folder beside the
@@ -1670,7 +1670,7 @@ from (`nodes`, a `skeleton` at `time 0`, `triangles`: a material line and three 
 normal, UV and bone weights), Z up, in inches, counter-clockwise, UVs from the bottom left. An MDL becomes a reference
 SMD that studiomdl can compile again: its bones with their bind pose (position and rotation relative to the parent), its
 triangles with up to three bone weights per vertex and the textures as materials, read straight from the model so the
-skeleton is kept (Filee's own 3D model has no place for it). Any other model becomes a static prop: one `root` bone,
+skeleton is kept (Squeezy's own 3D model has no place for it). Any other model becomes a static prop: one `root` bone,
 every vertex weighted to it, the material's (or texture's) name as the material line, normals computed where the model
 has none. Reading takes the triangles of a reference SMD as a static model; an animation SMD (no triangles) is refused
 with "no triangles", a broken line with its number. The "SMD" preset is in the palette, after glTF.
@@ -1723,7 +1723,7 @@ upright seen from above. GLB, glTF and OBJ get the picture as the material's tex
 PLY vertex colours, STL none; transparent pixels are light grey (#D9D9D9) and the walls take their edge pixels' colour.
 A 200 × 200 grid is about 160,000 triangles, some 8 MB as STL.
 
-Tests (`tests/Filee.Engines.Tests/ModelTests.cs`) build a cube, a sphere and a fan of coloured triangles in code and
+Tests (`tests/Squeezy.Engines.Tests/ModelTests.cs`) build a cube, a sphere and a fan of coloured triangles in code and
 convert each through every format pair, checking triangle counts, bounds, signed volume (winding), normals, UVs,
 colours and materials where both formats keep them; hand-written STL, OBJ, PLY, 3MF and glTF files cover the reading
 details, and a generated 1,000,000-triangle STL the speed. `FbxTests.cs` writes FBX files in code (`FbxBuilder`:
@@ -1739,7 +1739,7 @@ grid and every output format.
 
 ## Geospatial data (GeoJSON, KML / KMZ, GPX, Shapefile, CSV, FIT, OSM)
 
-`Filee.Engines/Geo` converts geospatial **vector** data between GeoJSON, KML, KMZ, GPX, Shapefile and CSV in managed
+`Squeezy.Engines/Geo` converts geospatial **vector** data between GeoJSON, KML, KMZ, GPX, Shapefile and CSV in managed
 code, with no GDAL and no download. Every reader fills one in-memory model (`GeoModel`: features, each with an optional
 geometry and its attributes in file order) and every writer takes it, so each pair is one step; through CSV the data
 also reaches the spreadsheet and data engines (Shapefile → XLSX, GeoJSON → JSON, KML → HWPX, …).
@@ -1865,14 +1865,14 @@ counted as they are read (`LimitedStream`), since a ZIP header can understate it
 Shapefiles are checked against the record before anything is allocated, the attribute table is read only as far as there
 are shapes, rings are sorted into polygons smallest outer ring first with the cancellation token honoured, nesting of
 JSON, WKT and WKT definitions is limited, and every failure is a reason the user can act on: a damaged file, a system
-Filee can't convert, a CSV with no coordinates (`error.geo_*` in the language files). Nothing is written when a
+Squeezy can't convert, a CSV with no coordinates (`error.geo_*` in the language files). Nothing is written when a
 conversion fails.
 
 Tests: `GeoFormatTests`, `GeoShapefileTests`, `GeoCrsTests`, `GeoHostileInputTests`, `GeoZipTests` and
-`GeoRobustnessTests` in `tests/Filee.Engines.Tests`. The Shapefiles in `tests/Filee.Engines.Tests/Geo` were written by
-GDAL (synthetic data; `Geo/make-test-geo.py` recreates them), so Filee's reader and writer are not only checked against
+`GeoRobustnessTests` in `tests/Squeezy.Engines.Tests`. The Shapefiles in `tests/Squeezy.Engines.Tests/Geo` were written by
+GDAL (synthetic data; `Geo/make-test-geo.py` recreates them), so Squeezy's reader and writer are not only checked against
 each other. Everything else is written in the tests: `GeoBuilders.cs` has GeoJSON, KML and GPX text and a Shapefile and
-dBASE builder that follows the ESRI specification for the cases GDAL won't write, and the Shapefiles Filee writes are
+dBASE builder that follows the ESRI specification for the cases GDAL won't write, and the Shapefiles Squeezy writes are
 parsed in the tests from the specification, not read back with the engine. `GeoRobustnessTests` reads every file
 truncated at several lengths and with random bytes changed; `GeoHostileInputTests` keeps each input that once crashed the
 process, took minutes or used gigabytes.
@@ -1885,7 +1885,7 @@ GeoPackage, zipped Shapefiles as input, datum shifts, more projections.
 
 `Hwp/Hwpx/HwpxReader*.cs` is the inverse of the writer: it reads an HWPX package into the same document model, so
 HWPX (and HWP, which rhwp turns into HWPX first) can be written as DOCX, HTML or EPUB without Hancom Office or
-LibreOffice. It reads files saved by 한글, by rhwp's `export-hwpx` and by Filee itself:
+LibreOffice. It reads files saved by 한글, by rhwp's `export-hwpx` and by Squeezy itself:
 
 - elements are matched by local name (any prefix or namespace version); `hp:switch` takes the `hp:case` for
   HwpUnitChar / 2016 paragraphs, else `hp:default`, whose lengths 한글 doubles (as are margins and tab stops
@@ -1914,7 +1914,7 @@ Password-protected (encrypted) HWPX and DRM-wrapped files stop with a clear erro
 
 ## E-books
 
-The built-in e-book engine (`src/Filee.Engines/Ebooks`) reads books into the same document model as the HWPX
+The built-in e-book engine (`src/Squeezy.Engines/Ebooks`) reads books into the same document model as the HWPX
 writer, so every e-book also reaches HWPX, PDF and images. The document model is written back out by
 `XhtmlWriter` (EPUB chapters, HTMLZ, single-page HTML), `PlainTextWriter`, `MarkdownWriter` and `Fb2Writer`.
 
@@ -1946,13 +1946,13 @@ writer, so every e-book also reaches HWPX, PDF and images. The document model is
   naturally ("page2" before "page10"). → PDF has one page per picture sized like the picture (JPEGs are embedded
   as they are), → EPUB is fixed-layout, → CBZ repacks. PDF → CBZ renders the pages with PDFium at the preset DPI.
   ZIP → CBZ and RAR → CBR copy the archive byte for byte under the comic extension (#1482), only as a route of their
-  own (`DirectOnly`); an archive with no picture or a password-protected entry is refused. Filee never writes RAR.
-- Books with DRM (Adobe, Apple, Kindle) are refused with a clear message; Filee does not remove DRM. KFX and
+  own (`DirectOnly`); an archive with no picture or a password-protected entry is refused. Squeezy never writes RAR.
+- Books with DRM (Adobe, Apple, Kindle) are refused with a clear message; Squeezy does not remove DRM. KFX and
   Topaz books are recognised and refused too.
 
 ## Calibre
 
-calibre's `ebook-convert` (GPL-3.0) is an optional download for the formats Filee does not read or write itself:
+calibre's `ebook-convert` (GPL-3.0) is an optional download for the formats Squeezy does not read or write itself:
 LIT, LRF, CHM, PDB, PML, RB, SNB, TCR and OEB → EPUB, and EPUB → MOBI, AZW3, LIT, LRF, PDB, PML, RB, SNB and TCR.
 EPUB is the hub, so for example FB2 → AZW3 is FB2 → EPUB (built in) → AZW3 (calibre). Its edges cost 20, so
 built-in routes always win where they exist.
@@ -1965,12 +1965,12 @@ stays the default so results don't change under users. The PDF edges cost 23: in
 built-in route costs 31 (HWPX writer 10 + 8, rhwp 10 + 3) and calibre 23 + 9, so the built-in route wins by one; once
 the user moves calibre above the HWPX writer in Settings → *Engines*, calibre costs at most 31 and the built-in route
 at least 32. LIT, LRF and the other formats only calibre reads go straight to PDF instead of calibre → EPUB → HWPX
-writer → rhwp. When rhwp runs out of time and calibre is installed, the error says to rank calibre higher; Filee
+writer → rhwp. When rhwp runs out of time and calibre is installed, the error says to rank calibre higher; Squeezy
 never switches engines by itself.
 
 - The pinned `calibre-64bit-<version>.msi` from download.calibre-ebook.com is unpacked like LibreOffice; the folder
   with `ebook-convert.exe` becomes `engines/calibre`.
-- On macOS the pinned calibre needs macOS 14 (`minimumMacOS` in engines.json). Filee runs on macOS 13, where the
+- On macOS the pinned calibre needs macOS 14 (`minimumMacOS` in engines.json). Squeezy runs on macOS 13, where the
   download isn't offered; Settings → *Engines* points to calibre 7.26, the last version for macOS 13, as the user's
   own copy.
 - Each run gets its own configuration, cache and temp folders in the job's work directory
@@ -1986,7 +1986,7 @@ in the right order. The built-in route (HWPX writer → rhwp) keeps structure on
 - **Download**: Windows only for now, WeasyPrint's own "onedir" build (`weasyprint-windows-onedir.zip`, pinned in
   `engines.json`): `weasyprint.exe` with an `_internal` folder holding Python, Pango, HarfBuzz, Fontconfig, ... The
   folder with `weasyprint.exe` becomes `engines/weasyprint`, with WeasyPrint's `LICENSE` moved into it. It is found only
-  as Filee's download or a copy the user picked in Settings → *Engines*, never on the PATH, so the Engines page doesn't
+  as Squeezy's download or a copy the user picked in Settings → *Engines*, never on the PATH, so the Engines page doesn't
   report one found there either (`EngineEnvironment.NeverFromSystem`). Linux and macOS follow in a separate change once
   WeasyPrint publishes a self-contained build for them; until then they keep the routes below.
 - **Routes**: one edge, HTML → PDF, cost 1, used only in routes that start from HTML, Markdown, EML, MSG or MHTML
@@ -2019,7 +2019,7 @@ in the right order. The built-in route (HWPX writer → rhwp) keeps structure on
 rhwp converts between the two 한글 formats without Hancom Office (`export-hwpx` and `convert`). Anything → HWP goes
 through the HWPX writer and then rhwp.
 
-For HWP / HWPX → PDF, rhwp renders a copy of the HWPX (an HWP is exported with `export-hwpx` first) when Filee has to
+For HWP / HWPX → PDF, rhwp renders a copy of the HWPX (an HWP is exported with `export-hwpx` first) when Squeezy has to
 change something for it (`Hwp/RhwpInput.cs`): fonts that are installed, the laid-out size of boxes sized relative to
 the column, spaced equation commands, and, in an HWPX exported from an HWP (rhwp's `META-INF/rhwp-hwp5-origin`
 marker), the stored line of a cell paragraph that holds only a floating table moved up to the paragraph's top, so the
@@ -2049,7 +2049,7 @@ Folder contents are stored under the selected folder's name, retaining Unicode n
 7Z stages directory inputs through the same link-skipping copy used for renamed items, so nested symbolic links
 and junctions cannot add files outside the selected tree. Custom folder donut layouts are preserved on upgrade.
 
-The archive engine (`Archives/ArchiveConverter.cs`, id `archive`) uses Filee's own copy of the 7-Zip console program
+The archive engine (`Archives/ArchiveConverter.cs`, id `archive`) uses Squeezy's own copy of the 7-Zip console program
 (`7z.exe` + `7z.dll`, taken from the official x64 MSI with `msiexec /a` by `build/fetch-engines.ps1 -Only 7zip` and
 bundled with the installer), never a 7-Zip installed on the PC. It runs as a separate process (LGPL).
 
@@ -2062,17 +2062,17 @@ bundled with the installer), never a 7-Zip installed on the PC. It runs as a sep
 | TAR.GZ | 7-Zip, in two stages | in-process (PAX TAR + GZipStream) |
 | TAR.BZ2, TAR.XZ | 7-Zip, in two stages | TAR in-process, compressed by 7-Zip |
 | TAR.7Z, TAR.Z, TAR.ZST (TZST) | 7-Zip, in two stages | — |
-| LZ, TAR.LZ (lzip) | Filee: each member rewritten as a .lzma file for 7-Zip's LZMA decoder, stopped at the size its trailer states, CRC checked | — |
+| LZ, TAR.LZ (lzip) | Squeezy: each member rewritten as a .lzma file for 7-Zip's LZMA decoder, stopped at the size its trailer states, CRC checked | — |
 | GZ, BZ2, XZ | 7-Zip | 7-Zip; one file only (from another single-file format, or "Compress into one archive" with one file) |
 | LZMA, Z, ZST (Zstandard) | 7-Zip | — |
 | RAR 4/5, CAB, CPIO, DEB, RPM, DMG, ISO, IMG, LHA/LZH, ARJ | 7-Zip (an RPM's payload is unpacked until the files appear) | — |
 | Split archives (.001, .7z.001, .zip.001, .tar.001) | 7-Zip (combining .002, .003 … automatically) | — |
-| ALZ (ALZip) | Filee: store, deflate and ALZip's bzip2 variant | — |
-| EGG (ALZip) | Filee: store, deflate, bzip2, LZMA (decoded by 7-Zip); several blocks per file | — |
-| GMA (Garry's Mod addon) | Filee: versions 1–3, CRCs checked, an `addon.json` written beside the files | Filee, as gmad does (see below) |
-| BSP (Source engine map), its packed files | Filee copies the pakfile lump (a ZIP) out, 7-Zip unpacks it | — |
-| VPK (Valve pak) | Filee: versions 1 and 2, `_dir.vpk` with its `_000.vpk` … parts, CRCs checked; a PS Vita `.vpk` (a ZIP) by 7-Zip | — |
-| MSI (Windows Installer) | Filee reads the package's tables (real names and folders), 7-Zip unpacks its CABs; nothing is run | — |
+| ALZ (ALZip) | Squeezy: store, deflate and ALZip's bzip2 variant | — |
+| EGG (ALZip) | Squeezy: store, deflate, bzip2, LZMA (decoded by 7-Zip); several blocks per file | — |
+| GMA (Garry's Mod addon) | Squeezy: versions 1–3, CRCs checked, an `addon.json` written beside the files | Squeezy, as gmad does (see below) |
+| BSP (Source engine map), its packed files | Squeezy copies the pakfile lump (a ZIP) out, 7-Zip unpacks it | — |
+| VPK (Valve pak) | Squeezy: versions 1 and 2, `_dir.vpk` with its `_000.vpk` … parts, CRCs checked; a PS Vita `.vpk` (a ZIP) by 7-Zip | — |
+| MSI (Windows Installer) | Squeezy reads the package's tables (real names and folders), 7-Zip unpacks its CABs; nothing is run | — |
 
 - **Extract** (target `folder`): the archive is unpacked into a hidden folder next to the result and moved into place
   when complete. When the archive holds exactly one top folder, its content becomes the result folder (`photos.zip`
@@ -2086,7 +2086,7 @@ bundled with the installer), never a 7-Zip installed on the PC. It runs as a sep
   an archive or a folder whose only top folder holds the marker gets that folder's content, not the folder
   (`GamePacks.Root`); an add-on (MCADDON, several packs side by side) is packed as it is. The presets (MCPACK …
   MRPACK) are in the palette only.
-- **Garry's Mod addons** (`.gma`, #1526, the Games field; `Archives/Gma.cs`, Filee's own reader): the Steam
+- **Garry's Mod addons** (`.gma`, #1526, the Games field; `Archives/Gma.cs`, Squeezy's own reader): the Steam
   Workshop's format, a header (title, a JSON description with the type and tags, author, timestamp), a file list
   (names, sizes, CRC-32s) and the files one after another, ended by a CRC-32 of everything before it. Every name is
   checked before anything is written (an absolute name, a drive or a `..` stops the addon), the entries are capped at
@@ -2112,7 +2112,7 @@ bundled with the installer), never a 7-Zip installed on the PC. It runs as a sep
   is checked. Nothing writes VPK (Garry's Mod
   loads addons as folders or GMA). A PS Vita package has the same extension but is a ZIP: it goes to 7-Zip.
 - **Source engine maps** (`.bsp`, #1526, the Games field; `Archives/Bsp.cs`): the custom textures, models and sounds
-  packed into a map (by VBSP, VIDE or bspzip) are a ZIP stored as lump 40, the pakfile. Filee finds it in the lump
+  packed into a map (by VBSP, VIDE or bspzip) are a ZIP stored as lump 40, the pakfile. Squeezy finds it in the lump
   directory (offset, length, version, code; Left 4 Dead 2's version, offset, length order is used when only that one
   points inside the file), copies it to the work folder and 7-Zip unpacks it, so a map extracts or converts to any
   archive like one, with the same checks as any ZIP (names leaving the folder, the entry limit, the free space). The
@@ -2128,11 +2128,11 @@ bundled with the installer), never a 7-Zip installed on the PC. It runs as a sep
   table of contents and any `.obb`) and Android App Bundles (`.aab`: `base/manifest/`, `base/dex/`,
   `BundleConfig.pb`) are ZIPs. They extract and convert to every archive target; the APKs inside stay APK files.
   Nothing writes these: NuGet and the Play Store take only packages their own tools build and sign, and turning a
-  bundle or splits into one installable `.apk` needs it signed again, which Filee doesn't do.
+  bundle or splits into one installable `.apk` needs it signed again, which Squeezy doesn't do.
 - **Windows app packages** (#1521, read only): `.msix`, `.appx`, `.msixbundle` and `.appxbundle` are ZIP-based
   packages. Extract them or convert them to archive formats; packages inside a bundle remain files. The extracted
   contents are not an installer. Encrypted `.emsix` and `.eappx` packages are not supported.
-- **Windows Installer packages** (`.msi`, #1960, read only): Filee reads the compound file's database tables to recover
+- **Windows Installer packages** (`.msi`, #1960, read only): Squeezy reads the compound file's database tables to recover
   real file names and folder layout, and unpacks embedded or neighbouring CAB archives through 7-Zip. Nothing is run.
 - **Compress into one archive** (`Archive.CombineIntoOne`, the "One ZIP" preset): `JobQueue` hands all dropped files,
   of any type and unconverted, to `IFileCombiner` (implemented by this engine). The archive is named after the first
@@ -2145,23 +2145,23 @@ bundled with the installer), never a 7-Zip installed on the PC. It runs as a sep
   on its next archives, then cleared when the job ends: never on the
   preset, in history, a message or the log. 7-Zip reads it from its standard input, not the command line, where other
   programs could see it. Watched folders don't ask. The CLI takes `--password <password>` (`--password -` reads it
-  from the input). ALZ and EGG, which Filee reads itself, still refuse encrypted archives.
+  from the input). ALZ and EGG, which Squeezy reads itself, still refuse encrypted archives.
 - **Safety**: every archive is listed first. Encrypted entries or archives stop with "password-protected" unless a password opens them (above); entries
   (or hard links) with `..`, a drive or a leading slash stop the job ("points outside the target folder", nothing is
   written); symbolic links are never unpacked and any link left afterwards is deleted; archives with more than
   1,000,000 entries or more data than the drive has free are refused (a listing without sizes still needs the 64 MB
-  reserve); Filee's own readers also stop when data unpacks to more than the entry declares, and check CRCs.
+  reserve); Squeezy's own readers also stop when data unpacks to more than the entry declares, and check CRCs.
 - **Single compressed streams** (GZ, BZ2, XZ, LZMA, Z, ZST, and the first stage of TAR.GZ, TAR.BZ2, TAR.XZ, TAR.Z,
   TAR.ZST) state no size (bzip2) or one their author chose (gzip, modulo 4 GiB), so the listing can't be trusted: 7-Zip writes them
-  to its standard output (`x -so`) and Filee writes the file, stopping 7-Zip and deleting what was written once it
+  to its standard output (`x -so`) and Squeezy writes the file, stopping 7-Zip and deleting what was written once it
   passes the room on the drive less a tenth of the free space ("unpacks to more than …, but only … is free").
 - **Mark of the Web** (Windows): unpacked files get the archive's `Zone.Identifier` stream, so a ZIP a browser saved
-  still gives SmartScreen prompts and Office's macro block once unpacked. 7-Zip copies it (`-snz`); for files Filee
+  still gives SmartScreen prompts and Office's macro block once unpacked. 7-Zip copies it (`-snz`); for files Squeezy
   writes itself (ALZ, EGG, lzip, single streams) it is copied after unpacking (`Core/Platform/MarkOfTheWeb`). A drive
   without NTFS streams (FAT32, exFAT) gets none, and that never fails the job.
 - **Not supported**: encrypted archives, split (multi-volume) ALZ and EGG, solid EGG, EGG entries compressed with
   ESTsoft's own AZO method, LZO / TAR.LZO (lzop; 7-Zip has no reader either), and writing RAR, ALZ or EGG.
-- The ALZ and EGG readers are Filee's own code, written from the format descriptions of unalz (zlib licence), the
+- The ALZ and EGG readers are Squeezy's own code, written from the format descriptions of unalz (zlib licence), the
   `unalz` Rust crate, EggDotNet and unegg (MIT). ALZip's bzip2 has no `BZh` header, starts every block with `DLZ\x01`
   instead of the block magic, CRC and randomised bit, and ends with `DLZ\x02` (`Archives/Bzip2Decoder.cs`).
 - Tests (`ArchiveTests.cs`) build ALZ, EGG and lzip files in code (`ArchiveBuilders.cs`, with bzip2 and LZMA streams
@@ -2171,18 +2171,18 @@ bundled with the installer), never a 7-Zip installed on the PC. It runs as a sep
 
 A dropped folder opens a small **Folders** donut with **ISO image**. Each selected folder creates a separate ISO,
 with its contents at the disc root. The ISO preset is available in Settings > Toolbar for users to add to the
-Archives donut; it is not on that donut by default. Supported archives can also be converted to ISO: Filee
+Archives donut; it is not on that donut by default. Supported archives can also be converted to ISO: Squeezy
 safely extracts them into its temporary work folder, then writes their contents into the image.
 Password-protected archives fail with a clear message.
 
-CLI: `filee convert "path/to/folder" --to iso` or `filee convert "backup.zip" --to iso`.
+CLI: `squeezy convert "path/to/folder" --to iso` or `squeezy convert "backup.zip" --to iso`.
 LTRData DiscUtils writes ISO 9660 with Joliet (the default) or UDF 2.01 in-process. Choose the filesystem in the ISO
 preset, or use `--iso-filesystem udf201` with `--to iso` in the CLI (`--iso-filesystem joliet` selects the default).
 No new donut slice is added. Existing presets retain Joliet without a schema migration. Images are data discs,
 not bootable clones. Archive reading still uses the existing extraction engine.
 
 The volume label defaults to the input folder name, or the archive name without its extension (including `.tar.gz`).
-A dotted folder name keeps its suffix. Names are fitted to the selected filesystem, with `FILEE` as the fallback
+A dotted folder name keeps its suffix. Names are fitted to the selected filesystem, with `SQUEEZY` as the fallback
 when no usable label remains. Each input gets its own label, independently of the output filename.
 The ISO preset's **Volume label** field overrides this default; empty uses the input name. The CLI equivalent is
 `--iso-label "MY_DISC"`, which overrides the preset for that command without changing the saved preset.
@@ -2195,7 +2195,7 @@ within its 16-character limit, excluding control characters and `*`, `/`, `:`, `
 ISO 9660 descriptor has a separate uppercase ASCII-compatible label for older readers. UDF accepts up to
 30 Latin-1 characters, or 15 UTF-16 units when another character is present; a supplementary character takes two units.
 UDF labels cannot contain control characters, malformed Unicode or leading/trailing whitespace.
-For example: `filee convert "backup.tar.gz" --to iso --iso-filesystem udf201 --iso-label "My backup"`.
+For example: `squeezy convert "backup.tar.gz" --to iso --iso-filesystem udf201 --iso-label "My backup"`.
 The optional label is saved with presets and can be included in shared presets; older presets need no migration.
 
 UDF supports approximately 234 GiB per file and 8 TiB per partition. The library encodes filenames in OSTA compressed
@@ -2217,7 +2217,7 @@ all expected bytes have been written; failures and cancellation preserve any pre
 read from the cue's folder: a relative path is followed only while it stays inside it, and an absolute path (a drive, a
 root or a UNC share) or one that climbs out with `..` is never opened or checked; only its file name is looked for in
 the cue's folder, which also finds the file when the cue keeps an old absolute path from the ripping PC. A cue that
-isn't valid UTF-8 is read in the system's ANSI code page (Windows-1252, Shift-JIS, CP949, ...). Filee accepts a single
+isn't valid UTF-8 is read in the system's ANSI code page (Windows-1252, Shift-JIS, CP949, ...). Squeezy accepts a single
 data track in `MODE1/2048`, `MODE1/2352`, `MODE2/2352` or `MODE2/2336`, starting at `INDEX 01`, and streams the
 2048-byte user data of each sector verbatim into the ISO without re-mastering. Multi-track discs (such as PlayStation 1
 images with audio tracks), non-data tracks (`AUDIO`, `CDG`), Mode 2 Form 2 sectors (video or XA audio, submode bit
@@ -2227,9 +2227,9 @@ reader. CHD and CSO are not supported.
 
 ## LibreOffice
 
-- Each parallel worker gets its own profile under `%APPDATA%\Filee\libreoffice-profiles` (LibreOffice silently
+- Each parallel worker gets its own profile under `%APPDATA%\Squeezy\libreoffice-profiles` (LibreOffice silently
   fails when two conversions share a profile).
-- Before every start the profile's `user/registrymodifications.xcu` gets Filee's settings (`LibreOfficeProfile`): no
+- Before every start the profile's `user/registrymodifications.xcu` gets Squeezy's settings (`LibreOfficeProfile`): no
   macros (`MacroSecurityLevel` 3, `DisableMacrosExecution`, no trusted locations), Word and Excel VBA not executable,
   links never updated (Writer and Calc), and `BlockUntrustedRefererLinks`, which keeps LibreOffice from loading
   anything a document links to: linked pictures, files and addresses, in every application. A document with macros
@@ -2243,9 +2243,9 @@ reader. CHD and CSO are not supported.
   files (DOC, XLS, PPT) are left to the profile. Later changes to the copy (`DocxNoteMarks`) start from this copy.
   Every copy of a package is written by `PackageRepacker`, which refuses one that unpacks to over 2 GB, or to over
   twice its own size when that is more (`error.document_too_large`).
-- HWP/HWPX import comes from the H2Orestart extension, which is written in Java; Filee points LibreOffice at the
+- HWP/HWPX import comes from the H2Orestart extension, which is written in Java; Squeezy points LibreOffice at the
   downloaded JRE (`-env:UNO_JAVA_JFW_JREHOME`).
-- When LibreOffice can't load an Office Open XML or OpenDocument file ("source file could not be loaded"), Filee
+- When LibreOffice can't load an Office Open XML or OpenDocument file ("source file could not be loaded"), Squeezy
   converts once more from a copy in the job folder with the same parts in a plainly written ZIP (`PackageRepacker`):
   LibreOffice 26.2 refuses some valid containers, e.g. uncompressed entries with data descriptors (Tencent Docs, #141).
 - It is the only reader of rarer formats, converted to PDF and to the editable formats of their kind: DOT, Works /
@@ -2256,14 +2256,14 @@ reader. CHD and CSO are not supported.
   Publisher, CorelDRAW, Visio, CGM, ODG and flat ODG (`.fodg`) (→ ODG, SVG, PNG, EMF, WMF). The `--convert-to`
   filter follows the application that opens the file (checked against LibreOffice's filter registry): Publisher,
   CorelDRAW and Visio open in Draw, CGM in Impress, and "SDA" files in Draw (.sda) or Impress (.sdd). ClarisWorks
-  files can also be spreadsheets or drawings; Filee treats them as text documents, the common case. SVG, PNG, EMF
+  files can also be spreadsheets or drawings; Squeezy treats them as text documents, the common case. SVG, PNG, EMF
   and WMF export the first page.
 - Written only by LibreOffice: FODT (`OpenDocument Text Flat XML`), the OpenDocument templates OTT / OTS / OTP
   (`writer8_template`, `calc8_template`, `impress8_template`) and XLT (`MS Excel 97 Vorlage/Template`). XLT is read
   by the built-in spreadsheet engine like XLS.
 - XLSB opens in Calc like XLS and XLSX (fallback by default, or chosen by "Spreadsheets → PDF through LibreOffice"; also to OTS, XLS, XLT): Calc never writes XLSB.
 - SVG opens in Draw only for EMF, WMF and ODG; the vector engine keeps SVG → PDF and images. PDF opens in Draw
-  (`draw_pdf_import`) only for SVG and ODG: Draw's SVG export draws every page of a PDF on top of each other, so Filee
+  (`draw_pdf_import`) only for SVG and ODG: Draw's SVG export draws every page of a PDF on top of each other, so Squeezy
   first copies the first page of the preset's page range into a PDF of its own (PDFsharp). EPS and PS reach SVG
   through Ghostscript's PDF; Draw would only show their preview picture.
 - Checked with LibreOffice 26.2.6 (`LibreOfficeFormatTests`): FODT, FODS, FODP, FODG, T602 and SVG inputs, the
@@ -2273,7 +2273,7 @@ reader. CHD and CSO are not supported.
 
 ## Pandoc
 
-`Office/PandocConverter.cs` runs Pandoc for the markup languages Filee doesn't read itself: reStructuredText,
+`Office/PandocConverter.cs` runs Pandoc for the markup languages Squeezy doesn't read itself: reStructuredText,
 LaTeX, Org (`.org`), AsciiDoc (`.adoc`, `.asciidoc`), Typst (`.typ`), MediaWiki (`.mediawiki`, `.wiki`),
 DocBook (`.dbk`, `.docbook`; written as DocBook 5), Jupyter notebooks (`.ipynb`), Textile (`.textile`), man pages
 (`.man`) and OPML (`.opml`). Pandoc 3.12 reads and writes all of them.
@@ -2295,7 +2295,7 @@ DocBook (`.dbk`, `.docbook`; written as DocBook 5), Jupyter notebooks (`.ipynb`)
   be moved together. EMF and WMF pictures, common in Word documents, become PNG (ImageMagick draws metafiles on
   Windows only; elsewhere they stay).
 - Pandoc runs twice, both times in its `--sandbox` (it reads nothing but the file it is given, so `\input` and
-  `.. include::` stay unread): the source → JSON AST, whose pictures Filee checks (only from the source's folder,
+  `.. include::` stay unread): the source → JSON AST, whose pictures Squeezy checks (only from the source's folder,
   see *HWPX writer*), then the AST → the result, with those pictures handed over by a Lua filter. Pictures on the
   web aren't fetched.
 - Markdown is GitHub-flavoured and kept free of HTML, which many Markdown editors show as code (#391). A Lua filter
@@ -2337,7 +2337,7 @@ Not supported: DjVuLibre (GPL) has no pinned, redistributable Windows build in a
 The official Windows release is an NSIS installer (`DjVuLibre-3.5.29_DjView-4.12_Setup.exe` on SourceForge), which
 would have to be run (a system install) or unpacked with 7-Zip; MSYS2's packages are `.pkg.tar.zst` archives with
 five dependency packages. A DjVu engine needs a zip of `ddjvu.exe` / `djvutxt.exe` and their DLLs published for
-Filee (with the GPL source offer), then an `engines.json` component and an optional package.
+Squeezy (with the GPL source offer), then an `engines.json` component and an optional package.
 
 ## FFmpeg
 
@@ -2356,7 +2356,7 @@ be read and fail with FFmpeg's error.
 A self-contained `.m4s` (read only, #354), a fragmented MP4 that starts with `ftyp` + `moov` and then holds
 `styp` / `sidx` / `moof` / `mdat` fragments (GPAC and some downloaders save them), is read by FFmpeg's mp4 demuxer
 and goes to every video and audio target. A DASH media segment, whose top-level boxes reach a `moof` before any
-`moov`, plays only with a separate init segment; Filee refuses it before FFmpeg runs, with its own message
+`moov`, plays only with a separate init segment; Squeezy refuses it before FFmpeg runs, with its own message
 (`error.m4s_needs_init`), instead of FFmpeg's demuxer error.
 Dahua DVR / NVR recordings (`.dav`, read only, #594) are read by FFmpeg's `dhav` demuxer, which finds them by the
 `DHAV` chunks they are made of, and go to every video and audio target. Their H.264 / H.265 video is copied where
@@ -2372,8 +2372,8 @@ format (usually MP4) is read. Exports from iVMS-4200 and the NVR (`.mp4`, someti
 `IMKH` header, which makes FFmpeg read the stream map's type 0x91 as G.711 mu-law. The recordings on a camera's SD
 card or a NAS (`hiv00000.mp4`, indexed by `index00.bin`) are the same stream without the header: FFmpeg then takes
 mu-law sound for MP2 and fails. When a video file starts with a pack header and a stream map in its first 256 KB lists
-mu-law sound (`Media/HikvisionStream.cs`, which reads only four bytes of any other file), Filee gives FFmpeg
-`concat:<header>|<file>`, a 40-byte `IMKH` header written to the job's work folder (to a `media` folder in Filee's
+mu-law sound (`Media/HikvisionStream.cs`, which reads only four bytes of any other file), Squeezy gives FFmpeg
+`concat:<header>|<file>`, a 40-byte `IMKH` header written to the job's work folder (to a `media` folder in Squeezy's
 work folder, `WorkFolders.Root`, for the Cut a clip editor) followed by the recording, which is not copied. Sound
 files and pictures aren't looked into. A damaged stream map leaves the file to FFmpeg as it is. Old `4HKH` `.264`
 files (Hikvision's own frame format) and recordings made with stream encryption on can't be read and fail with
@@ -2403,7 +2403,7 @@ number typed picks one), the longest chosen, and the title's tracks read by ffpr
 MKV, the one target that holds DVD subtitles). The choice travels with the preset copy as `MediaOptions.Dvd`: the
 title goes to `-title`, `DvdVideoIso.Keep` drops the unticked tracks from what is mapped. Refused: an image without
 `VIDEO_TS` (`error.iso_no_dvd_video`, it still extracts), a disc whose video packs carry the PES scrambling bits, a
-straight copy of a CSS-protected disc (`error.dvd_scrambled`: Filee doesn't break copy protection, even where the
+straight copy of a CSS-protected disc (`error.dvd_scrambled`: Squeezy doesn't break copy protection, even where the
 FFmpeg build could), and an FFmpeg without the demuxer (`error.dvd_needs_dvdvideo`): gyan.dev's full build (Windows)
 and BtbN's GPL builds (Linux) have it, Homebrew's FFmpeg does not. Directories and IFO files are read with their sizes
 checked against the image and capped at 4 MiB.
@@ -2419,7 +2419,7 @@ format, and FFmpeg reads what the file holds, so a `.dat` with no video in it fa
   It is smaller than the "essentials" build (100 vs 115 MB download, 272 vs 329 MB on disk, because ffmpeg.exe and
   ffprobe.exe share their libraries) and has a superset of its encoders. It links only Windows system DLLs; GPU
   and Vulkan libraries are loaded only if present. Being over 60 MB, it is offered but not ticked on first run.
-- The Cut a clip window's preview plays its sound through `ffplay` when it sits next to Filee's FFmpeg (the gyan.dev
+- The Cut a clip window's preview plays its sound through `ffplay` when it sits next to Squeezy's FFmpeg (the gyan.dev
   build has it); without it, the preview plays silently. Nothing else uses ffplay.
 - Crop video (#830) cuts the frame with the `crop` filter, to a ratio or to the box `cropdetect` finds inside the black
   bars (`Media/MediaEncoding.Crop.cs`); the video is encoded again in its own format and the sound copied.
@@ -2457,7 +2457,7 @@ format, and FFmpeg reads what the file holds, so a `.dat` with no video in it fa
   stored as note patterns and samples. FFmpeg renders them through its `libopenmpt` demuxer (or the older
   `libmodplug`), which exists only in builds linked with that library: the gyan.dev full build (its README lists
   libopenmpt) and BtbN's Linux GPL builds for x64 and ARM64 (`scripts.d/50-openmpt.sh`) have it, Homebrew's `ffmpeg`
-  on macOS has neither. Filee reads `ffmpeg -demuxers` (cached per executable) and, without either demuxer, stops
+  on macOS has neither. Squeezy reads `ffmpeg -demuxers` (cached per executable) and, without either demuxer, stops
   the file with "This FFmpeg can't read tracker modules" instead of FFmpeg's "Invalid data found". Amiga `.mod` files
   are not among them: that extension is the camcorder MOD video above. Settings schema 81 adds the three extensions to
   existing audio donuts.
@@ -2485,7 +2485,7 @@ format, and FFmpeg reads what the file holds, so a `.dat` with no video in it fa
   applies to every audio target but AMR; *AudioSampleRate* (8 to 48 kHz) and *WavFormat* (bit depth) apply to WAV and
   W64.
 - *VideoCodec* (Default, HEVC, AV1) and *AudioCodec* (Default, ALAC) pick another codec where the target takes it
-  (`MediaCodecs` in Filee.Core: HEVC for MP4/M4V/MKV/MOV, AV1 for MP4/M4V/MKV/WEBM, ALAC for M4A/M4B); for any other
+  (`MediaCodecs` in Squeezy.Core: HEVC for MP4/M4V/MKV/MOV, AV1 for MP4/M4V/MKV/WEBM, ALAC for M4A/M4B); for any other
   target the usual codec is written. The presets "MP4 HEVC" (on the video donut), "MP4 AV1" and "ALAC" use them. With
   Default, every video the target takes as it is is copied (HEVC into MKV too); with HEVC or AV1 only a video already in
   that codec is (the rules above, with AV1 also into MP4) and any other is encoded. HEVC and AV1 keep 10 bits
@@ -2509,7 +2509,7 @@ format, and FFmpeg reads what the file holds, so a `.dat` with no video in it fa
   encode fails and SVT-AV1 encodes as before. FFmpeg lists encoders the computer can't run (NVENC without an NVIDIA
   card), so only the ones `ffmpeg -encoders` lists are tried, each first with a test encode with the real options
   (0.1 s of `testsrc` at 256 × 144 to the null muxer, 15 s limit). The first that succeeds is used; results are kept
-  per FFmpeg executable, encoder, rate control and bit depth until Filee restarts, and written to the log
+  per FFmpeg executable, encoder, rate control and bit depth until Squeezy restarts, and written to the log
   ("Hardware encoder av1_qsv (Quality, 8-bit) works" / "is not usable: …"). Quality: *High/Balanced/Small* become
   quantizer 19/24/29 for H.264 and 23/27/31 for HEVC (one above x264's and x265's CRF: hardware encoders spend bits
   less wisely) as NVENC `-rc vbr -cq N -b:v 0 -preset p5`, Quick Sync `-global_quality N -preset medium` (ICQ), AMF
@@ -2593,11 +2593,11 @@ format, and FFmpeg reads what the file holds, so a `.dat` with no video in it fa
     both carry the same content identifier (tag 17 of Apple's maker note, `com.apple.quicktime.content.identifier`);
     a LIVP (the ZIP iCloud downloads give) takes its one MOV, whose identifier is only checked for the log.
   - The video is copied into the work directory (at most 512 MB; JPEG metadata is read only from the first 8 MB, XMP
-    without DTDs; LIVP entries are copied to names of Filee's own, never extracted by their names), converted there
+    without DTDs; LIVP entries are copied to names of Squeezy's own, never extracted by their names), converted there
     like any video (copied as it is into MP4/MOV when its codecs fit) and moved into place when finished: a failed or
     cancelled run never touches a file "overwrite" would replace, and the output never replaces the iPhone MOV it was
     read from (IMG_0001.HEIC → `IMG_0001 (2).mov`). A photo without a video fails with "This photo has no video
-    Filee can read"; why goes to the log.
+    Squeezy can read"; why goes to the log.
   - Not read: vendor formats without this metadata (Huawei's "LIVE_" trailer, for one).
 - **Making Live / Motion Photos** (experimental until confirmed on phones; *A video becomes* on a JPG or HEIC preset,
   `MediaOptions.LivePhoto`; the presets "Live Photo (iPhone)" and "Motion Photo (Android)", JPG, on the back of the
@@ -2641,7 +2641,7 @@ format, and FFmpeg reads what the file holds, so a `.dat` with no video in it fa
     hidden name, then renamed over it: a failed or cancelled run never touches an existing file. The pair keeps one
     name: when the MOV's name is taken (another file, or the video being converted, which is never written over) both
     take the next number (`clip (2).jpg` + `clip (2).mov`); a MOV is only written over together with the photo
-    "overwrite" replaces; "skip" skips the pair when the photo exists. Filee's own extraction (above) reads both kinds
+    "overwrite" replaces; "skip" skips the pair when the photo exists. Squeezy's own extraction (above) reads both kinds
     back.
 - Pictures → MP4/WEBM/MOV go through a full-size PNG from the image engines (HEIC → PNG → MOV): a 5-second still at
   30 fps, one quality step above the preset (identical frames cost almost nothing; x264 `-tune stillimage`). The
@@ -2654,7 +2654,7 @@ format, and FFmpeg reads what the file holds, so a `.dat` with no video in it fa
   through it.
 - **Images → HEIC** (`Heic/HeicWriter.cs`): ImageMagick has no HEVC encoder and FFmpeg no HEIF muxer, so the work is
   split. ImageMagick reads any image it knows and applies the preset (orientation, resize, metadata; transparency is
-  flattened onto the background colour, HEIC alpha needs an auxiliary picture Filee does not write) and writes an
+  flattened onto the background colour, HEIC alpha needs an auxiliary picture Squeezy does not write) and writes an
   8-bit PNG. FFmpeg pads it to whole 512 × 512 tiles with its own edge pixels (`fillborders`), converts to BT.601
   full-range 4:2:0 like JPEG and cameras, cuts the tiles (`untile`) and has x265 encode each as an IDR picture of
   the Main profile (`-force_key_frames expr:1 -forced-idr 1`, `open-gop=0`; with `keyint=1` x265 would signal the
@@ -2675,7 +2675,7 @@ scans and pictures with Tesseract (`Ocr/TesseractConverter.cs`), in the language
 Text that mixes languages (issue #1123) has several codes in that one setting, the main language first, joined with
 `+` as Tesseract's `-l` takes them (`chi_sim+eng`). `OcrLanguages.Parse` is the only reader: a code not in the list is
 left out, repeats count once, and with none left English is read. Settings from before this hold one code and read as
-they always did; an older Filee reads a joined value as a code it doesn't know, so English. Each language is its own
+they always did; an older Squeezy reads a joined value as a code it doesn't know, so English. Each language is its own
 download and is fetched before the file is read; a download that fails refuses the file and names that language. Every
 language makes Tesseract slower (it tries the others on words the first one reads badly), so the editor's "Other
 languages in the text" says to add only what the text has.
@@ -2698,9 +2698,9 @@ languages in the text" says to add only what the text has.
 - PDFs merged into one ("Merge PDF" with OCR) are recognized before they are merged.
 - Pictures without a resolution are read at 300 dpi; Tesseract would otherwise assume 70 dpi and make a huge page.
 - The language data is copied into the job's folder and passed with `--tessdata-dir`, so a system Tesseract reads
-  only Filee's pinned files; `-c tessedit_create_pdf=1` replaces the `pdf` config file that lives in Tesseract's own
+  only Squeezy's pinned files; `-c tessedit_create_pdf=1` replaces the `pdf` config file that lives in Tesseract's own
   tessdata folder.
-- **Blu-ray picture subtitles (`.sup`, issue #1872)**: Filee's own PGS reader (`Subtitles/PgsReader.cs`) decodes the
+- **Blu-ray picture subtitles (`.sup`, issue #1872)**: Squeezy's own PGS reader (`Subtitles/PgsReader.cs`) decodes the
   timed bitmaps and palettes, prepares each object as dark text on white (`Ocr/SubtitleOcr.cs`), and runs Tesseract in
   batches (or Apple Vision on macOS) in the preset's `PdfOptions.OcrLanguage` to produce SRT or TXT (and through the
   subtitle engine into ASS, WebVTT, SAMI, LRC, TTML and MicroDVD). Unlike PDF/image OCR, `.sup` always needs OCR so its
@@ -2741,7 +2741,7 @@ Tesseract and is registered before it, so the route planner takes it; on Windows
 
 ## Whisper
 
-Filee transcribes speech in video and audio files into SRT subtitle files using OpenAI Whisper (`whisper.cpp`).
+Squeezy transcribes speech in video and audio files into SRT subtitle files using OpenAI Whisper (`whisper.cpp`).
 A preset converting to TXT with *Generate subtitles* on gets the text alone (#1274): Whisper's SRT goes through the
 subtitle engine's TXT writer (see *Subtitles*).
 Transcription runs entirely locally and offline on your computer; no audio or data is sent to external servers.
@@ -2753,7 +2753,7 @@ Transcription runs entirely locally and offline on your computer; no audio or da
 - **Download size**: ~157 MB total (~9 MB for `whisper-cli.exe` and ~148 MB for the default `ggml-base.bin` model; ~160 MB on disk).
   Downloads are pinned by SHA-256 in `engines.json`. Users can also place larger Whisper models (such as `ggml-small.bin`,
   `ggml-medium.bin` or `ggml-large-v3-turbo.bin`) into the engine directory or point to a custom installation in
-  Settings → *Engines*. Filee transcribes with the largest model file it finds in those folders (a bigger model hears
+  Settings → *Engines*. Squeezy transcribes with the largest model file it finds in those folders (a bigger model hears
   more, and is slower); English-only models (`*.en.bin`) are used only when no multilingual one is there.
 - **FFmpeg requirement**: Whisper operates on 16 kHz mono 16-bit WAV audio. Extracting audio from arbitrary video and audio
   formats requires FFmpeg. FFmpeg must be installed (via Settings → *Engines*, bundled, or found on `PATH`).
@@ -2762,19 +2762,19 @@ Transcription runs entirely locally and offline on your computer; no audio or da
 
 ## Document & Book Translator (Offline AI)
 
-Filee translates documents, books, and text files locally using a local Ollama instance over loopback (`http://127.0.0.1:11434` by default). Translation runs entirely on the user's computer: no text or document data is ever uploaded or sent to third-party web services.
+Squeezy translates documents, books, and text files locally using a local Ollama instance over loopback (`http://127.0.0.1:11434` by default). Translation runs entirely on the user's computer: no text or document data is ever uploaded or sent to third-party web services.
 
-- **Offline privacy**: Adheres strictly to Filee's offline promise: "Filee converts files on your own computer and never uploads them." Translation exclusively uses local Ollama over loopback (`127.0.0.1:11434` unless `OLLAMA_HOST` moves it, see below). Cloud-forwarded models (`*-cloud` or models reporting remote endpoints) are refused with a security block to ensure privacy. No external web services or network calls outside loopback are ever made.
-- **Address (`OLLAMA_HOST`)**: Filee reads Ollama's own `OLLAMA_HOST` variable, so an Ollama started on another port is
+- **Offline privacy**: Adheres strictly to Squeezy's offline promise: "Squeezy converts files on your own computer and never uploads them." Translation exclusively uses local Ollama over loopback (`127.0.0.1:11434` unless `OLLAMA_HOST` moves it, see below). Cloud-forwarded models (`*-cloud` or models reporting remote endpoints) are refused with a security block to ensure privacy. No external web services or network calls outside loopback are ever made.
+- **Address (`OLLAMA_HOST`)**: Squeezy reads Ollama's own `OLLAMA_HOST` variable, so an Ollama started on another port is
   found too. The forms Ollama accepts work: `:8080`, `127.0.0.1:8080`, `localhost:8080`, `[::1]:8080` and
-  `http://127.0.0.1:8080` (no port and no scheme means port 11434). Filee follows the variable only when it names this
+  `http://127.0.0.1:8080` (no port and no scheme means port 11434). Squeezy follows the variable only when it names this
   computer: `localhost`, a loopback address (`127.x.x.x`, `::1`), or `0.0.0.0` / `::` / an empty host, which mean Ollama
-  listens everywhere, so Filee connects through loopback on that port. Any other host (a LAN address, a server name) is
-  ignored and Filee uses `http://127.0.0.1:11434`, with a warning in the log. The reason is privacy: the translator sends
-  the whole text of the document to Ollama, and a remote host would carry it off the computer. When Filee starts the
+  listens everywhere, so Squeezy connects through loopback on that port. Any other host (a LAN address, a server name) is
+  ignored and Squeezy uses `http://127.0.0.1:11434`, with a warning in the log. The reason is privacy: the translator sends
+  the whole text of the document to Ollama, and a remote host would carry it off the computer. When Squeezy starts the
   Ollama server itself (**Manage Ollama** → **Start Ollama Server**) while such a host is set, it starts it on
-  `127.0.0.1:11434` so both sides meet. The variable is read once when Filee starts.
-- **Status check**: To show whether the translator is available, Filee asks Ollama for its model list. Only the first check, which
+  `127.0.0.1:11434` so both sides meet. The variable is read once when Squeezy starts.
+- **Status check**: To show whether the translator is available, Squeezy asks Ollama for its model list. Only the first check, which
   the caller waits for, gives up after 250 ms; later checks run in the background and allow 1 s to connect and 2 s in
   total, so a busy or just-starting Ollama isn't reported as missing. A conversion checks again (2 s) before it starts.
 - **Where it lives**:
@@ -2784,13 +2784,13 @@ Filee translates documents, books, and text files locally using a local Ollama i
 - **Supported formats and layout preservation**:
   - **Documents & E-books**: DOCX, HWPX, EPUB, KEPUB, FB2, HTMLZ, TXTZ, MD, TXT, and HTML are translated in place, preserving document structure, headings, bold/italic runs, tables, lists, images, and notes.
   - **Kindle e-books**: MOBI, AZW, AZW3, and PRC formats are translated via EPUB, and can then be routed to any supported target format.
-  - **PDF target**: When a document is translated with PDF as the target format, the route planner translates the document model first and then routes the translated document through Filee's standard document-to-PDF export pipeline.
+  - **PDF target**: When a document is translated with PDF as the target format, the route planner translates the document model first and then routes the translated document through Squeezy's standard document-to-PDF export pipeline.
 
 ## Image Quality Models (Offline AI Upscaler)
 
-Filee upscales and restores images locally using an offline AI super-resolution engine based on Vulkan/NCNN (`upscayl-bin` / `upscayl-ncnn`) and curated open-source neural network models (`upscayl/custom-models`). All processing runs 100% offline on your computer; no image data is ever uploaded or sent to external servers.
+Squeezy upscales and restores images locally using an offline AI super-resolution engine based on Vulkan/NCNN (`upscayl-bin` / `upscayl-ncnn`) and curated open-source neural network models (`upscayl/custom-models`). All processing runs 100% offline on your computer; no image data is ever uploaded or sent to external servers.
 
-- **Offline privacy & local execution**: Like all Filee features, image upscaling processes every pixel locally on your machine via direct Vulkan GPU acceleration. No network connection is used during upscaling. Requires a Vulkan-compatible graphics device.
+- **Offline privacy & local execution**: Like all Squeezy features, image upscaling processes every pixel locally on your machine via direct Vulkan GPU acceleration. No network connection is used during upscaling. Requires a Vulkan-compatible graphics device.
 - **Models catalog**: Curated selection of high-quality image models for photos, digital art, illustration, and restoration:
   - Fast & lightweight models (integrated and entry-level GPUs): `4xLSDIRCompactC3`, `RealESRGAN_General_x4_v3`, `RealESRGAN_General_WDN_x4_v3`.
   - Detailed & high-fidelity models (recommended for dedicated GPUs): `4x_NMKD-Siax_200k`, `4x_NMKD-Superscale-SP_178000_G`, `4xLSDIR`, `4xLSDIRplusC`, `4xNomos8kSC`, `4xHFA2k`.

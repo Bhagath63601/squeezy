@@ -1,0 +1,5 @@
+; Exports of the Explorer context-menu COM server (see SqueezyExplorerMenu.c).
+LIBRARY SqueezyExplorerMenu
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

@@ -1,0 +1,15 @@
+{
+  "uuid": "squeezy-donut@bhagath63601.github.io",
+  "name": "Squeezy donut at the cursor",
+  "description": "Enables Squeezy drag gestures on GNOME Wayland without input-device permissions, and places its conversion menu at the pointer.",
+  "version": 3,
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ]
+}

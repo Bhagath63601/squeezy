@@ -1,0 +1,33 @@
+<!--
+  Squeezy.Cli: the "squeezy" command line. Converts files and watches folders without the tray app, with the same
+  engines, presets and settings. Published next to Squeezy.exe as squeezy-cli.exe (one runtime for both); the installer
+  puts a "squeezy" shim on PATH (cli\squeezy.cmd).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>squeezy-cli</AssemblyName>
+    <RootNamespace>Squeezy.Cli</RootNamespace>
+    <ApplicationIcon>..\Squeezy.App\Assets\Icons\squeezy.ico</ApplicationIcon>
+    <!-- The Recycle Bin is IFileOperation, a COM interface (Squeezy.Platform.Windows). -->
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Squeezy.Core\Squeezy.Core.csproj" />
+    <ProjectReference Include="..\Squeezy.Engines\Squeezy.Engines.csproj" />
+    <!-- "Replace the original" moves originals to the Recycle Bin / Trash (MoveToTrash), as the app does. -->
+    <ProjectReference Include="..\Squeezy.Platform.Windows\Squeezy.Platform.Windows.csproj" />
+    <ProjectReference Include="..\Squeezy.Platform.Linux\Squeezy.Platform.Linux.csproj" />
+    <ProjectReference Include="..\Squeezy.Platform.MacOS\Squeezy.Platform.MacOS.csproj" />
+  </ItemGroup>
+
+  <!-- Error messages and built-in preset names, in English (the app's translation file). -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\Squeezy.App\Assets\i18n\en.json" LogicalName="Squeezy.Cli.en.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Squeezy.Cli.Tests" />
+  </ItemGroup>
+</Project>

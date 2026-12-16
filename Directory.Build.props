@@ -16,27 +16,27 @@
 
     <Version>0.1.0</Version>
     <Product>Squeezy</Product>
-    <Authors>Filee contributors</Authors>
-    <Copyright>Copyright (c) Filee contributors, Squeezy contributors</Copyright>
+    <Authors>Squeezy contributors</Authors>
+    <Copyright>Copyright (c) Squeezy contributors, Squeezy contributors</Copyright>
 
     <!-- Single source of truth for the GitHub repository (used by the updater and the About page). -->
-    <FileeRepositoryUrl>https://github.com/Bhagath63601/squeezy</FileeRepositoryUrl>
-    <RepositoryUrl>$(FileeRepositoryUrl)</RepositoryUrl>
+    <SqueezyRepositoryUrl>https://github.com/Bhagath63601/squeezy</SqueezyRepositoryUrl>
+    <RepositoryUrl>$(SqueezyRepositoryUrl)</RepositoryUrl>
 
-    <!-- What an official build (-p:FileeRelease=true) checks before it installs an update (UpdateService).
-         FileeUpdatePublicKey: the public half of Filee's update key (base64; build/new-update-key.ps1 makes the pair,
+    <!-- What an official build (-p:SqueezyRelease=true) checks before it installs an update (UpdateService).
+         SqueezyUpdatePublicKey: the public half of Squeezy's update key (base64; build/new-update-key.ps1 makes the pair,
          build/sign-checksums.ps1 signs every release's SHA256SUMS files with the private half). With a key, an
          update without a valid signature is refused on every platform; empty, the same-release checksum is all.
-         FileeExpectedPublisher and FileeExpectedIssuer: the Authenticode certificate every Windows installer must be
+         SqueezyExpectedPublisher and SqueezyExpectedIssuer: the Authenticode certificate every Windows installer must be
          signed with, its subject and the certificate authority that issued it. Before a renewed certificate comes
          from another authority, ship a release that lists both issuers ("|" between them).
-         FileeExpectedSignerKeys: optionally the SHA-256s of the certificate public keys allowed, "|" between them. -->
-    <!-- Squeezy: Filee's key and certificate belong to Filee's author and are not Squeezy's. Empty until Squeezy has
+         SqueezyExpectedSignerKeys: optionally the SHA-256s of the certificate public keys allowed, "|" between them. -->
+    <!-- Squeezy: Squeezy's key and certificate belong to Squeezy's author and are not Squeezy's. Empty until Squeezy has
          its own (build/new-update-key.ps1, a code signing certificate): updates rely on the same-release checksum. -->
-    <FileeUpdatePublicKey></FileeUpdatePublicKey>
-    <FileeExpectedPublisher></FileeExpectedPublisher>
-    <FileeExpectedIssuer></FileeExpectedIssuer>
-    <FileeExpectedSignerKeys></FileeExpectedSignerKeys>
+    <SqueezyUpdatePublicKey></SqueezyUpdatePublicKey>
+    <SqueezyExpectedPublisher></SqueezyExpectedPublisher>
+    <SqueezyExpectedIssuer></SqueezyExpectedIssuer>
+    <SqueezyExpectedSignerKeys></SqueezyExpectedSignerKeys>
   </PropertyGroup>
 
   <!-- Libraries their makers sign: ReadyToRun recompiles an assembly and drops its Authenticode signature, so these

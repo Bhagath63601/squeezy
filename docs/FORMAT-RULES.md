@@ -1,11 +1,11 @@
-# What Filee shows by default
+# What Squeezy shows by default
 
-Filee recognizes about 270 formats and ships many tools. These rules decide which of them a user sees by default,
+Squeezy recognizes about 270 formats and ships many tools. These rules decide which of them a user sees by default,
 so the everyday conversions stay easy to find as more arrive. They come from [#806](https://github.com/KnifeLemon/Filee/issues/806),
 [#832](https://github.com/KnifeLemon/Filee/issues/832), [#844](https://github.com/KnifeLemon/Filee/issues/844) and
 [discussion #862](https://github.com/KnifeLemon/Filee/discussions/862).
 
-> **Status:** the fields and grades are in the code (`src/Filee.Core/Formats/FormatFields.cs`, tested by
+> **Status:** the fields and grades are in the code (`src/Squeezy.Core/Formats/FormatFields.cs`, tested by
 > `FormatFieldsTests`). The field switches (Settings → Fields) and the new default donuts are on screen.
 
 ## Formats
@@ -54,7 +54,7 @@ A hidden format is left out of:
 
 A preset whose option makes it a Maps feature (raster colours) follows the Maps field the same way, even though its target is PNG.
 
-Nothing else changes: Filee still recognizes the file, the presets themselves stay, and the CLI converts to every
+Nothing else changes: Squeezy still recognizes the file, the presets themselves stay, and the CLI converts to every
 format.
 
 ### 4. A dropped file's own fields stay visible on its donut
@@ -73,7 +73,7 @@ This exception is for the donut's slots only. The settings lists keep following 
 | an everyday or general output | as before |
 | a specialist or legacy output | it belongs **only** to fields that can be turned off and are off by default; if it has no such field, the field is defined first |
 
-This rule is not applied to formats Filee already had. Because Developer is on by default, a new output format that
+This rule is not applied to formats Squeezy already had. Because Developer is on by default, a new output format that
 only developers make can't come in for now; that is looked at again when such a request comes.
 
 ## Donuts
