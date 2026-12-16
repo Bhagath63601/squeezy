@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Squeezy launch video</title>
+<!-- 1920x1080, 26 s. render(t) draws one frame from the time alone, so render.js can capture any frame. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: #F3F4F6; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #0E1116; }
+  #stage { position: absolute; inset: 0; overflow: hidden; }
+  .abs { position: absolute; }
+
+  /* soft colour blobs */
+  .blob { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; filter: blur(70px); will-change: transform; }
+
+  /* big type */
+  .head { position: absolute; left: 0; right: 0; text-align: center; font-family: 'Inter Display', Inter, sans-serif;
+          font-weight: 700; letter-spacing: -0.045em; line-height: 0.98; white-space: nowrap; }
+  .head .w { display: inline-block; margin: 0 0.12em; }
+  .accent { background: linear-gradient(100deg, #0EA5A4, #2563EB); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.04em; }
+
+  /* Explorer window */
+  #win { position: absolute; left: 410px; top: 200px; width: 1100px; height: 660px; border-radius: 18px;
+         background: rgba(255,255,255,0.74); backdrop-filter: blur(30px) saturate(1.4);
+         border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 40px 90px rgba(20,30,50,0.18), 0 4px 14px rgba(20,30,50,0.08); overflow: hidden; }
+  #win .bar { height: 46px; display: flex; align-items: center; padding: 0 18px; gap: 10px; font-size: 15px; font-weight: 600; color: #1F2937;
+              border-bottom: 1px solid rgba(15,23,42,0.06); }
+  #win .bar .ctl { margin-left: auto; display: flex; gap: 26px; color: #6B7280; font-weight: 400; font-size: 16px; }
+  #win .path { height: 46px; display: flex; align-items: center; padding: 0 18px; gap: 12px; font-size: 14px; color: #374151; border-bottom: 1px solid rgba(15,23,42,0.06); }
+  #win .path .box { flex: 1; height: 30px; border-radius: 8px; background: rgba(15,23,42,0.05); display: flex; align-items: center; padding: 0 12px; }
+  #win .path .search { width: 220px; height: 30px; border-radius: 8px; background: rgba(15,23,42,0.05); display: flex; align-items: center; padding: 0 12px; color: #9CA3AF; }
+  #win .side { position: absolute; left: 0; top: 92px; bottom: 34px; width: 210px; padding: 14px 10px; border-right: 1px solid rgba(15,23,42,0.06); }
+  #win .side div { height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 14px; color: #374151; border-radius: 8px; }
+  #win .side div i { width: 16px; height: 13px; border-radius: 3px; display: inline-block; }
+  #win .side .on { background: rgba(14,165,164,0.13); color: #0F766E; font-weight: 600; }
+  #win .status { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; display: flex; align-items: center; padding: 0 18px; font-size: 13px; color: #6B7280;
+                 border-top: 1px solid rgba(15,23,42,0.06); }
+  .tile { position: absolute; width: 150px; height: 176px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; padding-top: 14px; }
+  .tile .nm { margin-top: 12px; font-size: 14px; color: #111827; font-weight: 500; }
+  .tile .sz { margin-top: 3px; font-size: 12.5px; color: #6B7280; }
+  .tile.sel { background: rgba(14,165,164,0.14); box-shadow: inset 0 0 0 1.5px rgba(14,165,164,0.55); }
+
+  /* file icons */
+  .ic { position: relative; width: 96px; height: 96px; }
+  .ic.photo { border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #FDBA74 0%, #FB7185 55%, #F472B6 100%); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .ic.photo::before { content: ''; position: absolute; left: 58px; top: 18px; width: 20px; height: 20px; border-radius: 50%; background: #FEF3C7; }
+  .ic.photo::after { content: ''; position: absolute; left: -10px; right: -10px; bottom: 0; height: 52px; background: #1E3A5F;
+                     clip-path: polygon(0 100%, 0 55%, 28% 8%, 48% 50%, 64% 26%, 100% 72%, 100% 100%); }
+  .ic.sky { background: linear-gradient(180deg, #7DD3FC, #A5B4FC); }
+  .ic.sky::after { background: #065F46; }
+  .ic.page { width: 78px; margin: 0 9px; border-radius: 8px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.13); }
+  .ic.page::before { content: ''; position: absolute; right: 0; top: 0; width: 22px; height: 22px; background: linear-gradient(225deg, #F3F4F6 50%, #D1D5DB 50%); border-bottom-left-radius: 6px; }
+  .ic.page b { position: absolute; left: 10px; bottom: 14px; padding: 3px 7px; border-radius: 5px; font-size: 13px; font-weight: 800; color: #fff; letter-spacing: 0.02em; }
+  .ic.page u { position: absolute; left: 12px; height: 5px; border-radius: 3px; background: #E5E7EB; text-decoration: none; }
+
+  /* keys */
+  .key { position: absolute; height: 92px; min-width: 120px; padding: 0 30px; border-radius: 22px; display: flex; align-items: center; justify-content: center;
+         font-size: 34px; font-weight: 600; color: #F9FAFB; background: linear-gradient(180deg, #2A2D33, #121418);
+         box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 6px 0 #050608, 0 22px 40px rgba(0,0,0,0.28); }
+  .plus { position: absolute; font-size: 40px; font-weight: 600; color: #6B7280; }
+
+  /* caption pill */
+  #cap { position: absolute; top: 74px; left: 50%; height: 60px; padding: 0 28px; border-radius: 30px; display: flex; align-items: center; gap: 12px;
+         font-size: 24px; font-weight: 600; color: #0E1116; background: rgba(255,255,255,0.78); backdrop-filter: blur(20px);
+         box-shadow: 0 10px 30px rgba(20,30,50,0.10), inset 0 0 0 1px rgba(255,255,255,0.9); white-space: nowrap; }
+  #cap .dot { width: 12px; height: 12px; border-radius: 50%; background: #14B8A6; box-shadow: 0 0 0 5px rgba(20,184,166,0.18); }
+
+  /* donuts */
+  svg.donut { position: absolute; overflow: visible; }
+  svg.donut text { font-family: Inter, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+
+  /* size window */
+  #size { position: absolute; left: 650px; top: 290px; width: 620px; height: 420px; border-radius: 26px; background: rgba(20,22,27,0.9);
+          backdrop-filter: blur(30px); color: #F9FAFB; box-shadow: 0 50px 100px rgba(10,15,25,0.35), inset 0 0 0 1px rgba(255,255,255,0.08); overflow: hidden; }
+  #size .t { position: absolute; left: 40px; top: 36px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 14px; }
+  #size .s { position: absolute; left: 40px; top: 84px; font-size: 17px; color: #9CA3AF; }
+  #size .l { position: absolute; left: 40px; top: 122px; font-size: 14px; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.08em; }
+  .chip { position: absolute; width: 125px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 600;
+          background: rgba(255,255,255,0.07); color: #E5E7EB; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
+  .chip.on { background: linear-gradient(135deg, #14B8A6, #0E7490); color: #fff; box-shadow: 0 8px 24px rgba(20,184,166,0.45); }
+  .btn { position: absolute; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 600; }
+  .sq { position: absolute; width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.08); }
+  .num { position: absolute; font-variant-numeric: tabular-nums; }
+
+  /* result card */
+  #res { position: absolute; width: 560px; height: 250px; border-radius: 26px; background: rgba(255,255,255,0.86); backdrop-filter: blur(30px);
+         box-shadow: 0 40px 90px rgba(20,30,50,0.2), inset 0 0 0 1px rgba(255,255,255,0.95); }
+
+  /* grid */
+  .ft { position: absolute; width: 200px; height: 130px; border-radius: 22px; display: flex; align-items: flex-end; padding: 18px 20px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em;
+        box-shadow: 0 14px 30px rgba(20,30,50,0.10); }
+
+  /* end card */
+  #end { position: absolute; inset: 0; background: #07090C; }
+  #frame { position: absolute; left: 470px; top: 250px; width: 980px; height: 540px; }
+  #frame .ln { position: absolute; background: rgba(255,255,255,0.22); }
+  #frame .hd { position: absolute; width: 14px; height: 14px; background: #2DD4BF; box-shadow: 0 0 18px rgba(45,212,191,0.8); }
+  #frame .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+                 background-size: 49px 49px; }
+  #cursor { position: absolute; left: 0; top: 0; width: 44px; height: 44px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); }
+  #ripple { position: absolute; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 3px solid rgba(20,184,166,0.9); }
+  #ghost { position: absolute; }
+  #ghost .badge { position: absolute; left: 70px; top: 70px; height: 30px; padding: 0 12px; border-radius: 15px; background: #0E1116; color: #fff; font-size: 14px; font-weight: 600;
+                  display: flex; align-items: center; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="blobs"></div>
+
+  <div id="win">
+    <div class="bar"><span style="width:18px;height:14px;border-radius:3px;background:#FBBF24;display:inline-block"></span>Downloads<div class="ctl"><span>&#8211;</span><span>&#9633;</span><span>&#10005;</span></div></div>
+    <div class="path"><span style="color:#9CA3AF">&#8592; &#8594; &#8593;</span><div class="box">This PC &#8250; Downloads</div><div class="search">Search Downloads</div></div>
+    <div class="side">
+      <div><i style="background:#60A5FA"></i>Home</div>
+      <div><i style="background:#38BDF8"></i>Desktop</div>
+      <div class="on"><i style="background:#14B8A6"></i>Downloads</div>
+      <div><i style="background:#A78BFA"></i>Documents</div>
+      <div><i style="background:#F472B6"></i>Pictures</div>
+      <div><i style="background:#FB923C"></i>Music</div>
+      <div><i style="background:#818CF8"></i>Videos</div>
+    </div>
+    <div id="tiles"></div>
+    <div class="status"><span id="stat">5 items</span></div>
+  </div>
+
+  <div id="cap"><span class="dot"></span><span id="capt"></span></div>
+  <div id="keys"></div>
+
+  <svg class="donut" id="d1" width="10" height="10"></svg>
+  <svg class="donut" id="d2" width="10" height="10"></svg>
+
+  <div id="size">
+    <div class="t"><img src="logo.svg" width="38" height="38">Compress to size</div>
+    <div class="s">holiday.jpg &#183; 4.3 MB</div>
+    <div class="l" id="sizel">Keep it under</div>
+    <div id="chips"></div>
+    <div id="prog"></div>
+    <div class="btn" id="cancel" style="left:330px;top:338px;width:120px;color:#9CA3AF;background:rgba(255,255,255,0.05)">Cancel</div>
+    <div class="btn" id="go" style="left:462px;top:338px;width:120px;background:#F9FAFB;color:#0E1116">Compress</div>
+  </div>
+
+  <div id="res">
+    <div class="abs" style="left:30px;top:30px;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#34D399,#0E7490);display:flex;align-items:center;justify-content:center">
+      <svg width="28" height="28" viewBox="0 0 24 24"><path id="tick" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24" stroke-dashoffset="24"/></svg>
+    </div>
+    <div class="abs" style="left:100px;top:32px;font-size:21px;font-weight:700">holiday-small.jpg</div>
+    <div class="abs num" id="rsz" style="left:100px;top:62px;font-size:17px;color:#6B7280">4.3 MB &#8594; 49 KB</div>
+    <div class="abs num" id="rpct" style="left:30px;top:104px;font-family:'Inter Display',Inter;font-size:76px;font-weight:700;letter-spacing:-0.04em">99%</div>
+    <div class="abs" style="left:205px;top:138px;font-size:24px;font-weight:600;color:#6B7280" id="rpw">smaller</div>
+    <div class="btn" style="left:330px;top:176px;width:100px;height:46px;font-size:17px;background:rgba(15,23,42,0.06);color:#111827">Undo</div>
+    <div class="btn" id="show" style="left:440px;top:176px;width:96px;height:46px;font-size:17px;background:#0E1116;color:#fff">Show</div>
+  </div>
+
+  <div id="grid"></div>
+  <div id="heads"></div>
+
+  <div id="end">
+    <div class="blob" id="eg1" style="background:radial-gradient(circle,#14B8A6 0%,transparent 62%)"></div>
+    <div class="blob" id="eg2" style="background:radial-gradient(circle,#2563EB 0%,transparent 62%)"></div>
+    <div id="frame">
+      <div class="grid" id="fgrid"></div>
+      <div class="ln" id="lt" style="left:0;top:0;height:1px"></div>
+      <div class="ln" id="lb" style="right:0;bottom:0;height:1px"></div>
+      <div class="ln" id="ll" style="left:0;bottom:0;width:1px"></div>
+      <div class="ln" id="lr" style="right:0;top:0;width:1px"></div>
+      <div class="hd" style="left:-7px;top:-7px"></div><div class="hd" style="right:-7px;top:-7px"></div>
+      <div class="hd" style="left:-7px;bottom:-7px"></div><div class="hd" style="right:-7px;bottom:-7px"></div>
+      <img id="elogo" class="abs" src="logo.svg" width="120" height="120" style="left:430px;top:70px">
+      <div id="ename" class="abs" style="left:0;right:0;top:206px;text-align:center;font-family:'Inter Display',Inter;font-size:104px;font-weight:700;letter-spacing:-0.045em;color:#fff"></div>
+      <div id="etag" class="abs" style="left:0;right:0;top:340px;text-align:center;font-size:34px;font-weight:500;color:#9CA3AF"></div>
+      <div id="elink" class="abs" style="left:0;right:0;top:424px;text-align:center;font-size:24px;font-weight:600;color:#5EEAD4"></div>
+    </div>
+  </div>
+
+  <div id="ghost"></div>
+  <div id="ripple"></div>
+  <svg id="cursor" viewBox="0 0 32 32"><path d="M6 3 L6 25 L11.5 20 L15.2 28.5 L19 26.8 L15.4 18.6 L22.8 18.6 Z" fill="#fff" stroke="#0B0D10" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</div>
+
+<script>
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const smooth = p => p * p * (3 - 2 * p);
+const outExpo = p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+// a fast spring that overshoots a little and settles
+const spring = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 - Math.exp(-7 * p) * Math.cos(10.5 * p);
+const sp = (t, a, d = 0.6) => spring(seg(t, a, a + d));
+function hash(i, f) { let x = Math.sin(i * 127.1 + f * 311.7) * 43758.5453; return x - Math.floor(x); }
+const GLY = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+<>/=?';
+function scramble(s, p, f, salt = 0) {
+  const n = s.length, k = Math.floor(p * (n + 1));
+  let o = '';
+  for (let i = 0; i < n; i++) {
+    if (i < k || s[i] === ' ') o += s[i];
+    else if (i < k + 6) o += GLY[Math.floor(hash(i + salt, f) * GLY.length)];
+  }
+  return o;
+}
+function css(el, o) { for (const k in o) el.style[k] = o[k]; }
+
+// ---------- background blobs ----------
+const BLOBS = [['#5EEAD4', -200, -300], ['#93C5FD', 1000, -250], ['#FDBA74', 1150, 500], ['#F9A8D4', -150, 520], ['#BEF264', 500, 700]];
+BLOBS.forEach(([c], i) => { const d = document.createElement('div'); d.className = 'blob'; d.id = 'b' + i;
+  d.style.background = `radial-gradient(circle, ${c} 0%, transparent 64%)`; $('blobs').appendChild(d); });
+
+// ---------- explorer tiles ----------
+const ICON = {
+  jpg: '<div class="ic photo"></div>',
+  png: '<div class="ic photo sky"></div>',
+  pdf: '<div class="ic page"><u style="top:24px;width:44px"></u><u style="top:36px;width:52px"></u><u style="top:48px;width:36px"></u><b style="background:#EF4444">PDF</b></div>',
+  ppt: '<div class="ic page"><u style="top:24px;width:44px"></u><u style="top:36px;width:52px"></u><b style="background:#F97316">PPT</b></div>',
+  doc: '<div class="ic page"><u style="top:24px;width:44px"></u><u style="top:36px;width:52px"></u><u style="top:48px;width:40px"></u><b style="background:#2563EB">DOC</b></div>',
+};
+const FILES = [['jpg', 'holiday.jpg', '4.3 MB'], ['pdf', 'report.pdf', '12.8 MB'], ['png', 'scan.png', '6.1 MB'], ['ppt', 'slides.pptx', '22 MB'],
+               ['doc', 'notes.docx', '1.9 MB'], ['jpg', 'holiday-small.jpg', '49 KB'], ['pdf', 'holiday.pdf', '1.1 MB']];
+const tilePos = i => [240 + (i % 5) * 168, 112 + Math.floor(i / 5) * 196];   // inside the window
+FILES.forEach(([k, n, s], i) => { const d = document.createElement('div'); d.className = 'tile'; d.id = 'tile' + i;
+  const [x, y] = tilePos(i); css(d, { left: x + 'px', top: y + 'px' });
+  d.innerHTML = ICON[k] + `<div class="nm">${n}</div><div class="sz">${s}</div>`; $('tiles').appendChild(d); });
+// screen position of a tile's icon centre
+const tileXY = i => { const [x, y] = tilePos(i); return [410 + x + 75, 200 + y + 62]; };
+
+// ---------- donuts ----------
+const COMPRESS = [['To size', '50 KB, 1 MB…'], ['Lossless', 'same pixels'], ['Compress', 'quality'], ['Half size', '50%'], ['No metadata', 'strip EXIF'], ['Zip', '.zip']];
+const CONVERT = [['PNG', ''], ['JPG', ''], ['WEBP', ''], ['GIF', ''], ['PDF', ''], ['Merge PDF', 'PDF'], ['Trace', 'SVG'], ['Crop', 'image']];
+const RO = 262, RI = 112, RC = 98, GAP = 10, SW = 18;
+function sector(a0, a1, ri, ro) {
+  const P = (a, r) => [Math.sin(a) * r, -Math.cos(a) * r];
+  const h = (GAP + SW) / 2;
+  const o0 = a0 + h / ro, o1 = a1 - h / ro, i0 = a0 + h / ri, i1 = a1 - h / ri;
+  const R1 = ro - SW / 2, R0 = ri + SW / 2;
+  const [x1, y1] = P(o0, R1), [x2, y2] = P(o1, R1), [x3, y3] = P(i1, R0), [x4, y4] = P(i0, R0);
+  const big = (o1 - o0) > Math.PI ? 1 : 0;
+  return `M${x1} ${y1} A${R1} ${R1} 0 ${big} 1 ${x2} ${y2} L${x3} ${y3} A${R0} ${R0} 0 ${big} 0 ${x4} ${y4} Z`;
+}
+function buildDonut(svg, slices, id) {
+  const n = slices.length, step = 2 * Math.PI / n;
+  let s = `<defs><linearGradient id="hl${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#0E7490"/></linearGradient>
+    <filter id="sh${id}" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#0B1220" flood-opacity="0.35"/></filter></defs>
+    <g id="root${id}"><g filter="url(#sh${id})">`;
+  slices.forEach(([lab, sub], i) => {
+    const a0 = i * step - step / 2, a1 = a0 + step, mid = i * step, rm = (RI + RO) / 2 + 4;
+    const tx = Math.sin(mid) * rm, ty = -Math.cos(mid) * rm;
+    const fs = lab.length > 8 ? 21 : 25;
+    s += `<g id="s${id}_${i}"><path d="${sector(a0, a1, RI, RO)}" fill="#26272B" stroke="#26272B" stroke-width="${SW}" stroke-linejoin="round" id="p${id}_${i}"/>
+      <text x="${tx}" y="${ty - (sub ? 11 : 0)}" font-size="${fs}" font-weight="700" fill="#fff">${lab}</text>
+      ${sub ? `<text x="${tx}" y="${ty + 17}" font-size="15" font-weight="500" fill="#9CA3AF" id="u${id}_${i}">${sub}</text>` : ''}</g>`;
+  });
+  s += `</g><g id="c${id}"><circle r="${RC}" fill="#1C1D21" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+    <text y="-30" font-size="25" font-weight="700" fill="#fff" id="ct${id}"></text>
+    <text y="4" font-size="17" font-weight="500" fill="#A1A1AA" id="cs${id}"></text>
+    <text y="36" font-size="14" font-weight="500" fill="#71717A" id="cf${id}"></text></g></g>`;
+  svg.innerHTML = s;
+}
+buildDonut($('d1'), COMPRESS, 1); buildDonut($('d2'), CONVERT, 2);
+// open: 0..1 progress start time; hover: index or -1; close: 0..1
+function drawDonut(id, slices, cx, cy, scale, t, tOpen, hover, close, keep, centre) {
+  const svg = $('d' + id), n = slices.length;
+  if (t < tOpen || close >= 1) { svg.style.display = 'none'; return; }
+  svg.style.display = 'block';
+  css(svg, { left: cx + 'px', top: cy + 'px' });
+  $('root' + id).setAttribute('transform', `scale(${scale})`);
+  for (let i = 0; i < n; i++) {
+    const p = sp(t, tOpen + i * 0.045, 0.6);
+    let s = lerp(0.55, 1, p), r = (1 - p) * -28, o = clamp(p * 2.5);
+    let push = i === hover ? 12 : 0;
+    if (close > 0) {
+      if (i === keep) { s *= 1 + close * 0.25; o *= 1 - smooth(close); push += close * 40; }
+      else { s *= 1 - close * 0.35; o *= 1 - clamp(close * 2.2); }
+    }
+    const mid = i * 2 * Math.PI / n, dx = Math.sin(mid) * push, dy = -Math.cos(mid) * push;
+    const g = $(`s${id}_${i}`);
+    g.setAttribute('transform', `translate(${dx} ${dy}) rotate(${r}) scale(${s})`); g.setAttribute('opacity', o);
+    $(`p${id}_${i}`).setAttribute('fill', i === hover ? `url(#hl${id})` : '#26272B');
+    $(`p${id}_${i}`).setAttribute('stroke', i === hover ? '#1BA89F' : '#26272B');
+    const u = $(`u${id}_${i}`); if (u) u.setAttribute('fill', i === hover ? '#CCFBF1' : '#9CA3AF');
+  }
+  const pc = sp(t, tOpen, 0.5), c = $('c' + id);
+  c.setAttribute('transform', `scale(${pc * (1 - close * 0.6)})`); c.setAttribute('opacity', 1 - clamp(close * 2));
+  $('ct' + id).textContent = centre[0]; $('cs' + id).textContent = centre[1]; $('cf' + id).textContent = centre[2];
+}
+function hoverOf(n, cx, cy, mx, my, scale = 1) {
+  const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy);
+  if (d < RI * 0.85 * scale || d > RO * 1.25 * scale) return -1;
+  let a = Math.atan2(dx, -dy); if (a < 0) a += 2 * Math.PI;
+  return Math.round(a / (2 * Math.PI / n)) % n;
+}
+const sliceXY = (n, i, cx, cy, r = 190) => [cx + Math.sin(i * 2 * Math.PI / n) * r, cy - Math.cos(i * 2 * Math.PI / n) * r];
+
+// ---------- size window ----------
+const SIZES = ['25 KB', '50 KB', '100 KB', '200 KB', '500 KB', '1 MB', '2 MB', 'Custom…'];
+SIZES.forEach((s, i) => { const d = document.createElement('div'); d.className = 'chip'; d.id = 'chip' + i; d.textContent = s;
+  css(d, { left: 40 + (i % 4) * 137 + 'px', top: 158 + Math.floor(i / 4) * 64 + 'px' }); $('chips').appendChild(d); });
+for (let i = 0; i < 12; i++) { const d = document.createElement('div'); d.className = 'sq'; d.id = 'sq' + i; css(d, { left: 40 + i * 46 + 'px', top: 176 + 'px' }); $('prog').appendChild(d); }
+$('prog').insertAdjacentHTML('beforeend', `<div class="num abs" id="pq" style="left:40px;top:240px;font-size:20px;color:#D1D5DB"></div>
+  <div class="num abs" id="ps" style="left:300px;top:240px;font-size:20px;color:#D1D5DB"></div>`);
+const SIZE_X = 650, SIZE_Y = 290;
+const chipXY = i => [SIZE_X + 40 + (i % 4) * 137 + 62, SIZE_Y + 158 + Math.floor(i / 4) * 64 + 26];
+
+// ---------- format grid ----------
+const FMT = [['JPG', '#FED7AA'], ['PNG', '#BAE6FD'], ['PDF', '#FECACA'], ['WEBP', '#D9F99D'], ['GIF', '#FBCFE8'], ['HEIC', '#DDD6FE'], ['SVG', '#99F6E4'], ['TIFF', '#FDE68A'], ['DOCX', '#BFDBFE'],
+             ['XLSX', '#BBF7D0'], ['PPTX', '#FED7AA'], ['MP4', '#C7D2FE'], ['MP3', '#FBCFE8'], ['ZIP', '#E5E7EB'], ['7Z', '#D1FAE5'], ['EPUB', '#FDE68A'], ['TXT', '#E0E7FF'], ['AVIF', '#CFFAFE'],
+             ['ICO', '#FEF3C7'], ['HWPX', '#DBEAFE'], ['CSV', '#DCFCE7'], ['MOV', '#EDE9FE'], ['WAV', '#FCE7F3'], ['ODT', '#E0F2FE'], ['SRT', '#F5F5F4'], ['BMP', '#FFE4E6'], ['MD', '#ECFCCB']];
+FMT.forEach(([n, c], i) => { const d = document.createElement('div'); d.className = 'ft'; d.id = 'ft' + i; d.textContent = n; d.style.background = c; $('grid').appendChild(d); });
+
+// ---------- headlines ----------
+// [lines, in, out, size, top]; *word* = accent
+const HEADS = [
+  [['Files too *big?*'], 0.15, 1.55, 168, 420],
+  [['Meet *Squeezy.*'], 1.65, 2.85, 168, 420],
+  [['Need another *format?*'], 12.25, 13.45, 140, 440],
+  [['Two donuts.', '*One drag.*'], 17.55, 20.55, 96, 70],
+  [['Offline. Free.', '*Open source.*'], 21.75, 23.15, 140, 370],
+];
+HEADS.forEach((h, k) => { const d = document.createElement('div'); d.className = 'head'; d.id = 'h' + k; css(d, { top: h[4] + 'px', fontSize: h[3] + 'px' });
+  let wi = 0, inAcc = false;
+  d.innerHTML = h[0].map(line => '<div>' + line.split(' ').map(w => {
+    if (w.startsWith('*')) inAcc = true;
+    const acc = inAcc; if (w.endsWith('*')) inAcc = false; w = w.replace(/\*/g, '');
+    return `<span class="w${acc ? ' accent' : ''}" data-i="${wi++}">${w}</span>`; }).join(' ') + '</div>').join('');
+  $('heads').appendChild(d); });
+function drawHeads(t) {
+  HEADS.forEach((h, k) => {
+    const d = $('h' + k), on = t >= h[1] - 0.05 && t <= h[2] + 0.5; d.style.display = on ? 'block' : 'none'; if (!on) return;
+    const q = seg(t, h[2], h[2] + 0.35);
+    d.querySelectorAll('.w').forEach(w => {
+      const i = +w.dataset.i, p = outExpo(seg(t, h[1] + i * 0.09, h[1] + i * 0.09 + 0.55));
+      css(w, { opacity: p * (1 - q), filter: `blur(${(1 - p) * 22 + q * 18}px)`, transform: `translateY(${(1 - p) * 50 - q * 30}px) scale(${lerp(1.08, 1, p)})` });
+    });
+  });
+}
+
+// ---------- cursor path ----------
+// [time, x, y]; the cursor eases between points
+const CK = [
+  [2.9, 1480, 1000], [3.85, ...tileXY(0)], [4.6, ...tileXY(0)], [5.35, 960, 560],
+  [5.9, 960, 560], [6.35, ...sliceXY(6, 1, 960, 560)], [6.8, ...sliceXY(6, 1, 960, 560)], [7.25, ...sliceXY(6, 0, 960, 560)], [7.85, ...sliceXY(6, 0, 960, 560)],
+  [8.75, ...chipXY(0)], [8.95, ...chipXY(1)], [9.45, ...chipXY(1)], [9.85, 1172, 654], [10.6, 1172, 654],
+  [11.45, 1651, 903], [12.0, 1651, 903],
+  [13.5, 1480, 1000], [14.1, ...tileXY(0)], [14.55, ...tileXY(0)], [15.1, 960, 560], [15.55, 960, 560],
+  [15.9, ...sliceXY(8, 0, 960, 560)], [16.15, ...sliceXY(8, 0, 960, 560)], [16.5, ...sliceXY(8, 2, 960, 560)], [16.9, ...sliceXY(8, 4, 960, 560)], [17.4, ...sliceXY(8, 4, 960, 560)],
+];
+const TAPS = [4.0, 7.85, 9.35, 10.0, 14.2, 17.25];
+const DRAGS = [[4.3, 7.85], [14.35, 17.25]];
+function cursorAt(t) {
+  if (t <= CK[0][0]) return [CK[0][1], CK[0][2]];
+  for (let i = 0; i < CK.length - 1; i++) {
+    const [t0, x0, y0] = CK[i], [t1, x1, y1] = CK[i + 1];
+    if (t >= t0 && t <= t1) { const p = smooth(smooth(seg(t, t0, t1))); return [lerp(x0, x1, p), lerp(y0, y1, p)]; }
+  }
+  const l = CK[CK.length - 1]; return [l[1], l[2]];
+}
+
+// ---------- keys ----------
+function drawKeys(t) {
+  const k = $('keys'); let html = '';
+  const key = (label, x, y, p, w = 140) => html += `<div class="key" style="left:${x}px;top:${y + (1 - p) * 60}px;min-width:${w}px;opacity:${clamp(p * 2)};transform:scale(${lerp(0.7, 1, p)})">${label}</div>`;
+  // compressor drag: Ctrl
+  const a = sp(t, 4.2, 0.55) * (1 - seg(t, 7.9, 8.2));
+  if (a > 0) key('Ctrl', 890, 900, a);
+  // converter drag: Ctrl + Shift
+  const b = sp(t, 13.95, 0.55) * (1 - seg(t, 17.3, 17.6)), c = sp(t, 14.1, 0.55) * (1 - seg(t, 17.3, 17.6));
+  if (b > 0) { key('Ctrl', 760, 900, b); html += `<div class="plus" style="left:938px;top:${920}px;opacity:${c}">+</div>`; key('Shift', 1000, 900, c, 170); }
+  // both-donut scene labels
+  const d1 = sp(t, 18.3, 0.55) * (1 - seg(t, 20.5, 20.75)), d2 = sp(t, 18.45, 0.55) * (1 - seg(t, 20.5, 20.75));
+  if (d1 > 0) {
+    key('Ctrl', 470, 900, d1);
+    html += `<div class="abs" style="left:630px;top:922px;font-size:34px;font-weight:600;color:#374151;opacity:${d1}">Compress</div>`;
+    key('Ctrl', 1080, 900, d2); html += `<div class="plus" style="left:1238px;top:920px;opacity:${d2}">+</div>`; key('Shift', 1280, 900, d2, 170);
+    html += `<div class="abs" style="left:1474px;top:922px;font-size:34px;font-weight:600;color:#374151;opacity:${d2}">Convert</div>`;
+  }
+  k.innerHTML = html;
+}
+
+// ---------- main ----------
+function render(t, f) {
+  // background blobs drift; stronger behind headlines
+  const loud = Math.max(...HEADS.map(h => seg(t, h[1] - 0.3, h[1]) * (1 - seg(t, h[2], h[2] + 0.5))));
+  BLOBS.forEach(([, x, y], i) => {
+    const dx = Math.sin(t * 0.5 + i * 1.7) * 140, dy = Math.cos(t * 0.42 + i * 2.3) * 110;
+    css($('b' + i), { transform: `translate(${x + dx}px, ${y + dy}px) scale(${1 + loud * 0.15})`, opacity: 0.55 + loud * 0.35 });
+  });
+
+  // ---- explorer window ----
+  const winIn1 = sp(t, 2.75, 0.75), winOut1 = seg(t, 12.0, 12.35);
+  const winIn2 = sp(t, 13.55, 0.6), winOut2 = seg(t, 17.55, 17.9);
+  let wa = 0, wy = 0, wb = 0, ws = 1;
+  if (t < 12.2) { wa = clamp(winIn1 * 2) * (1 - winOut1); ws = lerp(0.88, 1, winIn1) * (1 - winOut1 * 0.06); wy = (1 - winIn1) * 120; wb = (1 - clamp(winIn1 * 1.4)) * 20 + winOut1 * 20; }
+  else { wa = clamp(winIn2 * 2) * (1 - winOut2); ws = lerp(0.94, 1, winIn2) * (1 - winOut2 * 0.06); wy = (1 - winIn2) * 60; wb = (1 - clamp(winIn2 * 1.4)) * 16 + winOut2 * 20; }
+  // focus: window recedes while a donut or the size window is up
+  const focus = Math.max(seg(t, 5.2, 5.6) * (1 - seg(t, 11.2, 11.6)), seg(t, 15.0, 15.4) * (1 - seg(t, 16.9, 17.2)));
+  css($('win'), { display: wa > 0.001 ? 'block' : 'none', opacity: wa, transform: `translateY(${wy}px) scale(${ws * (1 - focus * 0.04)})`, filter: `blur(${wb + focus * 5}px) brightness(${1 - focus * 0.08})` });
+  // tiles: selection and new files
+  const sel = (t >= 4.0 && t < 12.2) || (t >= 14.2 && t < 17.0);
+  $('tile0').classList.toggle('sel', sel);
+  const n5 = sp(t, 11.55, 0.6), n6 = sp(t, 17.0, 0.6);
+  css($('tile5'), { opacity: clamp(n5 * 2), transform: `scale(${lerp(0.4, 1, n5)})`, boxShadow: n5 > 0 && t < 12.2 ? `0 0 0 ${2 + 8 * (1 - seg(t, 11.6, 12.1))}px rgba(20,184,166,${0.5 * (1 - seg(t, 11.8, 12.2))})` : 'none', background: t < 12.2 && n5 > 0 ? 'rgba(20,184,166,0.12)' : 'transparent' });
+  css($('tile6'), { opacity: clamp(n6 * 2), transform: `scale(${lerp(0.4, 1, n6)})`, background: n6 > 0 ? 'rgba(37,99,235,0.10)' : 'transparent', boxShadow: n6 > 0 ? `0 0 0 ${2 + 8 * (1 - seg(t, 17.05, 17.5))}px rgba(37,99,235,${0.45 * (1 - seg(t, 17.3, 17.6))})` : 'none' });
+  if (t >= 13) { css($('tile5'), { opacity: 1, transform: 'none', boxShadow: 'none', background: 'transparent' }); }
+  $('stat').textContent = t >= 17.0 ? '7 items   ·   holiday.pdf created' : t >= 11.55 ? '6 items   ·   holiday-small.jpg created' : sel ? '5 items   ·   1 item selected   4.3 MB' : '5 items';
+
+  // ---- caption pill ----
+  const CAPS = [[3.4, 5.25, 'Hold Ctrl and drag a file'], [5.3, 8.1, 'The compressor donut'], [8.15, 11.4, 'Pick a size. Squeezy hits it.'],
+                [13.6, 15.0, 'Hold Ctrl + Shift and drag'], [15.05, 17.5, 'The converter donut']];
+  let cap = null; for (const c of CAPS) if (t >= c[0] - 0.05 && t < c[1] + 0.3) cap = c;
+  if (cap) {
+    const p = sp(t, cap[0], 0.5), q = seg(t, cap[1], cap[1] + 0.3);
+    css($('cap'), { display: 'flex', opacity: clamp(p * 2) * (1 - q), transform: `translateX(-50%) translateY(${(1 - p) * -30}px) scale(${lerp(0.85, 1, p)})` });
+    $('capt').textContent = scramble(cap[2], seg(t, cap[0], cap[0] + 0.45), f, 3);
+  } else $('cap').style.display = 'none';
+
+  drawKeys(t);
+
+  // ---- cursor ----
+  let [mx, my] = cursorAt(t);
+  const curOn = (t >= 2.9 && t < 12.1) || (t >= 13.4 && t < 17.6);
+  const tap = TAPS.reduce((m, tt) => Math.max(m, 1 - Math.abs(t - tt) / 0.1), 0);
+  css($('cursor'), { display: curOn ? 'block' : 'none', transform: `translate(${mx - 8}px, ${my - 4}px) scale(${1 - clamp(tap) * 0.16})` });
+  let rp = -1; for (const tt of TAPS) if (t >= tt && t < tt + 0.45) rp = seg(t, tt, tt + 0.45);
+  css($('ripple'), { display: rp >= 0 && curOn ? 'block' : 'none', left: mx + 'px', top: my + 'px', opacity: 1 - rp, transform: `scale(${0.3 + rp * 1.1})` });
+
+  // ---- drag ghost ----
+  let drag = null; for (const d of DRAGS) if (t >= d[0] && t < d[1] + 0.25) drag = d;
+  if (drag && curOn) {
+    const p = sp(t, drag[0], 0.4), q = seg(t, drag[1], drag[1] + 0.2);
+    $('ghost').innerHTML = `<div style="transform:scale(0.78);transform-origin:0 0;opacity:0.92">${ICON.jpg}</div><div class="badge">${t < 12 ? '1 × JPG · 4.3 MB' : '1 × JPG'}</div>`;
+    css($('ghost'), { display: 'block', left: mx + 14 + 'px', top: my + 14 + 'px', opacity: clamp(p * 2) * (1 - q), transform: `scale(${lerp(0.6, 1, p) * (1 - q * 0.5)}) rotate(${(1 - p) * -8}deg)` });
+  } else $('ghost').style.display = 'none';
+
+  // ---- donut 1: compressor ----
+  if (t < 12) {
+    const h = t >= 5.5 ? hoverOf(6, 960, 560, mx, my) : -1, cl = seg(t, 7.9, 8.35);
+    const ctr = h >= 0 ? ['1 × JPG', `Drop → ${COMPRESS[h][0]}`, 'Tab flips'] : ['1 × JPG', '4.3 MB', 'Tab flips'];
+    drawDonut(1, COMPRESS, 960, 560, 1, t, 5.3, cl > 0 ? 0 : h, cl, 0, ctr);
+  } else drawDonut(1, COMPRESS, 960, 560, 1, t, 99, -1, 0, 0, ['', '', '']);
+
+  // ---- donut 2: converter, and both donuts ----
+  if (t < 17.55) {
+    const h = t >= 15.4 ? hoverOf(8, 960, 560, mx, my) : -1, cl = seg(t, 17.3, 17.7);
+    const ctr = h >= 0 ? ['1 × JPG', `Drop → ${CONVERT[h][0]}`, 'Tab flips'] : ['1 × JPG', 'Convert to…', 'Tab flips'];
+    drawDonut(2, CONVERT, 960, 560, 1, t, 15.1, cl > 0 ? 4 : h, cl, 4, ctr);
+  }
+  if (t >= 17.55) {
+    // both donuts side by side, highlight sweeping round each
+    const out = seg(t, 20.5, 20.8), fl = Math.sin(t * 2.2) * 8;
+    const s = 0.86 * (1 - out * 0.3);
+    const h1 = t > 18.6 ? Math.floor((t - 18.6) * 4.2) % 6 : -1, h2 = t > 18.6 ? Math.floor((t - 18.6) * 4.2 + 3) % 8 : -1;
+    drawDonut(1, COMPRESS, 580 - out * 200, 590 + fl, s, t, 17.75, h1, out, -1, ['Compress', h1 >= 0 ? COMPRESS[h1][0] : '', 'Ctrl']);
+    drawDonut(2, CONVERT, 1340 + out * 200, 590 - fl, s, t, 17.95, h2, out, -1, ['Convert', h2 >= 0 ? CONVERT[h2][0] : '', 'Ctrl + Shift']);
+  }
+
+  // ---- size window ----
+  const si = sp(t, 8.1, 0.6), so = seg(t, 10.75, 11.05);
+  if (t >= 8.05 && so < 1) {
+    css($('size'), { display: 'block', opacity: clamp(si * 2) * (1 - so), transform: `translateY(${(1 - si) * -150}px) scale(${lerp(0.4, 1, si) * (1 - so * 0.1)})`, borderRadius: lerp(120, 26, si) + 'px', filter: `blur(${so * 12}px)` });
+    const prog = t >= 10.0;
+    $('chips').style.display = prog ? 'none' : 'block';
+    $('prog').style.display = prog ? 'block' : 'none';
+    $('sizel').textContent = prog ? scramble('Squeezing…', seg(t, 10.0, 10.3), f, 9) : 'Keep it under';
+    SIZES.forEach((_, i) => { const p = sp(t, 8.35 + i * 0.06, 0.5), c = $('chip' + i);
+      css(c, { opacity: clamp(p * 2), transform: `translateY(${(1 - p) * 26}px) scale(${lerp(0.8, 1, p) * (i === 1 ? 1 + 0.06 * clamp(1 - Math.abs(t - 9.4) / 0.15) : 1)})` });
+      c.classList.toggle('on', i === 1 && t >= 9.35); });
+    for (let i = 0; i < 12; i++) { const p = seg(t, 10.05 + i * 0.05, 10.12 + i * 0.05);
+      css($('sq' + i), { background: p > 0 ? `rgba(45,212,191,${0.35 + 0.65 * p})` : 'rgba(255,255,255,0.08)', transform: `scale(${1 + 0.25 * (1 - Math.abs(p - 0.5) * 2) * (p > 0 && p < 1)})` }); }
+    const pp = seg(t, 10.05, 10.7), qn = Math.round(lerp(82, 47, pp)), kb = lerp(4300, 49, 1 - Math.pow(1 - pp, 3));
+    $('pq').textContent = `Quality ${pp < 1 ? Math.max(qn, 47 + Math.floor(hash(1, f) * (qn - 46))) : 47}`;
+    $('ps').textContent = `Size ${pp >= 1 ? '49 KB' : kb > 1000 ? (kb / 1000).toFixed(1) + ' MB' : Math.round(kb) + ' KB'}`;
+    css($('go'), { transform: `scale(${1 - 0.08 * clamp(1 - Math.abs(t - 10.0) / 0.12)})`, background: t >= 10.0 ? 'linear-gradient(135deg,#14B8A6,#0E7490)' : '#F9FAFB', color: t >= 10.0 ? '#fff' : '#0E1116' });
+    $('go').textContent = t >= 10.0 ? (pp >= 1 ? 'Done' : 'Working') : 'Compress';
+  } else $('size').style.display = 'none';
+
+  // ---- result card: springs in centre, then docks bottom-right ----
+  const ri = sp(t, 10.8, 0.6), rd = smooth(seg(t, 11.25, 11.7)), ro = seg(t, 12.0, 12.3);
+  if (ri > 0 && ro < 1) {
+    const x = lerp(680, 1300, rd), y = lerp(415, 760, rd), s = lerp(1, 0.72, rd);
+    css($('res'), { display: 'block', left: x + 'px', top: y + 'px', opacity: clamp(ri * 2) * (1 - ro), transform: `scale(${lerp(0.7, 1, ri) * s})`, transformOrigin: '0 0' });
+    $('tick').setAttribute('stroke-dashoffset', 24 * (1 - outExpo(seg(t, 10.95, 11.3))));
+    const pc = seg(t, 10.85, 11.25);
+    $('rpct').textContent = pc >= 1 ? '99%' : Math.round(99 * outExpo(pc)) + '%';
+  } else $('res').style.display = 'none';
+
+  // ---- format grid ----
+  const gi = seg(t, 20.6, 21.0), gz = outExpo(seg(t, 20.6, 21.9)), gb = seg(t, 21.7, 22.0), go = seg(t, 23.0, 23.3);
+  if (gi > 0 && go < 1) {
+    $('grid').style.display = 'block';
+    const sc = lerp(2.4, 1, gz);
+    FMT.forEach((_, i) => { const c = i % 9, r = Math.floor(i / 9), x = 960 + (c - 4) * 224 - 100, y = 540 + (r - 1) * 154 - 65;
+      const p = sp(t, 20.6 + (Math.abs(c - 4) + Math.abs(r - 1)) * 0.04, 0.55);
+      css($('ft' + i), { left: x + 'px', top: y + 'px', opacity: clamp(p * 2) * (1 - go), transform: `translate(${(x + 100 - 960) * (sc - 1)}px, ${(y + 65 - 540) * (sc - 1)}px) scale(${sc * lerp(0.7, 1, p)})`, filter: `blur(${gb * 16}px)` }); });
+    $('grid').style.opacity = 1 - gb * 0.45;
+  } else $('grid').style.display = 'none';
+
+  drawHeads(t);
+
+  // ---- end card ----
+  const ei = seg(t, 22.95, 23.35);
+  if (ei > 0) {
+    css($('end'), { display: 'block', opacity: ei });
+    css($('eg1'), { transform: `translate(${-120 + Math.sin(t) * 60}px, ${80 + Math.cos(t * 0.8) * 40}px)`, opacity: 0.38 });
+    css($('eg2'), { transform: `translate(${940 + Math.cos(t * 0.9) * 60}px, ${-120 + Math.sin(t * 0.7) * 40}px)`, opacity: 0.32 });
+    const fl = outExpo(seg(t, 23.15, 23.75));
+    css($('lt'), { width: 980 * fl + 'px' }); css($('lb'), { width: 980 * fl + 'px' }); css($('ll'), { height: 540 * fl + 'px' }); css($('lr'), { height: 540 * fl + 'px' });
+    $('frame').querySelectorAll('.hd').forEach((h, i) => { const p = sp(t, 23.15 + i * 0.05, 0.4); h.style.transform = `scale(${p})`; });
+    $('fgrid').style.opacity = seg(t, 23.4, 23.9);
+    const lg = sp(t, 23.45, 0.65);
+    css($('elogo'), { opacity: clamp(lg * 2), transform: `translateY(${(1 - lg) * 40}px) scale(${lerp(0.5, 1, lg)}) rotate(${(1 - lg) * -12}deg)` });
+    $('ename').textContent = scramble('Squeezy', seg(t, 23.7, 24.15), f, 1);
+    $('etag').textContent = scramble('Drag. Drop. Smaller.', seg(t, 24.0, 24.5), f, 5);
+    $('elink').textContent = scramble('github.com/Bhagath63601/squeezy  →', seg(t, 24.3, 24.9), f, 7);
+  } else $('end').style.display = 'none';
+}
+render(0, 0);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Render leftovers. The repo ignores every out/ folder, so finished videos are added with git add -f.
+out/frames.mp4
+out/audio.wav
+out/shot-*.png
