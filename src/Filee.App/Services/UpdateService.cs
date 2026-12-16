@@ -74,9 +74,10 @@ public sealed partial class UpdateService : ObservableObject
     /// GitHub's file names (build/sign-release.ps1 puts them there). GitHub's download links redirect to another
     /// server, which some networks can't reach in time (#1593). Whatever comes from here is checked exactly like
     /// GitHub's file: the signed SHA256SUMS, the installer's SHA-256 and its publisher. Linux and macOS files aren't
-    /// copied there.
+    /// copied there. Squeezy has no such copy: empty, and <see cref="MirrorUrl"/> gives none, so updates come from
+    /// GitHub only.
     /// </summary>
-    internal const string MirrorRoot = "https://dl.filee.sh/";
+    internal static string MirrorRoot { get; set; } = "";
 
     public UpdateService(ILogger<UpdateService> log) : this(log, new HttpClientHandler())
     {
@@ -115,8 +116,8 @@ public sealed partial class UpdateService : ObservableObject
     /// <summary>Release page with every file, including the portable zip.</summary>
     public static string LatestReleaseUrl => RepositoryUrl.TrimEnd('/') + "/releases/latest";
 
-    /// <summary>The website: one big download button, friendlier than the GitHub release page.</summary>
-    public const string WebsiteUrl = "https://filee.sh/";
+    /// <summary>The website: Squeezy has none yet, so its GitHub repository.</summary>
+    public static string WebsiteUrl => RepositoryUrl;
 
     /// <summary>
     /// True when this copy was installed by Setup on Windows (uninstall.exe; the Inno Setup installer of 1.x put unins000.exe there),
@@ -855,7 +856,7 @@ public sealed partial class UpdateService : ObservableObject
     /// </summary>
     internal string? MirrorUrl(string name)
     {
-        if (!IsWindowsTarget(TargetPlatform))
+        if (MirrorRoot.Length == 0 || !IsWindowsTarget(TargetPlatform))
             return null;
         var version = VersionInName().Match(name);
         return version.Success ? MirrorRoot + version.Groups[1].Value + "/" + Uri.EscapeDataString(name) : null;

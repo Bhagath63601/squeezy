@@ -8,5 +8,10 @@ namespace Filee.App.Tests;
 internal static class FileeLayoutForTests
 {
     [ModuleInitializer]
-    internal static void UseFileeLayout() => Filee.Core.Presets.BuiltInData.FileeLayout = true;
+    internal static void UseFileeLayout()
+    {
+        Filee.Core.Presets.BuiltInData.FileeLayout = true;
+        // Filee's copy of its Windows releases, which Squeezy doesn't use (UpdateService.MirrorRoot).
+        Filee.App.Services.UpdateService.MirrorRoot = "https://dl.filee.sh/";
+    }
 }

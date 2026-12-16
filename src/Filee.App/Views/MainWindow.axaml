@@ -33,7 +33,8 @@
                     ToolTip.Tip="{Binding RepositoryUrl}" ToolTip.Placement="Right">
               <PathIcon Width="13" Height="13" Data="{StaticResource Icon.GitHub}" />
             </Button>
-            <Button Classes="navlink" HorizontalAlignment="Stretch" Click="OnSponsor"
+            <!-- Squeezy has no sponsor page of its own; Filee's ways to sponsor are Filee's author's (SponsorLinks). -->
+            <Button Classes="navlink" HorizontalAlignment="Stretch" Click="OnSponsor" IsVisible="False"
                     ToolTip.Tip="{DynamicResource about.sponsor}" ToolTip.Placement="Right">
               <PathIcon Width="13" Height="13" Data="{StaticResource Icon.Heart}" Foreground="#D4537E" />
             </Button>
@@ -62,13 +63,13 @@
             </Button>
             <!-- The project on GitHub, and sponsoring it -->
             <Grid ColumnDefinitions="*,6,*">
-              <Button Classes="navlink" HorizontalAlignment="Stretch" Click="OnOpenGitHub" ToolTip.Tip="{Binding RepositoryUrl}">
+              <Button Grid.ColumnSpan="3" Classes="navlink" HorizontalAlignment="Stretch" Click="OnOpenGitHub" ToolTip.Tip="{Binding RepositoryUrl}">
                 <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                   <PathIcon Width="13" Height="13" Data="{StaticResource Icon.GitHub}" />
                   <TextBlock Text="GitHub" />
                 </StackPanel>
               </Button>
-              <Button Grid.Column="2" Classes="navlink" HorizontalAlignment="Stretch" Click="OnSponsor">
+              <Button Grid.Column="2" Classes="navlink" HorizontalAlignment="Stretch" Click="OnSponsor" IsVisible="False">
                 <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                   <PathIcon Width="13" Height="13" Data="{StaticResource Icon.Heart}" Foreground="#D4537E" />
                   <TextBlock Text="{DynamicResource about.sponsor}" />
