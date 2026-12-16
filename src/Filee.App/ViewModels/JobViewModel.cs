@@ -6,8 +6,10 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Filee.App.Services;
 using Filee.Core.Conversion;
+using Filee.Core.History;
 using Filee.Core.Localization;
 using Filee.Core.Platform;
+using Filee.Core.Settings;
 
 namespace Filee.App.ViewModels;
 
@@ -170,4 +172,49 @@ public sealed partial class JobViewModel : ObservableObject
     /// <summary>Converts the files that failed again (a new job in the toast in place of this one).</summary>
     [RelayCommand]
     private void Retry() => _retry?.Invoke(this);
+
+    private HistoryEntry? _entry;
+    private UserDataStore? _store;
+
+    /// <summary>"4.3 MB → 49 KB · 99% smaller" once the job finished, or null.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HasSizeText))] private string? _sizeText;
+
+    public bool HasSizeText => SizeText is not null;
+
+    /// <summary>Undo is offered: the job's results are all still as it left them.</summary>
+    [ObservableProperty] private bool _canUndo;
+
+    /// <summary>"Undone: the results are in the Recycle Bin / Trash", or why a result couldn't be moved; else null.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HasUndoText))] private string? _undoText;
+
+    public bool HasUndoText => UndoText is not null;
+
+    /// <summary>
+    /// The job finished and was saved to the history as <paramref name="entry"/>: the toast shows its sizes and offers
+    /// its Undo, the same one as its Home card. UI thread.
+    /// </summary>
+    internal void Finished(HistoryEntry entry, UserDataStore store)
+    {
+        (_entry, _store) = (entry, store);
+        SizeText = ResultSizes.Text(_loc, entry.SourceBytes, entry.OutputBytes);
+        CanUndo = HistoryUndo.CanUndo(entry);
+    }
+
+    /// <summary>Moves the results to the Recycle Bin / Trash; the button is disabled meanwhile.</summary>
+    [RelayCommand]
+    private async Task UndoAsync()
+    {
+        if (_entry is null || _store is null || !HistoryUndo.CanUndo(_entry))
+            return;
+        CanUndo = false;
+        if (await HistoryUndo.UndoAsync(_entry, _platform, _store) is { } stop)
+        {
+            UndoText = _loc.Format("home.undo_failed", Path.GetFileName(stop.Output.Path), _loc[stop.Refusal.ReasonKey]);
+            CanUndo = HistoryUndo.CanUndo(_entry);
+            return;
+        }
+        SizeText = null;
+        HasOutputs = false;
+        UndoText = _loc[_entry.OriginalsInTrash ? "home.undone_original" : "home.undone"];
+    }
 }

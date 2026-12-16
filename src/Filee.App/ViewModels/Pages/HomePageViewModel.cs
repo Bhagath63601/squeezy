@@ -62,7 +62,13 @@ public sealed partial class HistoryItemViewModel : ObservableObject
         CanRetry = conversions is not null && entry.Preset is not null && entry.Failures.Any(f => ConversionService.Exists(f.Source));
         CanUndo = store is not null && UndoLeft();
         UndoneText = entry.Undone ? loc[entry.OriginalsInTrash ? "home.undone_original" : "home.undone"] : "";
+        SizeText = entry.Undone ? null : ResultSizes.Text(loc, entry.SourceBytes, entry.OutputBytes);
     }
+
+    /// <summary>"4.3 MB → 49 KB · 99% smaller", or null when the entry doesn't know its sizes.</summary>
+    public string? SizeText { get; }
+
+    public bool HasSizeText => SizeText is not null;
 
     /// <summary>The preset's name in the language Filee is in now when it is a built-in one, else as it was saved.</summary>
     internal static string NameOf(HistoryEntry entry, ILocalizer loc) =>
@@ -72,8 +78,7 @@ public sealed partial class HistoryItemViewModel : ObservableObject
     /// Undo (#553) is offered while the results not moved yet are all as the job left them, so a file changed since is
     /// never moved; after an Undo that stopped half-way, for the ones it didn't get to.
     /// </summary>
-    private bool UndoLeft() =>
-        !_entry.Undone && _entry.Undoable.Where(o => !o.Trashed).ToList() is { Count: > 0 } left && left.All(o => o.Unchanged());
+    private bool UndoLeft() => HistoryUndo.CanUndo(_entry);
 
     public string Title { get; }
     public string Subtitle { get; }
@@ -146,30 +151,8 @@ public sealed partial class HistoryItemViewModel : ObservableObject
         if (!CanUndo || _store is null)
             return;
         UndoError = "";
-        var left = _entry.Undoable.Where(o => !o.Trashed).ToList();
-        if (left.FirstOrDefault(o => !o.Unchanged()) is { } changed)
-        {
-            Refused(changed, new TrashRefusal("trash.changed"));
-            return;
-        }
-        var refused = await Task.Run(() =>
-        {
-            foreach (var output in left)
-            {
-                if (_platform.MoveToTrash(output.Path) is { } refusal)
-                    return (output, refusal);
-                output.Trashed = true;
-            }
-            return default((HistoryOutput, TrashRefusal)?);
-        });
-        if (refused is { } stop)
-        {
-            _store.SaveHistory(notify: false); // the moved ones stay moved; this card says why it stopped
-            Refused(stop.Item1, stop.Item2);
-            return;
-        }
-        _entry.Undone = true;
-        _store.SaveHistory();
+        if (await HistoryUndo.UndoAsync(_entry, _platform, _store) is { } stop)
+            Refused(stop.Output, stop.Refusal);
     }
 
     private void Refused(HistoryOutput output, TrashRefusal refusal)

@@ -233,6 +233,8 @@
                       <TextBlock Classes="caption" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" MaxWidth="420" />
                       <TextBlock Classes="caption" Text="·" />
                       <TextBlock Classes="caption" Text="{Binding Time}" />
+                      <TextBlock Classes="caption" Text="·" IsVisible="{Binding HasSizeText}" />
+                      <TextBlock Classes="caption" Text="{Binding SizeText}" IsVisible="{Binding HasSizeText}" />
                     </StackPanel>
                   </StackPanel>
                 </DockPanel>
