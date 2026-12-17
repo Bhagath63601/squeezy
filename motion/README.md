@@ -2,6 +2,10 @@
 
 Promo videos for Squeezy. This folder isn't part of the app or its build.
 
+## promo
+
+`promo/squeezy-promo-landscape.mp4` is the 30-second, 1920×1080 promo video. The README links to it.
+
 ## launch
 
 A 26-second, 1920×1080 launch video that shows both donuts: the compressor (Ctrl + drag) and the converter (Ctrl + Shift + drag).

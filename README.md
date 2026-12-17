@@ -4,7 +4,7 @@
 
 <p align="center">Drag files, pick a size like <b>under 50 KB</b>, and Squeezy finds the best quality that fits.</p>
 
-<p align="center"><a href="https://github.com/Bhagath63601/squeezy/releases/latest"><b>Download for Windows</b></a></p>
+<p align="center"><a href="https://github.com/Bhagath63601/squeezy/releases/latest"><b>Download for Windows</b></a> · <a href="motion/promo/squeezy-promo-landscape.mp4"><b>Watch the 30-second video</b></a></p>
 
 Squeezy is a drag-and-drop file compressor for Windows. Hold **Ctrl** and drag photos or PDFs from Explorer, and a donut menu opens at your cursor. Drop them on a slice and Squeezy writes a smaller copy, `name-small.jpg` or `name-small.pdf`, next to the original.
 
