@@ -4,7 +4,7 @@ Promo videos for Squeezy. This folder isn't part of the app or its build.
 
 ## promo
 
-`promo/squeezy-promo-landscape.mp4` is the 30-second, 1920×1080 promo video. The README links to it.
+`promo/squeezy-promo-landscape.mp4` is the 30-second, 1920×1080 promo video. The README shows `promo/squeezy-promo-preview.webp`, a silent preview at 1.5× speed, and links it to the video.
 
 ## launch
 
