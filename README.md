@@ -6,6 +6,9 @@
 
 <p align="center"><a href="https://github.com/Bhagath63601/squeezy/releases/latest"><b>Download for Windows</b></a> · <a href="motion/promo/squeezy-promo-landscape.mp4"><b>Watch the 30-second video</b></a></p>
 
+<p align="center"><a href="motion/promo/squeezy-promo-landscape.mp4"><img src="motion/promo/squeezy-promo-preview.webp" width="800" alt="Squeezy in action: Ctrl + drag a photo onto the compressor donut, pick 50 KB, and it comes out 99% smaller; add Shift for the converter donut"></a></p>
+<p align="center"><sub>Click the preview to watch the full video with sound.</sub></p>
+
 Squeezy is a drag-and-drop file compressor for Windows. Hold **Ctrl** and drag photos or PDFs from Explorer, and a donut menu opens at your cursor. Drop them on a slice and Squeezy writes a smaller copy, `name-small.jpg` or `name-small.pdf`, next to the original.
 
 ## What it does
