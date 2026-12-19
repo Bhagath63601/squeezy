@@ -4,6 +4,8 @@
 
 <p align="center">Drag files, pick a size like <b>under 50 KB</b>, and Squeezy finds the best quality that fits.</p>
 
+<p align="center"><a href="https://github.com/Bhagath63601/squeezy/releases/latest"><img src="https://img.shields.io/github/v/release/Bhagath63601/squeezy?label=release" alt="Latest release"></a> <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4" alt="Windows 10 and 11"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a></p>
+
 <p align="center"><a href="https://github.com/Bhagath63601/squeezy/releases/latest"><b>Download for Windows</b></a> · <a href="motion/promo/squeezy-promo-landscape.mp4"><b>Watch the 30-second video</b></a></p>
 
 <p align="center"><a href="motion/promo/squeezy-promo-landscape.mp4"><img src="motion/promo/squeezy-promo-preview.webp" width="800" alt="Squeezy in action: Ctrl + drag a photo onto the compressor donut, pick 50 KB, and it comes out 99% smaller; add Shift for the converter donut"></a></p>
@@ -85,6 +87,10 @@ dotnet run --project src/Squeezy.Cli -- convert photo.jpg scan.pdf --target-size
 Run the tests with `dotnet test`.
 
 **Installer:** the **Installer** workflow (`.github/workflows/installer.yml`) builds it on a Windows machine on every push to `main`. Its runs keep the installer under **Artifacts**. To release a version, publish a release on GitHub (**Releases → Draft a new release**, with a new tag like `v0.1.1`). The workflow then builds the installer and attaches it to that release. Set the same version in `Directory.Build.props` first.
+
+## Contributing
+
+Squeezy is young (0.1), so bug reports and ideas help a lot. [Open an issue](https://github.com/Bhagath63601/squeezy/issues/new/choose) with the file type, its size and the target you picked. Pull requests are welcome too; [CONTRIBUTING.md](CONTRIBUTING.md) explains how the code is laid out. Please report security problems privately, as [SECURITY.md](SECURITY.md) says.
 
 ## Credits and license
 
