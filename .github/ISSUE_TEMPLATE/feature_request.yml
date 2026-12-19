@@ -1,0 +1,15 @@
+name: Feature request
+description: An idea for Squeezy.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Squeezy to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The files you work with and what you do today.

@@ -1,0 +1,29 @@
+name: Bug report
+description: Something went wrong, or a file came out wrong or too big.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: The file
+      description: File type and size, and the target you picked (for example "JPEG, 4.3 MB, Compress to size 50 KB"). Attach the file if you can share it.
+  - type: input
+    id: version
+    attributes:
+      label: Squeezy version
+      description: Settings → About.
+      placeholder: "0.1.1"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2"
