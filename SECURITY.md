@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the [latest release](https://github.com/KnifeLemon/Filee/releases/latest) gets security fixes. Squeezy checks for
+Only the [latest release](https://github.com/Bhagath63601/squeezy/releases/latest) gets security fixes. Squeezy checks for
 updates, and an installed copy updates in place, so please check that the problem is still there in the latest
 release before you report it.
 
@@ -10,7 +10,7 @@ release before you report it.
 
 Please don't open a public issue for a security problem.
 
-Report it privately with **[Report a vulnerability](https://github.com/KnifeLemon/Filee/security/advisories/new)** on
+Report it privately with **[Report a vulnerability](https://github.com/Bhagath63601/squeezy/security/advisories/new)** on
 the repository's Security tab.
 
 Include the Squeezy version, your operating system, what an attacker can do and the steps or file that show it. If a
@@ -42,10 +42,9 @@ Out of scope:
 
 - **Updates:** an installed copy downloads the new installer (Windows) or package (Linux) from GitHub Releases and
   checks its SHA-256 against the release's `SHA256SUMS` file before it runs it.
-  - When GitHub doesn't hand out a Windows file (a timeout, an error), Squeezy takes the same file from its own
-    download mirror, `https://dl.filee.sh/<version>/`, and checks it in exactly the same way. The mirror is only
-    another way to get the file: a file from it that isn't signed or doesn't match is refused like one from GitHub.
-  - Official builds carry the public half of Squeezy's update key. The `SHA256SUMS` file must then have a valid
+  - Squeezy has no download mirror of its own yet, so updates come from GitHub Releases only.
+  - Official builds carry the public half of Squeezy's update key (not set up yet: the releases built on GitHub
+    Actions don't carry one, so for now only the SHA-256 check applies). The `SHA256SUMS` file must then have a valid
     signature made with that key next to it (`…-SHA256SUMS.txt.sig`, ECDSA P-256), and the version it lists must be
     newer than the installed one. Otherwise nothing is installed, on every platform. The private key never leaves
     the maintainer's PC; releases are signed there, not on GitHub.

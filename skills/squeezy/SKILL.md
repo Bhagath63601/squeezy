@@ -15,7 +15,7 @@ The command is `squeezy` on every OS. If the shell can't find it, Squeezy may be
 squeezy version
 ```
 
-It prints something like `squeezy 2.2.0` and exits with 0. If the command doesn't exist and you can't find the install, tell the user to download Squeezy from https://filee.sh and stop.
+It prints something like `squeezy 0.1.1` and exits with 0. If the command doesn't exist and you can't find the install, tell the user to download Squeezy from https://github.com/Bhagath63601/squeezy/releases/latest and stop.
 
 ## 2. Check the conversion first
 
